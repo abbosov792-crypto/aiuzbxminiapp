@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>AIUZBX — Biz bilan barchasi tez va osonroq</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --bg-base: #e7f0ff;
+      --orb-1: rgba(10, 132, 255, 0.24);
+      --orb-2: rgba(56, 189, 248, 0.22);
+      --orb-3: rgba(0, 87, 255, 0.14);
+      --text-main: #061637;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --glass-card: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(238, 246, 255, 0.66) 55%, rgba(224, 240, 255, 0.76) 100%);
+      --glass-border: rgba(255, 255, 255, 0.94);
+      --glass-shadow: 0 18px 42px rgba(6, 27, 71, 0.11), 0 4px 12px rgba(0, 87, 255, 0.06), inset 0 1.5px 0 rgba(255, 255, 255, 0.98);
+      --glass-pill: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(232, 244, 255, 0.72));
+      --glass-dock: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(232, 244, 255, 0.74) 100%);
+      --dock-pill: linear-gradient(135deg, rgba(10, 132, 255, 0.18), rgba(56, 189, 248, 0.26));
+      --input-bg: rgba(255, 255, 255, 0.9);
+    }
+
+    body.dark-mode {
+      --bg-base: #030e26;
+      --orb-1: rgba(10, 132, 255, 0.38);
+      --orb-2: rgba(56, 189, 248, 0.26);
+      --orb-3: rgba(0, 87, 255, 0.30);
+      --text-main: #ffffff;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --glass-card: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 50%, rgba(56, 189, 248, 0.14) 100%);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --glass-shadow: 0 24px 56px rgba(2, 10, 30, 0.54), 0 8px 22px rgba(0, 87, 255, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+      --glass-pill: linear-gradient(135deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.07));
+      --glass-dock: linear-gradient(135deg, rgba(8, 25, 64, 0.84) 0%, rgba(4, 16, 44, 0.92) 100%);
+      --dock-pill: linear-gradient(135deg, rgba(10, 132, 255, 0.42), rgba(56, 189, 248, 0.30));
+      --input-bg: rgba(8, 22, 54, 0.85);
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      margin: 0;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 14% 10%, var(--orb-1) 0%, transparent 45%),
+        radial-gradient(circle at 86% 24%, var(--orb-2) 0%, transparent 46%),
+        radial-gradient(circle at 50% 88%, var(--orb-3) 0%, transparent 50%);
+      padding-top: 68px;
+      padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    /* iOS Liquid Glass Core */
+    .liquid-glass {
+      background: var(--glass-card);
+      backdrop-filter: blur(26px) saturate(205%);
+      -webkit-backdrop-filter: blur(26px) saturate(205%);
+      border: 1.3px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+    }
+
+    .liquid-pill {
+      background: var(--glass-pill);
+      backdrop-filter: blur(18px) saturate(195%);
+      -webkit-backdrop-filter: blur(18px) saturate(195%);
+      border: 1.1px solid var(--glass-border);
+      color: var(--text-main);
+    }
+
+    .liquid-header {
+      background: var(--glass-dock);
+      backdrop-filter: blur(28px) saturate(215%);
+      -webkit-backdrop-filter: blur(28px) saturate(215%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(4, 16, 42, 0.10);
+    }
+
+    /* Floating Telegram-style Liquid Glass Bottom Dock */
+    .liquid-dock {
+      background: var(--glass-dock);
+      backdrop-filter: blur(30px) saturate(220%);
+      -webkit-backdrop-filter: blur(30px) saturate(220%);
+      border: 1.3px solid var(--glass-border);
+      box-shadow: 0 18px 46px rgba(3, 12, 34, 0.30), inset 0 1.5px 0 rgba(255, 255, 255, 0.48);
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .dock-slider {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 5);
+      border-radius: 9999px;
+      background: var(--dock-pill);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 87, 255, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dock-item {
+      position: relative;
+      z-index: 2;
+      color: var(--text-muted);
+      transition: color 0.22s ease, transform 0.18s ease;
+    }
+    .dock-item.active {
+      color: #0057ff;
+    }
+    body.dark-mode .dock-item.active {
+      color: #7dd3fc;
+    }
+
+    /* Primary Blue Liquid Glass Button */
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(10, 132, 255, 0.96) 0%, rgba(0, 82, 224, 0.98) 100%);
+      border: 1.3px solid rgba(255, 255, 255, 0.52);
+      box-shadow: 0 14px 32px rgba(0, 87, 255, 0.40), inset 0 1.5px 1px rgba(255, 255, 255, 0.62);
+      color: #ffffff;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+      filter: brightness(1.06);
+    }
+
+    /* Bank Card (Official Payment View) */
+    .bank-card {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(125, 211, 252, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+        linear-gradient(135deg, rgba(10, 132, 255, 0.94) 0%, rgba(0, 71, 212, 0.94) 52%, rgba(4, 26, 77, 0.98) 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 22px 48px rgba(0, 87, 255, 0.38), inset 0 1.5px 1px rgba(255, 255, 255, 0.62);
+      color: #ffffff;
+    }
+
+    /* Continuous Marquee Capsules */
+    .marquee-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 9px;
+      padding: 4px 0;
+      animation: marqueeLoop 20s linear infinite;
+    }
+    @keyframes marqueeLoop {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .liquid-capsule {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      background: var(--glass-pill);
+      border: 1.2px solid var(--glass-border);
+      color: var(--text-main);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 3D Rotating Logo */
+    .logo-stage { perspective: 1000px; }
+    .logo-spinner-3d {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      transform-style: preserve-3d;
+      animation: spinLogo3D 9s linear infinite;
+    }
+    .logo-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 9999px;
+      box-shadow: 0 14px 34px rgba(0, 87, 255, 0.28);
+    }
+    .logo-face-back { transform: rotateY(180deg); }
+    @keyframes spinLogo3D {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .price-strike {
+      position: relative;
+      display: inline-block;
+      opacity: 0.72;
+    }
+    .price-strike::after {
+      content: '';
+      position: absolute;
+      left: -3%;
+      right: -3%;
+      top: 52%;
+      height: 2px;
+      background: currentColor;
+      border-radius: 999px;
+      transform: rotate(-3deg);
+    }
+
+    .discount-badge {
+      background: linear-gradient(135deg, #38bdf8 0%, #0066ff 55%, #003ecb 100%);
+      border: 1.3px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.42);
+      color: #ffffff;
+    }
+
+    .timer-pulse {
+      animation: pulseGlow 2s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    }
+
+    /* Section Switching */
+    .tab-section { display: none; }
+    .tab-section.active {
+      display: block;
+      animation: sectionFade 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sectionFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Order Choice Chips */
+    .choice-chip {
+      background: var(--glass-pill);
+      border: 1.2px solid var(--glass-border);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+    .choice-chip.selected {
+      background: linear-gradient(135deg, #0a84ff 0%, #0052e0 100%);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #ffffff !important;
+      box-shadow: 0 10px 24px rgba(0, 87, 255, 0.36);
+    }
+    .choice-chip.locked {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .error-ring {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.28) !important;
+    }
+
+    /* FAQ */
+    .faq-body { display: none; }
+    .faq-item.open .faq-body { display: block; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Background Orbs (pointer-events-none so clicks always work) -->
+  <div class="fixed -top-24 -left-24 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl pointer-events-none z-0"></div>
+  <div class="fixed bottom-16 -right-24 w-72 h-72 bg-cyan-400/15 rounded-full blur-3xl pointer-events-none z-0"></div>
+
+  <!-- ==================== TOP LIQUID GLASS HEADER ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 liquid-header">
+    <div class="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <button type="button" onclick="activateTab(0)" class="flex items-center gap-2.5 text-left cursor-pointer">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="hdr-bg" cx="35%" cy="30%" r="72%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="72%" stop-color="#edf5ff"/>
+              <stop offset="100%" stop-color="#cbe3ff"/>
+            </radialGradient>
+            <linearGradient id="hdr-ai" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0a84ff"/>
+              <stop offset="100%" stop-color="#031438"/>
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="95" fill="url(#hdr-bg)" stroke="#38bdf8" stroke-width="6"/>
+          <path d="M40 118 L76 42 Q81 33 91 33 L99 33 Q108 33 112 42 L134 118 L108 118 L103 102 C92 92 74 92 63 105 L56 118 Z M82 81 L97 81 L90 58 Z" fill="url(#hdr-ai)"/>
+          <circle cx="148" cy="48" r="14" fill="url(#hdr-ai)"/>
+          <rect x="136" y="68" width="24" height="50" rx="8" fill="url(#hdr-ai)"/>
+          <text x="100" y="160" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2" fill="#061637">UZB</text>
+        </svg>
+        <div>
+          <div class="text-base font-black tracking-tight leading-none">AIUZBX</div>
+          <div id="hdrHeadline" class="text-[10px] font-semibold opacity-75 mt-0.5">biz bilan barchasi tez va osonroq</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2 relative">
+        <button type="button" onclick="toggleTheme()" id="themeBtn" aria-label="Theme"
+                class="liquid-pill w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold cursor-pointer">
+          🌙
+        </button>
+
+        <div class="relative">
+          <button type="button" onclick="toggleLangDropdown()" id="langTriggerBtn"
+                  class="liquid-pill px-3 h-9 rounded-full text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+            <span id="langBadgeText">🇺🇿 UZ</span>
+            <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+          <div id="langMenu" class="hidden absolute right-0 mt-2 w-44 liquid-glass rounded-2xl p-1.5 z-50 shadow-2xl">
+            <button type="button" onclick="changeLanguage('uz')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-blue-500/15 cursor-pointer">🇺🇿 O‘zbek (so‘m)</button>
+            <button type="button" onclick="changeLanguage('ru')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-blue-500/15 cursor-pointer">🇷🇺 Русский (₽)</button>
+            <button type="button" onclick="changeLanguage('kk')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-blue-500/15 cursor-pointer">🇰🇿 Қазақша (₸)</button>
+            <button type="button" onclick="changeLanguage('tg')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-blue-500/15 cursor-pointer">🇹🇯 Тоҷикӣ (сом.)</button>
+            <button type="button" onclick="changeLanguage('en')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-blue-500/15 cursor-pointer">🇬🇧 English ($)</button>
+            <button type="button" onclick="changeLanguage('ky')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold hover:bg-blue-500/15 cursor-pointer">🇰🇬 Кыргызча (сом)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="max-w-2xl mx-auto px-4 relative z-10 space-y-4">
+
+    <!-- ==================== 1. ASOSIY (HOME) ==================== -->
+    <section id="section-0" class="tab-section active space-y-4">
+      <div class="liquid-glass rounded-[2rem] p-6 space-y-4">
+        <span class="liquid-pill inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-[#0057FF] dark:text-sky-300">
+          ✨ AIUZBX EKOTIZIMI
+        </span>
+        <h1 id="homeHeroTitle" class="text-2xl sm:text-3xl font-black leading-tight">
+          AIUZBX — biz bilan barchasi tez va osonroq
+        </h1>
+        <p id="homeHeroDesc" class="text-sm opacity-80 leading-relaxed">
+          Sun’iy intellekt bo‘yicha 20+ amaliy darslardan iborat Mini Kurs, professional AI reklama va hikoya videolarini buyurtma qilish hamda raqamli AI xizmatlar yagona ilovada.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button type="button" onclick="activateTab(1)"
+                  class="btn-primary py-3.5 px-5 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+            <span>🎓</span>
+            <span id="homeCtaCourse">Kursga o‘tish</span>
+          </button>
+          <button type="button" onclick="activateTab(2)"
+                  class="liquid-pill py-3.5 px-5 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+            <span>🎬</span>
+            <span id="homeCtaOrder">Video buyurtma</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div onclick="activateTab(1)" class="liquid-glass rounded-3xl p-4 space-y-2 cursor-pointer active:scale-[0.98] transition-transform">
+          <div class="w-10 h-10 rounded-2xl bg-blue-500/15 text-[#0057FF] dark:text-sky-300 flex items-center justify-center text-base font-black">20+</div>
+          <h3 id="homeCardCourseTitle" class="text-sm font-extrabold">AIUZBX Mini Kurs</h3>
+          <p id="homeCardCourseSub" class="text-xs opacity-75">Rasm, video, CapCut va ChatGPT — atigi 99 000 so‘m.</p>
+        </div>
+        <div onclick="activateTab(2)" class="liquid-glass rounded-3xl p-4 space-y-2 cursor-pointer active:scale-[0.98] transition-transform">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-base font-black">AI</div>
+          <h3 id="homeCardOrderTitle" class="text-sm font-extrabold">AI Video Xizmati</h3>
+          <p id="homeCardOrderSub" class="text-xs opacity-75">Reklama, multfilm va avatar videolarni tezkor tayyorlash.</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass rounded-3xl p-5 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="homeHelpTitle" class="text-sm font-extrabold">Savollaringiz bormi?</h3>
+          <p id="homeHelpSub" class="text-xs opacity-75 mt-0.5">Admin bilan bevosita bog‘laning</p>
+        </div>
+        <button type="button" onclick="openAdminLink()"
+                class="btn-primary px-4 py-2.5 rounded-full text-xs font-extrabold shrink-0 cursor-pointer">
+          @aiuzbadmin
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. KURSLAR ==================== -->
+    <section id="section-1" class="tab-section space-y-4">
+      <!-- Continuous Liquid Glass Capsules -->
+      <div class="marquee-wrap w-full">
+        <div id="courseCapsulesTrack" class="marquee-track"></div>
+      </div>
+
+      <!-- Balanced Compact Hero Card (20+ Lessons Visible Right Below) -->
+      <div class="liquid-glass rounded-[2rem] p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="space-y-1.5">
+            <span class="discount-badge inline-block px-3 py-1 rounded-full text-xs font-black">-90%</span>
+            <h2 class="text-2xl font-black tracking-tight">AIUZBX MINI KURS</h2>
+            <div class="flex items-baseline gap-2">
+              <span id="coursePriceNew" class="text-2xl font-black text-[#0057FF] dark:text-sky-300">99 000 so‘m</span>
+              <span id="coursePriceOld" class="price-strike text-xs font-bold">999 000 so‘m</span>
+            </div>
+          </div>
+
+          <!-- 3D Rotating AI UZB Logo -->
+          <div class="logo-stage shrink-0">
+            <div class="logo-spinner-3d">
+              <div class="logo-face">
+                <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="100" cy="100" r="95" fill="#edf5ff" stroke="#38bdf8" stroke-width="6"/>
+                  <path d="M40 118 L76 42 Q81 33 91 33 L99 33 Q108 33 112 42 L134 118 L108 118 L103 102 C92 92 74 92 63 105 L56 118 Z M82 81 L97 81 L90 58 Z" fill="#0057ff"/>
+                  <circle cx="148" cy="48" r="14" fill="#0057ff"/>
+                  <rect x="136" y="68" width="24" height="50" rx="8" fill="#0057ff"/>
+                  <text x="100" y="160" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2" fill="#061637">UZB</text>
+                </svg>
+              </div>
+              <div class="logo-face logo-face-back">
+                <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="100" cy="100" r="95" fill="#edf5ff" stroke="#38bdf8" stroke-width="6"/>
+                  <path d="M40 118 L76 42 Q81 33 91 33 L99 33 Q108 33 112 42 L134 118 L108 118 L103 102 C92 92 74 92 63 105 L56 118 Z M82 81 L97 81 L90 58 Z" fill="#0057ff"/>
+                  <circle cx="148" cy="48" r="14" fill="#0057ff"/>
+                  <rect x="136" y="68" width="24" height="50" rx="8" fill="#0057ff"/>
+                  <text x="100" y="160" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2" fill="#061637">UZB</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Uzbek Language Notice Button -->
+        <div>
+          <button type="button" onclick="toggleCourseLangHint()"
+                  class="liquid-pill w-full py-2.5 px-4 rounded-2xl text-xs font-extrabold flex items-center justify-between gap-2 cursor-pointer">
+            <span id="courseUzNoticeBtn">🇺🇿 Darslar o‘zbek tilida tayyorlangan</span>
+            <span class="text-[#0057FF] dark:text-sky-300">ℹ️</span>
+          </button>
+          <div id="courseUzNoticeBody" class="hidden mt-2 rounded-2xl bg-blue-500/10 border border-blue-400/30 px-3.5 py-2.5 text-xs leading-relaxed">
+            <span id="courseUzNoticeDesc">Barcha video darslar sodda va tushunarli o‘zbek tilida yozilgan. Istalgan mamlakatdan bemalol o‘rganishingiz mumkin.</span>
+          </div>
+        </div>
+
+        <!-- 3 Compact Stats Pills -->
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="liquid-pill rounded-2xl py-2 px-1">
+            <div class="text-base font-black text-[#0057FF] dark:text-sky-300">∞</div>
+            <div id="courseStat1" class="text-[10px] font-bold opacity-80">Umrbod kirish</div>
+          </div>
+          <div class="liquid-pill rounded-2xl py-2 px-1">
+            <div class="text-base font-black text-emerald-500">20+</div>
+            <div id="courseStat2" class="text-[10px] font-bold opacity-80">Amaliy dars</div>
+          </div>
+          <div class="rounded-2xl py-2 px-1 bg-red-500/15 border border-red-400/40">
+            <div id="courseDec5Timer" class="text-xs font-black text-red-500 tabular-nums mt-0.5">--:--:--</div>
+            <div id="courseStat3" class="text-[10px] font-bold text-red-400">5-dekabrgacha</div>
+          </div>
+        </div>
+
+        <!-- Buy Course Button -> Opens Official Payment Screen Directly -->
+        <button type="button" onclick="openOfficialPayment()"
+                class="btn-primary w-full py-3.5 px-6 rounded-full text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+          <span id="courseBuyBtnLabel">Kursni sotib olish</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 20+ Practical Lessons List -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 id="courseLessonsHeading" class="text-base font-black">🎓 20+ Amaliy darslar ro‘yxati</h3>
+          <span id="courseFreeUpdatesBadge" class="text-[11px] font-bold text-[#0057FF] dark:text-sky-300">Yangiliklar tekin</span>
+        </div>
+        <div id="lessonsContainer" class="grid grid-cols-1 gap-2"></div>
+      </div>
+
+      <!-- +5 Bonus Lessons -->
+      <div class="space-y-2.5 pt-2">
+        <h3 id="courseBonusHeading" class="text-base font-black px-1">🎁 +5 ta Bonus dars (mutlaqo bepul)</h3>
+        <div id="bonusesContainer" class="grid grid-cols-1 gap-2.5"></div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="space-y-2.5 pt-2">
+        <h3 id="courseFaqHeading" class="text-base font-black px-1">❓ Ko‘p beriladigan savollar</h3>
+        <div id="faqContainer" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. BUYURTMA (5-STEP VIDEO ORDER) ==================== -->
+    <section id="section-2" class="tab-section space-y-4">
+      <div class="liquid-glass rounded-3xl p-5">
+        <h2 id="ordHeaderTitle" class="text-xl font-black">🎬 AI Video Buyurtma</h2>
+        <p id="ordHeaderSub" class="text-xs opacity-75 mt-1">5 ta bosqichni tanlang va buyurtmani adminga yuboring</p>
+      </div>
+
+      <!-- Step 1 -->
+      <div id="ordBox1" class="liquid-glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="ordStep1Label" class="text-sm font-extrabold">1. Video turini tanlang</span>
+          <span class="text-xs font-bold text-[#0057FF] dark:text-sky-300">1 / 5</span>
+        </div>
+        <div id="ordTypesList" class="grid grid-cols-2 gap-2"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div id="ordBox2" class="liquid-glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="ordStep2Label" class="text-sm font-extrabold">2. Davomiyligi va narxi</span>
+          <span class="text-xs font-bold text-[#0057FF] dark:text-sky-300">2 / 5</span>
+        </div>
+        <div id="ordDurationsList" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div id="ordBox3" class="liquid-glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="ordStep3Label" class="text-sm font-extrabold">3. Ovozlashtirish</span>
+          <span class="text-xs font-bold text-[#0057FF] dark:text-sky-300">3 / 5</span>
+        </div>
+        <div id="ordVoiceList" class="grid grid-cols-2 gap-2"></div>
+      </div>
+
+      <!-- Step 4 -->
+      <div id="ordBox4" class="liquid-glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="ordStep4Label" class="text-sm font-extrabold">4. Tayyorlash muddati</span>
+          <span class="text-xs font-bold text-[#0057FF] dark:text-sky-300">4 / 5</span>
+        </div>
+        <div id="ordDeadlinesList" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- Step 5: Deposit (100 000 so'm) -->
+      <div id="ordBox5" class="liquid-glass rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="ordStep5Label" class="text-sm font-extrabold">5. Zaklad sharti va rozilik</span>
+          <span class="text-xs font-bold text-[#0057FF] dark:text-sky-300">5 / 5</span>
+        </div>
+        <div class="rounded-2xl bg-blue-500/10 border border-blue-400/30 p-3.5 space-y-2 text-xs leading-relaxed">
+          <p id="ordDepositMainText" class="font-semibold">
+            Oldindan to‘liq to‘lov yo‘q — faqat buyurtma qabul qilinishi uchun <b class="text-[#0057FF] dark:text-sky-300" id="ordDepositInline">100 000 so‘m</b> zaklad tashlab berasiz. Qolganini video tayyor bo‘lgach to‘laysiz.
+          </p>
+          <p id="ordDepositIncludedText" class="font-bold text-emerald-600 dark:text-emerald-300">
+            ✓ Muhim: Zaklad narxi umumiy video summasining ichiga kiradi, alohida qo‘shimcha to‘lov emas!
+          </p>
+        </div>
+        <button type="button" onclick="toggleConsent()" id="ordConsentBtn"
+                class="choice-chip w-full py-3 px-4 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+          <span id="ordConsentBox">⬜</span>
+          <span id="ordConsentText">Shartlar bilan tanishdim va roziman</span>
+        </button>
+      </div>
+
+      <!-- Summary & Submit -->
+      <div class="liquid-glass rounded-3xl p-4 space-y-2.5">
+        <div class="flex justify-between text-xs">
+          <span id="ordTotalLabel" class="opacity-75 font-semibold">Jami narx:</span>
+          <span id="ordTotalVal" class="font-black text-sm">0 so‘m</span>
+        </div>
+        <div class="flex justify-between text-xs">
+          <span id="ordDepLabel" class="opacity-75 font-semibold">Zaklad (umumiy narx ichida):</span>
+          <span id="ordDepVal" class="font-extrabold text-[#0057FF] dark:text-sky-300">100 000 so‘m</span>
+        </div>
+        <div class="h-px bg-current opacity-10"></div>
+        <div class="flex justify-between text-xs">
+          <span id="ordRemLabel" class="opacity-75 font-semibold">Qolgan to‘lov (video tayyor bo‘lgach):</span>
+          <span id="ordRemVal" class="font-black text-emerald-600 dark:text-emerald-300">0 so‘m</span>
+        </div>
+
+        <button type="button" onclick="sendVideoOrder()"
+                class="btn-primary w-full mt-2 py-3.5 px-5 rounded-full text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+          <span id="ordSubmitLabel">Buyurtma berish (@aiuzbadmin)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TEZ KUNDA ==================== -->
+    <section id="section-3" class="tab-section space-y-4">
+      <div class="liquid-glass rounded-[2rem] p-6 space-y-4">
+        <span class="liquid-pill inline-block px-3.5 py-1 rounded-full text-xs font-extrabold text-[#0057FF] dark:text-sky-300">
+          🚀 TEZ KUNDA
+        </span>
+        <h2 id="soonHeading" class="text-2xl font-black">Yangi AI imkoniyatlar</h2>
+        <p id="soonDesc" class="text-xs opacity-75">AIUZBX ekotizimida yaqin kunlarda ishga tushadigan loyihalar:</p>
+
+        <div class="space-y-3 pt-1">
+          <div class="liquid-pill rounded-2xl p-4">
+            <div class="text-sm font-extrabold">📱 AIUZBX Mobile App (Android & iOS)</div>
+            <p class="text-xs opacity-75 mt-1">Barcha darslar, promptlar va AI vositalar bitta mobil ilovada.</p>
+          </div>
+          <div class="liquid-pill rounded-2xl p-4">
+            <div class="text-sm font-extrabold">✍️ AI Prompt Generator</div>
+            <p class="text-xs opacity-75 mt-1">O‘zbek tilidagi g‘oyani professional inglizcha promptga aylantiruvchi vosita.</p>
+          </div>
+          <div class="liquid-pill rounded-2xl p-4">
+            <div class="text-sm font-extrabold">🤖 Avtomatik Kabinet</div>
+            <p class="text-xs opacity-75 mt-1">Buyurtmalar holatini ilovaning o‘zida jonli kuzatish tizimi.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROFIL ==================== -->
+    <section id="section-4" class="tab-section space-y-4">
+      <div class="liquid-glass rounded-[2rem] p-6 space-y-4">
+        <div class="flex items-center gap-3.5">
+          <div id="profAvatar" class="w-14 h-14 rounded-full bg-gradient-to-br from-[#0a84ff] to-[#0052e0] text-white font-black text-xl flex items-center justify-center shrink-0">
+            AI
+          </div>
+          <div>
+            <h2 id="profName" class="text-lg font-black">AIUZBX Foydalanuvchisi</h2>
+            <p id="profUser" class="text-xs opacity-75">@telegram_user</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button type="button" onclick="openAdminLink()" class="liquid-pill py-3 px-4 rounded-2xl text-xs font-extrabold cursor-pointer">
+            💬 @aiuzbadmin
+          </button>
+          <button type="button" onclick="sendReceiptToBot()" class="liquid-pill py-3 px-4 rounded-2xl text-xs font-extrabold cursor-pointer">
+            🤖 @aiuzbx_bot
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== TELEGRAM-STYLE 5-TAB FLOATING LIQUID GLASS DOCK ==================== -->
+  <nav class="fixed bottom-3 inset-x-3 z-30 max-w-xl mx-auto">
+    <div id="bottomDock" class="liquid-dock relative rounded-full p-1.5 grid grid-cols-5">
+      <div id="dockSlider" class="dock-slider"></div>
+
+      <button type="button" onclick="activateTab(0)" id="dock-0" class="dock-item active py-2 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">🏠</span>
+        <span id="dockLbl0" class="text-[10px] font-extrabold">Asosiy</span>
+      </button>
+      <button type="button" onclick="activateTab(1)" id="dock-1" class="dock-item py-2 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">🎓</span>
+        <span id="dockLbl1" class="text-[10px] font-extrabold">Kurslar</span>
+      </button>
+      <button type="button" onclick="activateTab(2)" id="dock-2" class="dock-item py-2 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">➕</span>
+        <span id="dockLbl2" class="text-[10px] font-extrabold">Buyurtma</span>
+      </button>
+      <button type="button" onclick="activateTab(3)" id="dock-3" class="dock-item py-2 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">🚀</span>
+        <span id="dockLbl3" class="text-[10px] font-extrabold">Tez kunda</span>
+      </button>
+      <button type="button" onclick="activateTab(4)" id="dock-4" class="dock-item py-2 flex flex-col items-center justify-center gap-0.5 cursor-pointer">
+        <span class="text-base leading-none">👤</span>
+        <span id="dockLbl4" class="text-[10px] font-extrabold">Profil</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== OFFICIAL COURSE PAYMENT SCREEN (EXACT index_2.html IN MATCHING LIQUID GLASS) ==================== -->
+  <div id="officialPaymentView" class="hidden fixed inset-0 z-50 overflow-y-auto px-4 pt-3 pb-10" style="background-color: var(--bg-base); background-image: radial-gradient(circle at 14% 10%, var(--orb-1) 0%, transparent 45%), radial-gradient(circle at 86% 24%, var(--orb-2) 0%, transparent 46%);">
+    <div class="max-w-md mx-auto space-y-3.5">
+
+      <!-- Top Marquee Capsules -->
+      <div class="marquee-wrap w-full">
+        <div id="payCapsulesTrack" class="marquee-track"></div>
+      </div>
+
+      <!-- Back Button & Header -->
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" onclick="closeOfficialPayment()"
+                class="liquid-pill px-4 py-2 rounded-full text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+          <span>←</span>
+          <span id="payBackLabel">Orqaga</span>
+        </button>
+        <span class="discount-badge px-3.5 py-1 rounded-full text-xs font-black">-90%</span>
+      </div>
+
+      <!-- Logo + Official Payment Header -->
+      <div class="liquid-glass rounded-[1.75rem] p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <svg class="w-11 h-11 shrink-0" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="95" fill="#edf5ff" stroke="#38bdf8" stroke-width="6"/>
+            <path d="M40 118 L76 42 Q81 33 91 33 L99 33 Q108 33 112 42 L134 118 L108 118 L103 102 C92 92 74 92 63 105 L56 118 Z M82 81 L97 81 L90 58 Z" fill="#0057ff"/>
+            <circle cx="148" cy="48" r="14" fill="#0057ff"/>
+            <rect x="136" y="68" width="24" height="50" rx="8" fill="#0057ff"/>
+            <text x="100" y="160" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="44" letter-spacing="2" fill="#061637">UZB</text>
+          </svg>
+          <div>
+            <h2 class="text-lg font-black tracking-tight leading-tight">
+              AIUZBX <span class="text-[#0057FF] dark:text-sky-300">MINI KURS</span>
+            </h2>
+            <p id="paySubtitle" class="text-xs opacity-80 font-medium">Rasmiy to‘lov oynasi</p>
+          </div>
+        </div>
+        <span class="discount-badge px-3.5 py-1 rounded-full text-xs font-black">-90%</span>
+      </div>
+
+      <!-- 15-Minute Countdown Timer -->
+      <div class="liquid-glass rounded-[1.75rem] p-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="timer-pulse w-11 h-11 rounded-2xl bg-sky-400/20 border border-sky-400/40 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#0057FF] dark:text-sky-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <div>
+            <p id="payTimeTitle" class="text-[11px] font-bold uppercase tracking-wider text-[#0057FF] dark:text-sky-300">To‘lov uchun vaqt</p>
+            <p id="payTimeStatus" class="text-xs opacity-80 font-medium">Chegirma narx band qilindi</p>
+          </div>
+        </div>
+        <div id="pay15MinDisplay" class="text-2xl font-black tracking-wider tabular-nums">15:00</div>
+      </div>
+
+      <!-- Price Summary Card -->
+      <div class="liquid-glass rounded-[1.75rem] p-4 flex items-center justify-between gap-3">
+        <div>
+          <p id="paySumTitle" class="text-[11px] font-bold uppercase tracking-wider opacity-75">To‘lov summasi</p>
+          <div class="flex items-baseline gap-2.5 mt-0.5">
+            <span id="paySumNew" class="text-2xl font-black">99 000 so‘m</span>
+            <span id="paySumOld" class="price-strike text-xs font-bold">999 000</span>
+          </div>
+        </div>
+        <button type="button" onclick="copyValue('99000', 'btnCopySum')" id="btnCopySum"
+                class="liquid-pill px-3.5 py-2 rounded-full text-xs font-extrabold active:scale-95 transition-transform cursor-pointer">
+          Nusxalash
+        </button>
+      </div>
+
+      <!-- Bank Card Block (HUMO / UZCARD) -->
+      <div class="bank-card rounded-[2rem] p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <span id="payCardTransfer" class="text-[11px] font-bold uppercase tracking-widest text-sky-100/90">Karta orqali o‘tkazma</span>
+          <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[10px] font-extrabold tracking-wider">HUMO / UZCARD</span>
+        </div>
+
+        <div>
+          <p id="payCardNumLbl" class="text-[11px] text-sky-100/80 font-medium mb-1">Karta raqami</p>
+          <div class="text-2xl font-black tracking-widest text-white select-all leading-none">
+            4073 4200 6872 6854
+          </div>
+        </div>
+
+        <div class="flex items-end justify-between gap-3 pt-1">
+          <div>
+            <p id="payCardHolderLbl" class="text-[11px] text-sky-100/80 font-medium">Karta egasi</p>
+            <p class="text-base font-extrabold text-white tracking-wide">Abbosova Dilnura</p>
+          </div>
+          <button type="button" onclick="copyValue('4073420068726854', 'btnCopyCard')" id="btnCopyCard"
+                  class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white text-[#041230] text-xs font-extrabold shadow-xl active:scale-95 transition-transform cursor-pointer">
+            <svg class="w-4 h-4 text-[#0057FF]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            Nusxalash
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Step Post-Payment Instructions -->
+      <div class="liquid-glass rounded-[1.75rem] p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 id="payNextStepsTitle" class="text-xs font-extrabold uppercase tracking-wider text-[#0057FF] dark:text-sky-300">
+            To‘lovdan keyingi qadamlar
+          </h3>
+          <span class="text-[11px] font-bold text-emerald-500">⚡ Tezkor kirish</span>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#0a84ff] to-[#0057ff] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <p id="payStep1" class="text-sm leading-snug">
+            Yuqoridagi karta raqamiga <b>99 000 so‘m</b> o‘tkazing va to‘lov chekini (skrinshotini) saqlab oling.
+          </p>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-gradient-to-br from-[#0a84ff] to-[#0057ff] text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <p id="payStep2" class="text-sm leading-snug">
+            Chekni <b>adminga emas, botga yuboring</b> (pastdagi tugmani bosib bot chatiga qayting va chekni tashlang).
+          </p>
+        </div>
+
+        <div class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 text-white text-xs font-black flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <p id="payStep3" class="text-sm leading-snug">
+            <b>Admin tekshiradi va tasdiqlanishi bilan sizga 1 martalik havola beriladi</b> — u orqali yopiq kurs kanaliga qo‘shilasiz!
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-blue-500/10 border border-blue-400/35 px-3.5 py-2.5 flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-[#0057FF] dark:text-sky-300 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <p id="payNoticeText" class="text-xs font-bold leading-snug">
+            Diqqat: Chekni adminga emas, faqat botga yuboring. Berilgan 1 martalik havola faqat siz uchun ishlaydi.
+          </p>
+        </div>
+      </div>
+
+      <!-- Send Receipt to Bot CTA -->
+      <button type="button" onclick="sendReceiptToBot()"
+              class="btn-primary w-full py-4 px-5 rounded-full text-sm sm:text-base font-extrabold flex items-center justify-center gap-2.5 cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+        </svg>
+        <span id="paySendBtnLabel">Chekni botga yuborish</span>
+      </button>
+
+      <div class="text-center pt-1">
+        <button type="button" onclick="openAdminLink()"
+                class="text-xs font-semibold opacity-75 hover:opacity-100 underline underline-offset-4 cursor-pointer">
+          Savolingiz bormi? @aiuzbadmin ga yozing
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== ORDER CONFIRMATION MODAL ==================== -->
+  <div id="ordConfirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="liquid-glass w-full max-w-md rounded-[2rem] p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black">✅ Buyurtma tayyor!</h3>
+        <button type="button" onclick="closeOrdConfirmModal()" class="liquid-pill w-8 h-8 rounded-full font-bold cursor-pointer">✕</button>
+      </div>
+      <textarea id="ordFinalMsgText" rows="7" readonly
+                class="w-full p-3.5 rounded-2xl text-xs font-semibold border border-blue-300/40 focus:outline-none"
+                style="background: var(--input-bg); color: var(--text-main);"></textarea>
+      <div class="grid grid-cols-1 gap-2.5">
+        <a id="ordTgDirectHref" href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer"
+           class="btn-primary w-full py-3.5 rounded-full text-xs sm:text-sm font-extrabold text-center">
+          Telegramda @aiuzbadmin ga yuborish
+        </a>
+        <button type="button" onclick="copyOrdFinalMsg()" id="btnCopyOrdMsg"
+                class="liquid-pill w-full py-3 rounded-full text-xs font-extrabold cursor-pointer">
+          Xabarni nusxalash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== TELEGRAM WEBAPP INIT ====================
+    const BOT_USERNAME = 'aiuzbx_bot';
+    const ADMIN_USERNAME = 'aiuzbadmin';
+    const tg = window.Telegram && window.Telegram.WebApp;
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        const u = tg.initDataUnsafe.user;
+        const name = [u.first_name, u.last_name].filter(Boolean).join(' ');
+        if (name) {
+          document.getElementById('profName').textContent = name;
+          document.getElementById('profAvatar').textContent = name.slice(0, 2).toUpperCase();
+        }
+        if (u.username) {
+          document.getElementById('profUser').textContent = '@' + u.username;
+        }
+      }
+    }
+
+    // ==================== CURRENCY & 6 LANGUAGES ====================
+    const fxRates = {
+      uz: { rate: 1, unit: 'so‘m', step: 1000 },
+      ru: { rate: 0.0078, unit: '₽', step: 10 },
+      kk: { rate: 0.039, unit: '₸', step: 50 },
+      tg: { rate: 0.00085, unit: 'сом.', step: 1 },
+      en: { rate: 0.000078, unit: '$', step: 1 },
+      ky: { rate: 0.0068, unit: 'сом', step: 10 }
+    };
+
+    let activeLang = 'uz';
+    let darkTheme = false;
+
+    function money(uzs) {
+      const f = fxRates[activeLang] || fxRates.uz;
+      if (activeLang === 'uz') return uzs.toLocaleString('ru-RU') + ' so‘m';
+      const raw = uzs * f.rate;
+      const val = f.step > 1 ? Math.round(raw / f.step) * f.step : Math.max(1, Math.round(raw));
+      return activeLang === 'en' ? '$' + val : val.toLocaleString('ru-RU') + ' ' + f.unit;
+    }
+
+    const dict = {
+      uz: {
+        badge: '🇺🇿 UZ',
+        headline: 'biz bilan barchasi tez va osonroq',
+        dock: ['Asosiy', 'Kurslar', 'Buyurtma', 'Tez kunda', 'Profil'],
+        homeTitle: 'AIUZBX — biz bilan barchasi tez va osonroq',
+        homeDesc: 'Sun’iy intellekt bo‘yicha 20+ amaliy darslardan iborat Mini Kurs, professional AI reklama va hikoya videolarini buyurtma qilish hamda raqamli AI xizmatlar yagona ilovada.',
+        homeCourseBtn: 'Kursga o‘tish',
+        homeOrderBtn: 'Video buyurtma',
+        uzBtn: '🇺🇿 Darslar o‘zbek tilida tayyorlangan',
+        uzDesc: 'Barcha video darslar sodda va tushunarli o‘zbek tilida yozilgan. Istalgan mamlakatdan bemalol o‘rganishingiz mumkin.',
+        buyBtn: 'Kursni sotib olish',
+        lessonsH: '🎓 20+ Amaliy darslar ro‘yxati',
+        bonusH: '🎁 +5 ta Bonus dars (mutlaqo bepul)',
+        faqH: '❓ Ko‘p beriladigan savollar',
+        ordH: '🎬 AI Video Buyurtma',
+        ordSub: '5 ta bosqichni tanlang va buyurtmani adminga yuboring',
+        s1: '1. Video turini tanlang',
+        s2: '2. Davomiyligi va narxi',
+        s3: '3. Ovozlashtirish',
+        s4: '4. Tayyorlash muddati',
+        s5: '5. Zaklad sharti va rozilik',
+        consent: 'Shartlar bilan tanishdim va roziman',
+        submitOrd: 'Buyurtma berish (@aiuzbadmin)',
+        back: 'Orqaga',
+        paySub: 'Rasmiy to‘lov oynasi',
+        payTimeT: 'To‘lov uchun vaqt',
+        payTimeS: 'Chegirma narx band qilindi',
+        paySumT: 'To‘lov summasi',
+        paySend: 'Chekni botga yuborish',
+        copy: 'Nusxalash',
+        copied: '✓ Nusxalandi!'
+      },
+      ru: {
+        badge: '🇷🇺 RU',
+        headline: 'с нами всё быстрее и проще',
+        dock: ['Главная', 'Курсы', 'Заказ', 'Скоро', 'Профиль'],
+        homeTitle: 'AIUZBX — с нами всё быстрее и проще',
+        homeDesc: 'Мини-курс из 20+ практических уроков по ИИ, заказ профессиональных AI-видео и цифровые сервисы в одном приложении.',
+        homeCourseBtn: 'Перейти к курсу',
+        homeOrderBtn: 'Заказать видео',
+        uzBtn: '🇺🇿 Уроки записаны на узбекском языке',
+        uzDesc: 'Все видеоуроки записаны на простом и понятном узбекском языке.',
+        buyBtn: 'Купить курс',
+        lessonsH: '🎓 Список 20+ практических уроков',
+        bonusH: '🎁 +5 бонусных уроков (бесплатно)',
+        faqH: '❓ Частые вопросы',
+        ordH: '🎬 Заказ AI-видео',
+        ordSub: 'Выберите 5 шагов и отправьте заказ администратору',
+        s1: '1. Выберите тип видео',
+        s2: '2. Длительность и цена',
+        s3: '3. Озвучка',
+        s4: '4. Срок изготовления',
+        s5: '5. Условие задатка и согласие',
+        consent: 'Ознакомлен(а) с условиями и согласен(на)',
+        submitOrd: 'Оформить заказ (@aiuzbadmin)',
+        back: 'Назад',
+        paySub: 'Официальное окно оплаты',
+        payTimeT: 'Время на оплату',
+        payTimeS: 'Скидочная цена забронирована',
+        paySumT: 'Сумма к оплате',
+        paySend: 'Отправить чек в бот',
+        copy: 'Копировать',
+        copied: '✓ Скопировано!'
+      },
+      kk: {
+        badge: '🇰🇿 KK',
+        headline: 'бізбен бәрі жылдам әрі оңай',
+        dock: ['Басты', 'Курстар', 'Тапсырыс', 'Жақында', 'Профиль'],
+        homeTitle: 'AIUZBX — бізбен бәрі жылдам әрі оңай',
+        homeDesc: 'ЖИ бойынша 20+ практикалық сабақтан тұратын Мини-курс және кәсіби AI бейне тапсырыстары.',
+        homeCourseBtn: 'Курсқа өту',
+        homeOrderBtn: 'Бейне тапсырыс',
+        uzBtn: '🇺🇿 Сабақтар өзбек тілінде дайындалған',
+        uzDesc: 'Барлық бейнесабақтар түсінікті өзбек тілінде жазылған.',
+        buyBtn: 'Курсты сатып алу',
+        lessonsH: '🎓 20+ практикалық сабақтар тізімі',
+        bonusH: '🎁 +5 бонустық сабақ (тегін)',
+        faqH: '❓ Жиі қойылатын сұрақтар',
+        ordH: '🎬 AI Бейне Тапсырыс',
+        ordSub: '5 қадамды таңдап, тапсырысты админге жіберіңіз',
+        s1: '1. Бейне түрін таңдаңыз',
+        s2: '2. Ұзақтығы мен бағасы',
+        s3: '3. Дыбыстау',
+        s4: '4. Дайындау мерзімі',
+        s5: '5. Алдын ала төлем шарты және келісім',
+        consent: 'Шарттармен таныстым және келісемін',
+        submitOrd: 'Тапсырыс беру (@aiuzbadmin)',
+        back: 'Артқа',
+        paySub: 'Ресми төлем терезесі',
+        payTimeT: 'Төлем уақыты',
+        payTimeS: 'Жеңілдік бағасы бекітілді',
+        paySumT: 'Төлем сомасы',
+        paySend: 'Чекті ботқа жіберу',
+        copy: 'Көшіру',
+        copied: '✓ Көшірілді!'
+      },
+      tg: {
+        badge: '🇹🇯 TG',
+        headline: 'бо мо ҳама чиз тезтар ва осонтар аст',
+        dock: ['Асосӣ', 'Курсҳо', 'Фармоиш', 'Ба зудӣ', 'Профил'],
+        homeTitle: 'AIUZBX — бо мо ҳама чиз тезтар ва осонтар аст',
+        homeDesc: 'Мини-курс бо 20+ дарсҳои амалӣ оид ба AI ва фармоиши видеоҳои касбии AI.',
+        homeCourseBtn: 'Гузаштан ба курс',
+        homeOrderBtn: 'Фармоиши видео',
+        uzBtn: '🇺🇿 Дарсҳо бо забони ӯзбекӣ омода шудаанд',
+        uzDesc: 'Ҳамаи дарсҳои видеоӣ бо забони сода ва фаҳмои ӯзбекӣ сабт шудаанд.',
+        buyBtn: 'Харидани курс',
+        lessonsH: '🎓 Рӯйхати 20+ дарсҳои амалӣ',
+        bonusH: '🎁 +5 дарси бонусӣ (ройгон)',
+        faqH: '❓ Саволҳои маъмул',
+        ordH: '🎬 Фармоиши AI Видео',
+        ordSub: '5 марҳиларо интихоб кунед ва ба админ фиристед',
+        s1: '1. Намуди видеоро интихоб кунед',
+        s2: '2. Давомнокӣ ва нарх',
+        s3: '3. Овоздиҳӣ',
+        s4: '4. Мӯҳлати омодасозӣ',
+        s5: '5. Шарти пешпардохт ва розигӣ',
+        consent: 'Бо шартҳо шинос шудам ва розиам',
+        submitOrd: 'Фармоиш додан (@aiuzbadmin)',
+        back: 'Ба қафо',
+        paySub: 'Равзанаи расмии пардохт',
+        payTimeT: 'Вақт барои пардохт',
+        payTimeS: 'Нархи тахфиф банд шуд',
+        paySumT: 'Маблағи пардохт',
+        paySend: 'Чекро ба бот фиристодан',
+        copy: 'Нусхабардорӣ',
+        copied: '✓ Нусха шуд!'
+      },
+      en: {
+        badge: '🇬🇧 EN',
+        headline: 'everything is faster and easier with us',
+        dock: ['Home', 'Courses', 'Order', 'Soon', 'Profile'],
+        homeTitle: 'AIUZBX — everything is faster and easier with us',
+        homeDesc: '20+ hands-on AI lessons in our Mini Course, custom cinematic AI videos, and smart digital tools in one app.',
+        homeCourseBtn: 'Go to Course',
+        homeOrderBtn: 'Order Video',
+        uzBtn: '🇺🇿 Lessons are recorded in Uzbek',
+        uzDesc: 'All video lessons are recorded in clear, easy-to-follow Uzbek.',
+        buyBtn: 'Buy Course',
+        lessonsH: '🎓 20+ Practical Lessons List',
+        bonusH: '🎁 +5 Bonus Lessons (Free)',
+        faqH: '❓ Frequently Asked Questions',
+        ordH: '🎬 AI Video Order',
+        ordSub: 'Choose 5 steps and send your order to admin',
+        s1: '1. Choose Video Type',
+        s2: '2. Duration & Price',
+        s3: '3. Voiceover',
+        s4: '4. Delivery Time',
+        s5: '5. Deposit Policy & Agreement',
+        consent: 'I have read and agree to the terms',
+        submitOrd: 'Place Order (@aiuzbadmin)',
+        back: 'Back',
+        paySub: 'Official Payment Window',
+        payTimeT: 'Time left to pay',
+        payTimeS: 'Discount price reserved',
+        paySumT: 'Payment Amount',
+        paySend: 'Send Receipt to Bot',
+        copy: 'Copy',
+        copied: '✓ Copied!'
+      },
+      ky: {
+        badge: '🇰🇬 KY',
+        headline: 'биз менен баары тез жана оңой',
+        dock: ['Башкы', 'Курстар', 'Буйрутма', 'Жакында', 'Профиль'],
+        homeTitle: 'AIUZBX — биз менен баары тез жана оңой',
+        homeDesc: 'ЖИ боюнча 20+ практикалык сабактан турган Мини-курс жана кесипкөй AI видео буйрутмалары.',
+        homeCourseBtn: 'Курска өтүү',
+        homeOrderBtn: 'Видео буйрутма',
+        uzBtn: '🇺🇿 Сабактар өзбек тилинде даярдалган',
+        uzDesc: 'Бардык видео сабактар түшүнүктүү өзбек тилинде жазылган.',
+        buyBtn: 'Курсту сатып алуу',
+        lessonsH: '🎓 20+ практикалык сабактар тизмеси',
+        bonusH: '🎁 +5 бонустук сабак (бекер)',
+        faqH: '❓ Көп берилүүчү суроолор',
+        ordH: '🎬 AI Видео Буйрутма',
+        ordSub: '5 кадамды тандап, админге жөнөтүңүз',
+        s1: '1. Видео түрүн тандаңыз',
+        s2: '2. Узактыгы жана баасы',
+        s3: '3. Үн коштоо',
+        s4: '4. Даярдоо мөөнөтү',
+        s5: '5. Алдын ала төлөм шарты жана макулдук',
+        consent: 'Шарттар менен тааныштым жана макулмун',
+        submitOrd: 'Буйрутма берүү (@aiuzbadmin)',
+        back: 'Артка',
+        paySub: 'Расмий төлөм терезеси',
+        payTimeT: 'Төлөм убактысы',
+        payTimeS: 'Арзандатуу баасы бекитилди',
+        paySumT: 'Төлөм суммасы',
+        paySend: 'Чекти ботко жөнөтүү',
+        copy: 'Көчүрүү',
+        copied: '✓ Көчүрүлдү!'
+      }
+    };
+
+    // ==================== THEME & LANGUAGE ====================
+    function toggleTheme() {
+      darkTheme = !darkTheme;
+      document.body.classList.toggle('dark-mode', darkTheme);
+      document.getElementById('themeBtn').textContent = darkTheme ? '☀️' : '🌙';
+      if (tg && tg.setHeaderColor) {
+        tg.setHeaderColor(darkTheme ? '#030e26' : '#e7f0ff');
+        tg.setBackgroundColor(darkTheme ? '#030e26' : '#e7f0ff');
+      }
+    }
+
+    function toggleLangDropdown() {
+      document.getElementById('langMenu').classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const m = document.getElementById('langMenu');
+      const b = document.getElementById('langTriggerBtn');
+      if (m && b && !m.contains(e.target) && !b.contains(e.target)) m.classList.add('hidden');
+    });
+
+    function changeLanguage(lang) {
+      activeLang = lang;
+      document.getElementById('langMenu').classList.add('hidden');
+      const t = dict[lang] || dict.uz;
+
+      document.getElementById('langBadgeText').textContent = t.badge;
+      document.getElementById('hdrHeadline').textContent = t.headline;
+      for (let i = 0; i < 5; i++) {
+        document.getElementById('dockLbl' + i).textContent = t.dock[i];
+      }
+
+      document.getElementById('homeHeroTitle').textContent = t.homeTitle;
+      document.getElementById('homeHeroDesc').textContent = t.homeDesc;
+      document.getElementById('homeCtaCourse').textContent = t.homeCourseBtn;
+      document.getElementById('homeCtaOrder').textContent = t.homeOrderBtn;
+
+      document.getElementById('courseUzNoticeBtn').textContent = t.uzBtn;
+      document.getElementById('courseUzNoticeDesc').textContent = t.uzDesc;
+      document.getElementById('courseBuyBtnLabel').textContent = t.buyBtn;
+      document.getElementById('courseLessonsHeading').textContent = t.lessonsH;
+      document.getElementById('courseBonusHeading').textContent = t.bonusH;
+      document.getElementById('courseFaqHeading').textContent = t.faqH;
+
+      document.getElementById('ordHeaderTitle').textContent = t.ordH;
+      document.getElementById('ordHeaderSub').textContent = t.ordSub;
+      document.getElementById('ordStep1Label').textContent = t.s1;
+      document.getElementById('ordStep2Label').textContent = t.s2;
+      document.getElementById('ordStep3Label').textContent = t.s3;
+      document.getElementById('ordStep4Label').textContent = t.s4;
+      document.getElementById('ordStep5Label').textContent = t.s5;
+      document.getElementById('ordConsentText').textContent = t.consent;
+      document.getElementById('ordSubmitLabel').textContent = t.submitOrd;
+
+      document.getElementById('payBackLabel').textContent = t.back;
+      document.getElementById('paySubtitle').textContent = t.paySub;
+      document.getElementById('payTimeTitle').textContent = t.payTimeT;
+      document.getElementById('payTimeStatus').textContent = t.payTimeS;
+      document.getElementById('paySumTitle').textContent = t.paySumT;
+      document.getElementById('paySendBtnLabel').textContent = t.paySend;
+      document.getElementById('btnCopySum').textContent = t.copy;
+
+      document.getElementById('coursePriceNew').textContent = money(99000);
+      document.getElementById('coursePriceOld').textContent = money(999000);
+      document.getElementById('paySumNew').textContent = money(99000);
+      document.getElementById('paySumOld').textContent = money(999000);
+      document.getElementById('ordDepositInline').textContent = money(100000);
+
+      buildMarqueeCapsules();
+      drawOrderDurations();
+      drawOrderVoice();
+      refreshOrderSummary();
+    }
+
+    // ==================== 5-TAB NAVIGATION + DRAG/SWIPE DOCK ====================
+    let currentTab = 0;
+
+    function activateTab(index) {
+      currentTab = Math.max(0, Math.min(4, index));
+      document.querySelectorAll('.tab-section').forEach((sec, i) => {
+        sec.classList.toggle('active', i === currentTab);
+      });
+      document.querySelectorAll('.dock-item').forEach((btn, i) => {
+        btn.classList.toggle('active', i === currentTab);
+      });
+      const slider = document.getElementById('dockSlider');
+      slider.style.transform = `translateX(${currentTab * 100}%)`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    (function setupDockSwipe() {
+      const dock = document.getElementById('bottomDock');
+      let dragging = false;
+
+      function pickTabFromClientX(clientX) {
+        const rect = dock.getBoundingClientRect();
+        const rel = Math.max(0, Math.min(rect.width - 1, clientX - rect.left));
+        const idx = Math.floor((rel / rect.width) * 5);
+        if (idx !== currentTab) activateTab(idx);
+      }
+
+      dock.addEventListener('touchstart', (e) => {
+        dragging = true;
+        if (e.touches[0]) pickTabFromClientX(e.touches[0].clientX);
+      }, { passive: true });
+
+      dock.addEventListener('touchmove', (e) => {
+        if (!dragging || !e.touches[0]) return;
+        pickTabFromClientX(e.touches[0].clientX);
+      }, { passive: true });
+
+      dock.addEventListener('touchend', () => { dragging = false; });
+    })();
+
+    // ==================== KURSLAR CONTENT ====================
+    const lessonsData = [
+      'Google va Gemini darsliklari bilan tanishtiruv',
+      'ChatGPT va Claude AI bilan professional ishlash',
+      'Mukammal prompt yozish formulasi va sirlari',
+      'AI yordamida realistik va reklama rasmlari yaratish',
+      'Personaj yuzini saqlab qolish (Character Consistency)',
+      'Mahsulotlar uchun studiyasiz reklama fotosessiyasi',
+      'AI video generatsiya: matndan kinematik video yaratish',
+      'Rasmlarni jonlantirish va dinamik harakat berish',
+      'Mahsulot va rasmlarni gapirtirish (Lip-Sync)',
+      'AI avatar yaratish va blog uchun ishlatish',
+      'Sun’iy intellekt orqali diktorlik ovozi yaratish',
+      'Mualliflik huquqidan xoli AI musiqa va effektlar',
+      'Trend va viral Reels/Shorts ssenariylarini yozish',
+      'CapCut’da professional montaj va rang berish',
+      'Avtomatik subtitrlar va zamonaviy o‘tishlar (Transitions)',
+      'Eski va sifatsiz suratlarni AI bilan tiklash (Upscale)',
+      'Reklama roligi: g‘oyadan tayyor mahsulotgacha',
+      'Instagram sahifani qadoqlash va kontent tizimi',
+      'Telegram kanal yurgizish va auditoriya yig‘ish',
+      'AI ko‘nikmalari orqali birinchi daromadga chiqish'
+    ];
+
+    const bonusesData = [
+      { title: 'Tayyor Promptlar to‘plami', desc: 'Sinovdan o‘tgan eng kuchli rasm va video prompt shablonlari.' },
+      { title: 'Salbiy (Negative) promptlar', desc: 'Xatolarni yo‘qotish va sifatni 2 barobar oshirish sirlari.' },
+      { title: 'Bepul AI servislar ro‘yxati', desc: 'Pul sarflamasdan ishlash mumkin bo‘lgan eng zo‘r vositalar.' },
+      { title: 'Mijoz topish va narx belgilash', desc: 'Xizmatingizni bizneslarga qanday sotish bo‘yicha qo‘llanma.' },
+      { title: 'Yopiq hamjamiyat va yangilanishlar', desc: 'Kursga qo‘shiladigan barcha yangi darslar siz uchun bepul.' }
+    ];
+
+    const faqData = [
+      {
+        q: 'Kursga qanday ro‘yxatdan o‘tiladi va to‘lov qilinadi?',
+        a: '«Kursni sotib olish» tugmasini bosib, karta raqamiga 99 000 so‘m o‘tkazasiz va chekni @aiuzbx_bot botiga yuborasiz. Admin tasdiqlashi bilan sizga 1 martalik yopiq kanal havolasi beriladi.'
+      },
+      {
+        q: 'Kursni o‘rganish uchun kompyuter shartmi?',
+        a: 'Yo‘q, barcha darslarni oddiy smartfon orqali ham bemalol o‘rganib, amalda qo‘llashingiz mumkin. Kompyuteringiz bo‘lsa, yanada qulay bo‘ladi.'
+      },
+      {
+        q: 'Darslar qachongacha ochiq turadi?',
+        a: 'Bir marta to‘lov qilasiz — kursga umrbod kirish huquqiga ega bo‘lasiz va kelajakda qo‘shiladigan barcha yangi darslar siz uchun tekin bo‘ladi.'
+      },
+      {
+        q: 'Qo‘shimcha savollarim bo‘lsa kimga murojaat qilaman?',
+        a: 'Istalgan savol va murojaatlar bo‘yicha Telegram orqali @aiuzbadmin akkauntiga yozishingiz mumkin.'
+      }
+    ];
+
+    function buildMarqueeCapsules() {
+      const caps = [
+        { text: 'AIUZBX — KURS', color: '#0057FF' },
+        { text: money(99000), color: '#10b981' },
+        { text: 'Umrbod kirish', color: '#0ea5e9' },
+        { text: 'Yangiliklar tekin', color: '#f59e0b' },
+        { text: '20+ amaliy dars', color: '#06b6d4' },
+        { text: '5+ bonus dars', color: '#8b5cf6' }
+      ];
+      const markup = caps.map(c => `
+        <div class="liquid-capsule" onclick="openOfficialPayment()">
+          <span class="w-2 h-2 rounded-full shrink-0" style="background:${c.color}; box-shadow:0 0 8px ${c.color};"></span>
+          <span>${c.text}</span>
+        </div>
+      `).join('');
+      const full = markup + markup + markup + markup;
+      document.getElementById('courseCapsulesTrack').innerHTML = full;
+      document.getElementById('payCapsulesTrack').innerHTML = full;
+    }
+
+    function renderCourseLists() {
+      document.getElementById('lessonsContainer').innerHTML = lessonsData.map((title, i) => `
+        <div class="liquid-glass rounded-2xl px-4 py-3 flex items-center gap-3">
+          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-[#0a84ff] to-[#0057ff] text-white text-[11px] font-black flex items-center justify-center shrink-0">
+            ${String(i + 1).padStart(2, '0')}
+          </span>
+          <p class="text-xs sm:text-sm font-bold leading-snug">
+            <span class="text-[#0057FF] dark:text-sky-300">${i + 1}-dars:</span> ${title}
+          </p>
+        </div>
+      `).join('');
+
+      document.getElementById('bonusesContainer').innerHTML = bonusesData.map((b, i) => `
+        <div class="liquid-glass rounded-2xl p-4">
+          <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-blue-500/15 text-[#0057FF] dark:text-sky-300 font-black text-[11px] mb-1.5">
+            +${i + 1} BONUS
+          </span>
+          <h4 class="text-sm font-extrabold">${b.title}</h4>
+          <p class="text-xs opacity-75 mt-1 leading-relaxed">${b.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('faqContainer').innerHTML = faqData.map((f, i) => `
+        <div class="faq-item ${i === 0 ? 'open' : ''} liquid-glass rounded-2xl overflow-hidden">
+          <button type="button" onclick="this.closest('.faq-item').classList.toggle('open')"
+                  class="w-full px-4 py-3.5 text-left text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2 cursor-pointer">
+            <span>${f.q}</span>
+            <span class="faq-chevron transition-transform text-[#0057FF] dark:text-sky-300">▼</span>
+          </button>
+          <div class="faq-body px-4 pb-3.5 text-xs opacity-80 leading-relaxed">${f.a}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCourseLangHint() {
+      document.getElementById('courseUzNoticeBody').classList.toggle('hidden');
+    }
+
+    (function runDec5Timer() {
+      const el = document.getElementById('courseDec5Timer');
+      const end = new Date('2026-12-05T23:59:59+05:00').getTime();
+      function update() {
+        const diff = end - Date.now();
+        const neg = diff < 0;
+        const sec = Math.floor(Math.abs(diff) / 1000);
+        const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        el.textContent = `${neg ? '-' : ''}${h}:${m}:${s}`;
+      }
+      update();
+      setInterval(update, 1000);
+    })();
+
+    // ==================== OFFICIAL PAYMENT VIEW ====================
+    let pay15Timer = null;
+    let paySecs = 15 * 60;
+
+    function openOfficialPayment() {
+      const view = document.getElementById('officialPaymentView');
+      view.classList.remove('hidden');
+      view.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      start15MinPaymentTimer();
+    }
+
+    function closeOfficialPayment() {
+      document.getElementById('officialPaymentView').classList.add('hidden');
+      document.body.style.overflow = '';
+      if (pay15Timer) clearInterval(pay15Timer);
+    }
+
+    function start15MinPaymentTimer() {
+      if (pay15Timer) clearInterval(pay15Timer);
+      paySecs = 15 * 60;
+      const disp = document.getElementById('pay15MinDisplay');
+      const stat = document.getElementById('payTimeStatus');
+      function tick() {
+        const m = String(Math.floor(paySecs / 60)).padStart(2, '0');
+        const s = String(paySecs % 60).padStart(2, '0');
+        disp.textContent = `${m}:${s}`;
+        if (paySecs <= 0) {
+          clearInterval(pay15Timer);
+          stat.textContent = 'Vaqt tugadi — qayta oching';
+          return;
+        }
+        paySecs--;
+      }
+      tick();
+      pay15Timer = setInterval(tick, 1000);
+    }
+
+    function copyValue(text, btnId) {
+      const btn = document.getElementById(btnId);
+      const origHtml = btn.innerHTML;
+      const t = dict[activeLang] || dict.uz;
+
+      const onSuccess = () => {
+        if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
+        btn.textContent = t.copied;
+        setTimeout(() => { btn.innerHTML = origHtml; }, 1800);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      cb();
+    }
+
+    function sendReceiptToBot() {
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+      if (tg && tg.initData) {
+        tg.close();
+      } else {
+        window.open(`https://t.me/${BOT_USERNAME}?start=minikurs`, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    function openAdminLink() {
+      const url = `https://t.me/${ADMIN_USERNAME}`;
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    }
+
+    // ==================== 5-STEP VIDEO ORDERING ====================
+    const vTypes = [
+      '📢 Reklama videosi',
+      '🎬 AI Hikoya / Multfilm',
+      '🗣️ Talking Avatar',
+      '📱 Reels / Shorts trend',
+      '✨ Boshqa turdagi video'
+    ];
+
+    const vDurations = [
+      { label: '10 soniya', price: 150000, minIdx: 0 },
+      { label: '15 soniya', price: 200000, minIdx: 0 },
+      { label: '20 soniya', price: 250000, minIdx: 1 },
+      { label: '30 soniya', price: 350000, minIdx: 1 },
+      { label: '45 soniya', price: 450000, minIdx: 2 },
+      { label: '60 soniya', price: 550000, minIdx: 3 },
+      { label: '90 soniya', price: 750000, minIdx: 3 },
+      { label: '2 daqiqa', price: 950000, minIdx: 4 },
+      { label: '3 daqiqa', price: 1350000, minIdx: 5 },
+      { label: '5 daqiqa', price: 2100000, minIdx: 6 },
+      { label: '7 daqiqa', price: 2800000, minIdx: 7 },
+      { label: '10 daqiqa', price: 3800000, minIdx: 8 },
+      { label: '15+ daqiqa', price: 5200000, minIdx: 8 }
+    ];
+
+    const vDeadlines = [
+      { label: '2 soat', free: false },
+      { label: '6 soat', free: false },
+      { label: '12 soat', free: false },
+      { label: '1 kun', free: false },
+      { label: '2 kun', free: false },
+      { label: '3 kun', free: false },
+      { label: '5 kun', free: false },
+      { label: '7 kun', free: false },
+      { label: '10 kun', free: false },
+      { label: '⚡ Tezroq kerak', free: true }
+    ];
+
+    const ord = { type: null, dur: null, voice: null, deadline: null, consent: false };
+
+    function drawOrderTypes() {
+      document.getElementById('ordTypesList').innerHTML = vTypes.map((label, i) => `
+        <button type="button" onclick="pickOrderType(${i})"
+                class="choice-chip ${ord.type === i ? 'selected' : ''} py-3 px-3 rounded-2xl text-xs font-extrabold text-left cursor-pointer">
+          ${label}
+        </button>
+      `).join('');
+    }
+
+    function drawOrderDurations() {
+      document.getElementById('ordDurationsList').innerHTML = vDurations.map((d, i) => `
+        <button type="button" onclick="pickOrderDuration(${i})"
+                class="choice-chip ${ord.dur === i ? 'selected' : ''} py-2.5 px-2.5 rounded-2xl text-left cursor-pointer">
+          <div class="text-xs font-extrabold">${d.label}</div>
+          <div class="text-[11px] font-bold opacity-85 mt-0.5">${money(d.price)}</div>
+        </button>
+      `).join('');
+    }
+
+    function drawOrderVoice() {
+      const items = [
+        { val: 0, title: 'Kerak emas', sub: money(0) },
+        { val: 50000, title: 'AI Diktor ovozi', sub: '+' + money(50000) }
+      ];
+      document.getElementById('ordVoiceList').innerHTML = items.map(v => `
+        <button type="button" onclick="pickOrderVoice(${v.val})"
+                class="choice-chip ${ord.voice === v.val ? 'selected' : ''} py-3 px-3 rounded-2xl text-left cursor-pointer">
+          <div class="text-xs font-extrabold">${v.title}</div>
+          <div class="text-[11px] font-bold opacity-85 mt-0.5">${v.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    function drawOrderDeadlines() {
+      const min = ord.dur !== null ? vDurations[ord.dur].minIdx : 0;
+      document.getElementById('ordDeadlinesList').innerHTML = vDeadlines.map((dl, i) => {
+        const locked = !dl.free && i < min;
+        return `
+          <button type="button" ${locked ? 'disabled' : `onclick="pickOrderDeadline(${i})"`}
+                  class="choice-chip ${ord.deadline === i ? 'selected' : ''} ${locked ? 'locked' : ''} py-2.5 px-2 rounded-2xl text-xs font-extrabold text-center cursor-pointer">
+            ${dl.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function pickOrderType(i) {
+      ord.type = i;
+      document.getElementById('ordBox1').classList.remove('error-ring');
+      drawOrderTypes();
+    }
+
+    function pickOrderDuration(i) {
+      ord.dur = i;
+      document.getElementById('ordBox2').classList.remove('error-ring');
+      const min = vDurations[i].minIdx;
+      if (ord.deadline !== null && !vDeadlines[ord.deadline].free && ord.deadline < min) ord.deadline = null;
+      drawOrderDurations();
+      drawOrderDeadlines();
+      refreshOrderSummary();
+    }
+
+    function pickOrderVoice(v) {
+      ord.voice = v;
+      document.getElementById('ordBox3').classList.remove('error-ring');
+      drawOrderVoice();
+      refreshOrderSummary();
+    }
+
+    function pickOrderDeadline(i) {
+      ord.deadline = i;
+      document.getElementById('ordBox4').classList.remove('error-ring');
+      drawOrderDeadlines();
+    }
+
+    function toggleConsent() {
+      ord.consent = !ord.consent;
+      document.getElementById('ordBox5').classList.remove('error-ring');
+      const btn = document.getElementById('ordConsentBtn');
+      const box = document.getElementById('ordConsentBox');
+      btn.classList.toggle('selected', ord.consent);
+      box.textContent = ord.consent ? '✅' : '⬜';
+    }
+
+    function refreshOrderSummary() {
+      const base = ord.dur !== null ? vDurations[ord.dur].price : 0;
+      const voice = ord.voice || 0;
+      const total = base + voice;
+      const dep = 100000;
+      const rem = Math.max(0, total - dep);
+      document.getElementById('ordTotalVal').textContent = money(total);
+      document.getElementById('ordDepVal').textContent = money(dep);
+      document.getElementById('ordRemVal').textContent = money(rem);
+    }
+
+    function focusErrorStep(id) {
+      const el = document.getElementById(id);
+      el.classList.add('error-ring');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function sendVideoOrder() {
+      if (ord.type === null) return focusErrorStep('ordBox1');
+      if (ord.dur === null) return focusErrorStep('ordBox2');
+      if (ord.voice === null) return focusErrorStep('ordBox3');
+      if (ord.deadline === null) return focusErrorStep('ordBox4');
+      if (!ord.consent) return focusErrorStep('ordBox5');
+
+      const d = vDurations[ord.dur];
+      const total = d.price + ord.voice;
+      const dep = 100000;
+      const rem = Math.max(0, total - dep);
+
+      const msg = [
+        'Assalomu alaykum! AIUZBX video buyurtma:',
+        `• Video turi: ${vTypes[ord.type]}`,
+        `• Davomiyligi: ${d.label}`,
+        `• Ovozlashtirish: ${ord.voice > 0 ? 'Ha (+' + money(50000) + ')' : 'Kerak emas'}`,
+        `• Muddat: ${vDeadlines[ord.deadline].label}`,
+        `• Jami narx: ${money(total)}`,
+        `• Zaklad (umumiy narx ichida): ${money(dep)}`,
+        `• Qolgan to‘lov (video tayyor bo‘lgach): ${money(rem)}`,
+        '',
+        `Men shularni tanladim. Zaklad (${money(dep)}) uchun karta raqam bering.`
+      ].join('\n');
+
+      const tgLink = `https://t.me/${ADMIN_USERNAME}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('ordFinalMsgText').value = msg;
+      document.getElementById('ordTgDirectHref').href = tgLink;
+      document.getElementById('ordConfirmModal').classList.remove('hidden');
+
+      if (tg && tg.openTelegramLink) tg.openTelegramLink(tgLink);
+    }
+
+    function closeOrdConfirmModal() {
+      document.getElementById('ordConfirmModal').classList.add('hidden');
+    }
+
+    function copyOrdFinalMsg() {
+      copyValue(document.getElementById('ordFinalMsgText').value, 'btnCopyOrdMsg');
+    }
+
+    // ==================== INITIAL BOOT ====================
+    buildMarqueeCapsules();
+    renderCourseLists();
+    drawOrderTypes();
+    drawOrderDurations();
+    drawOrderVoice();
+    drawOrderDeadlines();
+    refreshOrderSummary();
+  </script>
+</body>
+</html>
