@@ -1304,6 +1304,354 @@
       padding: 6px 0 10px;
     }
 
+    /* Integrated Course Payment View (Matches App Light & Dark Liquid Glass) */
+    #course-payment-view {
+      display: none;
+    }
+
+    #course-payment-view.active {
+      display: block;
+      animation: toolsFadeSlide 0.3s var(--smooth) forwards;
+    }
+
+    .pay-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pay-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pay-brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .pay-logo-slot {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 14px rgba(10, 122, 255, 0.28));
+    }
+
+    .pay-title {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .pay-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .pay-timer-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+    }
+
+    .pay-timer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .pay-timer-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(10, 122, 255, 0.16), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(10, 122, 255, 0.30);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      animation: payPulseGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes payPulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(10, 122, 255, 0.34); }
+      50% { box-shadow: 0 0 0 8px rgba(10, 122, 255, 0); }
+    }
+
+    .pay-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .pay-timer-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .pay-timer-num {
+      font-size: 24px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .pay-timer-num.expired {
+      color: var(--warning);
+    }
+
+    .pay-price-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+    }
+
+    .pay-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 3px;
+    }
+
+    .pay-price-main {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .pay-mini-copy-btn {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+      transition: transform 0.18s var(--spring), background 0.2s ease, color 0.2s ease;
+    }
+
+    .pay-mini-copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pay-mini-copy-btn.copied {
+      background: var(--success);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .pay-bank-card {
+      border-radius: var(--radius-xl);
+      padding: 20px 18px;
+      margin-bottom: 14px;
+      color: #ffffff;
+      background:
+        radial-gradient(circle at 86% 16%, rgba(125, 211, 252, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.28) 0%, transparent 46%),
+        linear-gradient(135deg, #1283ff 0%, #0051d5 54%, #06215c 100%);
+      border: 1.4px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 18px 40px var(--accent-glow), inset 0 1.5px 1.5px rgba(255, 255, 255, 0.58);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pay-bank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pay-bank-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: rgba(224, 242, 254, 0.92);
+    }
+
+    .pay-bank-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+    }
+
+    .pay-card-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(224, 242, 254, 0.82);
+      margin-bottom: 4px;
+    }
+
+    .pay-card-number {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.10em;
+      line-height: 1.15;
+      color: #ffffff;
+      user-select: all;
+      -webkit-user-select: all;
+      margin-bottom: 16px;
+    }
+
+    .pay-bank-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pay-card-owner {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+
+    .pay-card-copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      border: none;
+      background: #ffffff;
+      color: #061637;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(4, 18, 48, 0.28);
+      flex-shrink: 0;
+      transition: transform 0.18s var(--spring), background 0.2s ease, color 0.2s ease;
+    }
+
+    .pay-card-copy-btn:active {
+      transform: scale(0.95);
+    }
+
+    .pay-card-copy-btn.copied {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .pay-steps-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pay-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .pay-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1283ff, #0054db);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+      box-shadow: 0 5px 12px var(--accent-glow);
+    }
+
+    .pay-step-num.done {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 5px 12px rgba(16, 185, 129, 0.32);
+    }
+
+    .pay-step-text {
+      font-size: 13.5px;
+      line-height: 1.46;
+      color: var(--text-primary);
+    }
+
+    .pay-notice-box {
+      margin-top: 13px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: var(--notice-info-bg);
+      border: 1px solid var(--notice-info-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--text-primary);
+    }
+
+    .pay-support-wrap {
+      text-align: center;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+
+    .pay-support-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
     /* Course Registration Modal Inputs */
     .reg-modal-header {
       display: flex;
@@ -1676,6 +2024,348 @@
     /* ==========================================================================
        9. TAB 3 (TEZ KUNDA) & TAB 4 (PROFIL)
        ========================================================================== */
+    /* Instrumentlar -> Promptlar -> ChatGPT / Gemini -> Rasmlar / Videolar -> Promptlar */
+    .tools-hero-card {
+      padding: 20px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subscriber-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #1283ff 0%, #0051d5 100%);
+      box-shadow: 0 6px 16px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      margin-bottom: 11px;
+    }
+
+    .tools-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tools-back-btn {
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s var(--spring), background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .tools-back-btn:active {
+      transform: scale(0.95);
+    }
+
+    .tools-breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .crumb-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .crumb-btn:hover {
+      color: var(--accent);
+    }
+
+    .crumb-active {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .tools-stage-anim {
+      animation: toolsFadeSlide 0.26s var(--smooth) forwards;
+    }
+
+    @keyframes toolsFadeSlide {
+      0% { opacity: 0; transform: translate3d(14px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .tools-folder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .tools-folder-card {
+      width: 100%;
+      border-radius: 22px;
+      padding: 16px 15px;
+      border: 1.2px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      box-shadow: var(--glass-shadow);
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.2s var(--spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tools-folder-card:active {
+      transform: scale(0.97);
+    }
+
+    .tools-folder-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .tools-folder-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(10, 122, 255, 0.16), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(10, 122, 255, 0.26);
+    }
+
+    .tools-folder-icon.accent {
+      background: linear-gradient(135deg, #1283ff, #0054db);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.36);
+      box-shadow: 0 8px 18px var(--accent-glow);
+    }
+
+    .tools-folder-icon.purple {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.20), rgba(56, 189, 248, 0.22));
+      border-color: rgba(139, 92, 246, 0.34);
+    }
+
+    .tools-folder-icon.emerald {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.22));
+      border-color: rgba(16, 185, 129, 0.34);
+    }
+
+    .tools-folder-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .tools-folder-sub {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .tools-folder-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tools-count-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background: rgba(10, 122, 255, 0.13);
+      color: var(--accent);
+      border: 1px solid rgba(10, 122, 255, 0.22);
+    }
+
+    .tools-chevron {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .prompt-search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 15px;
+      border: 1.2px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .prompt-search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .prompt-search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(10, 122, 255, 0.2);
+    }
+
+    .prompt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .prompt-card {
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prompt-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .prompt-card-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .prompt-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1682ff, #0054db);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px var(--accent-glow);
+    }
+
+    .prompt-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.28;
+    }
+
+    .prompt-cat-badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: rgba(10, 122, 255, 0.13);
+      color: var(--accent);
+      border: 1px solid rgba(10, 122, 255, 0.24);
+    }
+
+    .prompt-cat-badge.video {
+      background: rgba(139, 92, 246, 0.14);
+      color: #8b5cf6;
+      border-color: rgba(139, 92, 246, 0.28);
+    }
+
+    .prompt-text-box {
+      border-radius: 14px;
+      padding: 11px 12px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--text-primary);
+      user-select: text;
+      -webkit-user-select: text;
+      word-break: break-word;
+    }
+
+    .prompt-copy-btn {
+      width: 100%;
+      border-radius: 13px;
+      padding: 10px 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.18s var(--spring), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .prompt-copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    .prompt-copy-btn.copied {
+      background: var(--success);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.32);
+    }
+
+    .prompt-empty {
+      text-align: center;
+      padding: 24px 16px;
+      border-radius: 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
     .soon-card {
       text-align: center;
       padding: 34px 20px;
@@ -2071,7 +2761,7 @@
           <button class="quick-card" type="button" data-go-tab="3">
             <div class="quick-icon">✨</div>
             <div>
-              <div class="quick-title" data-i18n="nav_soon">Tez kunda</div>
+              <div class="quick-title" data-i18n="nav_soon">Instrumentlar</div>
               <div class="quick-sub" data-i18n="quick_soon_desc">Yangi AI vositalar va maxsus imkoniyatlar</div>
             </div>
           </button>
@@ -2269,6 +2959,121 @@
           <p class="course-footer-note" data-i18n="course_footer_copy">© 2026 AIUZBX. Barcha huquqlar himoyalangan.</p>
 
         </div>
+
+        <!-- Integrated Payment View (Shown Right After Course Registration) -->
+        <div id="course-payment-view" aria-hidden="true">
+          <div class="pay-top-bar">
+            <button type="button" class="tools-back-btn" id="pay-back-btn">← Kursga qaytish</button>
+            <span class="discount-badge">-90%</span>
+          </div>
+
+          <div class="card glass" style="padding:16px;">
+            <div class="pay-header-row" style="margin-bottom:0;">
+              <div class="pay-brand">
+                <div class="pay-logo-slot" id="pay-logo-slot"></div>
+                <div>
+                  <h2 class="pay-title">AIUZBX <span class="course-title-accent">MINI KURS</span></h2>
+                  <div class="pay-sub">Rasmiy to‘lov oynasi</div>
+                </div>
+              </div>
+              <span class="tools-count-pill">✓ Ro‘yxatdan o‘tildi</span>
+            </div>
+          </div>
+
+          <!-- 15-Minute Countdown Timer -->
+          <div class="card glass pay-timer-card">
+            <div class="pay-timer-left">
+              <div class="pay-timer-icon">
+                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="pay-kicker">To‘lov uchun vaqt</div>
+                <div class="pay-timer-status" id="pay-timer-status">Chegirma narx band qilindi</div>
+              </div>
+            </div>
+            <div class="pay-timer-num" id="pay-countdown-display">15:00</div>
+          </div>
+
+          <!-- Price Summary Card -->
+          <div class="card glass pay-price-card">
+            <div>
+              <div class="pay-kicker">To‘lov summasi</div>
+              <div class="pay-price-row">
+                <span class="pay-price-main">99 000 so‘m</span>
+                <span class="price-strike" style="font-size:13px;">999 000</span>
+              </div>
+            </div>
+            <button type="button" class="pay-mini-copy-btn" id="pay-copy-amount-btn">Nusxalash</button>
+          </div>
+
+          <!-- Bank Card Block -->
+          <div class="pay-bank-card">
+            <div class="pay-bank-top">
+              <span class="pay-bank-kicker">Karta orqali o‘tkazma</span>
+              <span class="pay-bank-badge">HUMO / UZCARD</span>
+            </div>
+
+            <div class="pay-card-label">Karta raqami</div>
+            <div class="pay-card-number">4073 4200 6872 6854</div>
+
+            <div class="pay-bank-bottom">
+              <div>
+                <div class="pay-card-label">Karta egasi</div>
+                <div class="pay-card-owner">Abbosova Dilnura</div>
+              </div>
+              <button type="button" class="pay-card-copy-btn" id="pay-copy-card-btn">
+                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" style="color:#0a7aff;">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span id="pay-copy-card-label">Nusxalash</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Instructions Card -->
+          <div class="card glass">
+            <div class="pay-steps-head">
+              <span class="pay-kicker">To‘lovdan keyingi qadamlar</span>
+              <span style="font-size:11.5px;font-weight:800;color:var(--success);">⚡ Tezkor kirish</span>
+            </div>
+
+            <div class="pay-steps-list">
+              <div class="pay-step-item">
+                <span class="pay-step-num">1</span>
+                <p class="pay-step-text">Yuqoridagi karta raqamiga <b>99 000 so‘m</b> o‘tkazing va to‘lov chekini (skrinshotini) saqlab oling.</p>
+              </div>
+              <div class="pay-step-item">
+                <span class="pay-step-num">2</span>
+                <p class="pay-step-text">Chekni <b>adminga emas, botga yuboring</b> (pastdagi tugmani bosib bot chatiga qayting va chekni tashlang).</p>
+              </div>
+              <div class="pay-step-item">
+                <span class="pay-step-num done">3</span>
+                <p class="pay-step-text"><b>Admin tekshiradi va tasdiqlanishi bilan sizga 1 martalik havola beriladi</b> — u orqali yopiq kurs kanaliga qo‘shilasiz!</p>
+              </div>
+            </div>
+
+            <div class="pay-notice-box">
+              <span style="font-size:15px;flex-shrink:0;">ℹ️</span>
+              <span>Diqqat: Chekni adminga emas, faqat botga yuboring. Berilgan 1 martalik havola faqat siz uchun ishlaydi.</span>
+            </div>
+          </div>
+
+          <!-- Primary Action Button -->
+          <button type="button" class="primary-btn" id="pay-send-receipt-btn">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+            </svg>
+            <span>Chekni botga yuborish</span>
+          </button>
+
+          <div class="pay-support-wrap">
+            <button type="button" class="pay-support-btn" id="pay-admin-support-btn">
+              Savolingiz bormi? @aiuzbadmin ga yozing
+            </button>
+          </div>
+        </div>
       </section>
 
       <!-- ====================================================================
@@ -2362,18 +3167,19 @@
       </section>
 
       <!-- ====================================================================
-           TAB 3: TEZ KUNDA (UPCOMING)
+           TAB 3: INSTRUMENTLAR (DRILL-DOWN: INSTRUMENTLAR > PROMPTLAR > AI > CAT)
            ==================================================================== -->
       <section class="tab-view" id="view-soon" data-tab="3">
-        <div class="card glass soon-card">
-          <div class="soon-emoji">✨</div>
-          <h2 class="card-title" data-i18n="soon_title">Tez kunda</h2>
-          <p class="card-desc" data-i18n="soon_desc">Bu bo‘limda AIUZBX’ning yangi sun’iy intellekt vositalari, tayyor shablonlar va maxsus bonuslar ishga tushiriladi.</p>
-          <button class="secondary-btn" type="button" data-go-tab="2">
-            <span>＋</span>
-            <span data-i18n="hero_cta">Video buyurtma berish</span>
-          </button>
+        <div class="card glass tools-hero-card">
+          <div class="subscriber-badge">
+            <span>⭐</span>
+            <span data-i18n="tools_sub_badge">AIUZBX kanali obunachilari uchun maxsus</span>
+          </div>
+          <h2 class="card-title" style="font-size:21px;" data-i18n="tools_title">Instrumentlar</h2>
+          <p class="card-desc" style="margin-bottom:0;" data-i18n="tools_desc">Rasm va videolar yaratish uchun foydali AI vositalar va tayyor promptlar to‘plami.</p>
         </div>
+
+        <div id="tools-dynamic-stage"></div>
       </section>
 
       <!-- ====================================================================
@@ -2400,7 +3206,7 @@
             </div>
             <div class="profile-meta-row">
               <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_status">Shaxsiy kabinet</span>
-              <span style="font-weight:800;color:var(--accent);" data-i18n="nav_soon">Tez kunda</span>
+              <span style="font-weight:800;color:var(--accent);" data-i18n="profile_soon">Tez kunda</span>
             </div>
           </div>
 
@@ -2408,12 +3214,13 @@
             <span>💬</span>
             <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbadmin)</span>
           </button>
-
-          <button class="secondary-btn" id="download-zip-btn" type="button" style="margin-top:10px;">
-            <span>📦</span>
-            <span>index.html ni ZIP qilib yuklab olish</span>
-          </button>
         </div>
+
+        <div class="course-section-head" style="margin-top:18px;">
+          <div class="step-badge" data-i18n="profile_faq_badge">❓ Profil haqida FAQ</div>
+          <h3 class="card-title" data-i18n="profile_faq_title">Profil bo‘yicha savollar</h3>
+        </div>
+        <div class="faq-list" id="profile-faq-list"></div>
       </section>
 
     </div>
@@ -2462,7 +3269,7 @@
             <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
           </svg>
         </span>
-        <span class="nav-label" data-i18n="nav_soon">Tez kunda</span>
+        <span class="nav-label" data-i18n="nav_soon">Instrumentlar</span>
       </button>
 
       <button class="nav-item" type="button" data-tab="4">
@@ -2609,6 +3416,7 @@
       document.getElementById('hero-logo-slot').innerHTML = createLogoSVG('hero', 78);
       document.getElementById('course-logo-front').innerHTML = createLogoSVG('crsf', 70);
       document.getElementById('course-logo-back').innerHTML = createLogoSVG('crsb', 70);
+      document.getElementById('pay-logo-slot').innerHTML = createLogoSVG('payl', 46);
 
       // Safe localStorage wrapper
       const storage = {
@@ -2657,10 +3465,10 @@
             hero_sub: 'Sun’iy intellekt asosidagi kino darajasidagi videolar, maxsus animatsion roliklar va amaliy AI kurslari bir ilovada.',
             hero_cta: 'Video buyurtma berish',
             home_sections_title: 'Bo‘limlar',
-            nav_home: 'Asosiy', nav_courses: 'Kurslar', nav_order: 'Buyurtma', nav_soon: 'Tez kunda', nav_profile: 'Profil',
+            nav_home: 'Asosiy', nav_courses: 'Kurslar', nav_order: 'Buyurtma', nav_soon: 'Instrumentlar', nav_profile: 'Profil',
             quick_courses_desc: 'AI video va montaj bo‘yicha amaliy kurslar',
             quick_order_desc: '15 soniyadan 8+ daqiqagacha maxsus AI video',
-            quick_soon_desc: 'Yangi AI vositalar va maxsus imkoniyatlar',
+            quick_soon_desc: 'ChatGPT va Gemini uchun 100 ta tayyor AI prompt',
             quick_profile_desc: 'Shaxsiy ma’lumotlar, til va yordam',
             why_title: 'Nega aynan AIUZBX?',
             why_sub: 'G‘oyalaringizni kino darajasidagi AI videolarga aylantiramiz — tez, shaffof va sizning didingizga mos.',
@@ -2707,12 +3515,12 @@
             course_contact_btn: '@aiuzbadmin ga yozish',
             course_footer_copy: '© 2026 AIUZBX. Barcha huquqlar himoyalangan.',
             reg_title: 'Kursga ro‘yxatdan o‘tish',
-            reg_sub: 'Ism-familiya va telefon raqamingizni kiriting — so‘ng Telegram botga o‘tasiz.',
+            reg_sub: 'Ism-familiya va telefon raqamingizni kiriting — so‘ng rasmiy to‘lov oynasi ochiladi.',
             reg_name_label: 'Ism-familiya',
             reg_name_placeholder: 'Ism-familiya',
             reg_phone_label: 'Telefon raqamingiz',
             reg_privacy: 'Biz sizning ma’lumotlaringizni hech kimga oshkor qilmaymiz. Sizning xavfsizligingiz biz uchun muhim!',
-            reg_submit_btn: 'Telegram botga o‘tish',
+            reg_submit_btn: 'To‘lov oynasiga o‘tish',
             reg_saving_btn: 'Saqlanmoqda...',
             reg_err_name: 'Iltimos, ism va familiyangizni to‘liq kiriting.',
             reg_err_phone: 'Iltimos, telefon raqamingizni to‘liq kiriting.',
@@ -2755,11 +3563,43 @@
               { q: 'Qo‘shimcha savollarim bo‘lsa kimga murojaat qilaman?', a: 'Istalgan savol va murojaatlar bo‘yicha Telegram orqali <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> akkauntiga yozishingiz mumkin.' }
             ],
 
-            soon_title: 'Tez kunda',
-            soon_desc: 'Bu bo‘limda AIUZBX’ning yangi sun’iy intellekt vositalari, tayyor shablonlar va maxsus bonuslar ishga tushiriladi.',
+            profile_soon: 'Tez kunda',
+            tools_sub_badge: 'AIUZBX kanali obunachilari uchun maxsus',
+            tools_title: 'Instrumentlar',
+            tools_desc: 'Rasm va videolar yaratish uchun eng kuchli tayyor AI promptlar to‘plami — keraklisini 1 bosishda nusxalab ishlating.',
+            prompts_section_title: 'Promptlar',
+            prompts_section_desc: 'ChatGPT va Gemini uchun alohida ajratilgan 50 tadan professional rasm va video promptlar:',
+            platform_chatgpt_sub: '25 rasm + 25 video',
+            platform_gemini_sub: '25 rasm + 25 video',
+            filter_all: 'Barchasi (50)',
+            filter_images: '🖼️ Rasmlar (25)',
+            filter_videos: '🎬 Videolar (25)',
+            prompt_search_placeholder: 'Prompt qidirish...',
+            prompt_cat_image: '🖼️ Rasm',
+            prompt_cat_video: '🎬 Video',
+            prompt_copy_btn: 'Nusxalash',
+            prompt_copied_btn: 'Nusxalandi',
+            prompt_copied_toast: 'Prompt nusxalandi!',
+            prompt_empty: 'Qidiruv bo‘yicha prompt topilmadi.',
+            tools_back_btn: 'Orqaga',
+            tools_prompts_card_sub: 'ChatGPT va Gemini uchun tayyor rasm va video promptlar',
+            tools_choose_ai_title: 'AI platformani tanlang',
+            tools_choose_ai_desc: 'Kerakli sun’iy intellekt bo‘limiga kiring:',
+            tools_choose_cat_title: 'Yo‘nalishni tanlang',
+            tools_choose_cat_desc: 'Rasm yoki video uchun tayyor promptlar bo‘limini oching:',
+            tools_images_title: 'Rasmlar',
+            tools_images_sub: 'Fotorealistik, reklama, 3D va dizayn uchun 25 ta prompt',
+            tools_videos_title: 'Videolar',
+            tools_videos_sub: 'Kinematik video, Reels va ssenariylar uchun 25 ta prompt',
+            tools_count_100: '100 ta',
+            tools_count_50: '50 ta',
+            tools_count_25: '25 ta',
             contact_admin: 'Admin bilan bog‘lanish (@aiuzbadmin)',
             profile_lang: 'Til va valyuta', profile_theme: 'Ko‘rinish rejimi', profile_status: 'Shaxsiy kabinet',
             theme_light: 'Yorug‘ rejim', theme_dark: 'Tungi rejim', guest_name: 'AIUZBX Mehmon',
+            profile_faq_badge: "❓ Profil haqida FAQ",
+            profile_faq_title: "Profil bo‘yicha savollar",
+            profile_faqs: [{"q": "Profil ma’lumotlarim qayerdan olinadi?", "a": "Ismingiz, username va profil rasmingiz to‘g‘ridan-to‘g‘ri Telegram hisobingizdan avtomatik olinadi. Qo‘shimcha ro‘yxatdan o‘tish yoki parol kiritish shart emas."}, {"q": "Til, valyuta va tungi rejimni qanday o‘zgartiraman?", "a": "Yuqori o‘ng burchakdagi til tugmasi orqali 7 ta tildan birini tanlasangiz, barcha narxlar ham mos valyutaga o‘tadi. Quyosh/oy tugmasi orqali yorug‘ yoki tungi rejimni almashtirishingiz mumkin — tanlovingiz avtomatik saqlanadi."}, {"q": "«Shaxsiy kabinet — Tez kunda» bo‘limida nimalar bo‘ladi?", "a": "Tez orada bu yerda buyurtmalar tarixi, video tayyorlanish holatini kuzatish, sotib olingan kurslarga tezkor kirish va maxsus bonuslar ishga tushiriladi."}, {"q": "Ma’lumotlarim xavfsizmi va yordam uchun kimga yozaman?", "a": "Ma’lumotlaringiz uchinchi shaxslarga berilmaydi. Profil, buyurtma yoki kurslar bo‘yicha istalgan savol uchun Telegram orqali <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> ga yozishingiz mumkin."}],
 
             step_1_badge: '1-bosqich', step_1_title: 'Qanday video yasatmoqchisiz?', step_1_desc: 'O‘zingizga mos video yo‘nalishini tanlang:',
             step_2_badge: '2-bosqich', step_2_title: 'Nechchi soniyalik video kerak?', step_2_desc: 'Kerakli davomiylikni tanlang — narxlar avtomatik hisoblanadi:',
@@ -2814,10 +3654,10 @@
             hero_sub: 'Кинематографичные AI-видео, уникальные анимационные ролики и практические курсы по нейросетям в одном приложении.',
             hero_cta: 'Заказать видео',
             home_sections_title: 'Разделы',
-            nav_home: 'Главная', nav_courses: 'Курсы', nav_order: 'Заказ', nav_soon: 'Скоро', nav_profile: 'Профиль',
+            nav_home: 'Главная', nav_courses: 'Курсы', nav_order: 'Заказ', nav_soon: 'Инструменты', nav_profile: 'Профиль',
             quick_courses_desc: 'Практические курсы по AI-видео и монтажу',
             quick_order_desc: 'AI-видео от 15 секунд до 8+ минут под ключ',
-            quick_soon_desc: 'Новые AI-инструменты и специальные бонусы',
+            quick_soon_desc: '100 готовых AI-промптов для ChatGPT и Gemini',
             quick_profile_desc: 'Ваш профиль, язык, тема и связь с админом',
             why_title: 'Почему именно AIUZBX?',
             why_sub: 'Превращаем ваши идеи в видео киноуровня — быстро, прозрачно и точно под ваши задачи.',
@@ -2912,11 +3752,43 @@
               { q: 'К кому обратиться, если останутся вопросы?', a: 'По любым вопросам вы можете написать в Telegram на аккаунт <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a>.' }
             ],
 
-            soon_title: 'Скоро',
-            soon_desc: 'В этом разделе скоро появятся новые AI-инструменты AIUZBX, готовые шаблоны и специальные бонусы.',
+            profile_soon: 'Скоро',
+            tools_sub_badge: 'Специально для подписчиков канала AIUZBX',
+            tools_title: 'Инструменты',
+            tools_desc: 'Коллекция лучших AI-промптов для фото и видео — копируйте нужный в одно нажатие.',
+            prompts_section_title: 'Промпты',
+            prompts_section_desc: 'По 50 отдельных профессиональных промптов для фото и видео в ChatGPT и Gemini:',
+            platform_chatgpt_sub: '25 фото + 25 видео',
+            platform_gemini_sub: '25 фото + 25 видео',
+            filter_all: 'Все (50)',
+            filter_images: '🖼️ Фото (25)',
+            filter_videos: '🎬 Видео (25)',
+            prompt_search_placeholder: 'Поиск промптов...',
+            prompt_cat_image: '🖼️ Фото',
+            prompt_cat_video: '🎬 Видео',
+            prompt_copy_btn: 'Копировать',
+            prompt_copied_btn: 'Скопировано',
+            prompt_copied_toast: 'Промпт скопирован!',
+            prompt_empty: 'По вашему запросу промпты не найдены.',
+            tools_back_btn: 'Назад',
+            tools_prompts_card_sub: 'Готовые фото и видео промпты для ChatGPT и Gemini',
+            tools_choose_ai_title: 'Выберите AI-платформу',
+            tools_choose_ai_desc: 'Откройте нужный раздел нейросети:',
+            tools_choose_cat_title: 'Выберите категорию',
+            tools_choose_cat_desc: 'Откройте промпты для фото или видео:',
+            tools_images_title: 'Фотографии',
+            tools_images_sub: '25 промптов для фотореализма, рекламы, 3D и дизайна',
+            tools_videos_title: 'Видео',
+            tools_videos_sub: '25 промптов для кино-видео, Reels и сценариев',
+            tools_count_100: '100 шт',
+            tools_count_50: '50 шт',
+            tools_count_25: '25 шт',
             contact_admin: 'Связаться с админом (@aiuzbadmin)',
             profile_lang: 'Язык и валюта', profile_theme: 'Тема оформления', profile_status: 'Личный кабинет',
             theme_light: 'Светлая тема', theme_dark: 'Тёмная тема', guest_name: 'Гость AIUZBX',
+            profile_faq_badge: "❓ FAQ о профиле",
+            profile_faq_title: "Вопросы о профиле",
+            profile_faqs: [{"q": "Откуда берутся данные моего профиля?", "a": "Ваше имя, username и фото профиля автоматически загружаются из вашего аккаунта Telegram. Дополнительная регистрация или пароль не требуются."}, {"q": "Как изменить язык, валюту и тему оформления?", "a": "Нажмите кнопку языка в правом верхнем углу, чтобы выбрать один из 7 языков — цены автоматически пересчитаются в нужную валюту. Кнопка солнца/луны переключает светлую и тёмную тему, а настройки сохраняются автоматически."}, {"q": "Что появится в разделе «Личный кабинет — Скоро»?", "a": "Скоро здесь будут доступны история заказов, отслеживание статуса видео, быстрый доступ к купленным курсам и персональные бонусы."}, {"q": "Безопасны ли мои данные и куда писать за помощью?", "a": "Ваши данные не передаются третьим лицам. По любым вопросам о профиле или заказах пишите напрямую в Telegram на <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a>."}],
 
             step_1_badge: 'Шаг 1', step_1_title: 'Какое видео вы хотите заказать?', step_1_desc: 'Выберите подходящее направление ролика:',
             step_2_badge: 'Шаг 2', step_2_title: 'Сколько секунд должно длиться видео?', step_2_desc: 'Выберите длительность — цена рассчитается автоматически:',
@@ -2971,10 +3843,10 @@
             hero_sub: 'Жасанды интеллект негізіндегі кино деңгейіндегі бейнелер, ерекше роликтер және AI курстары бір қосымшада.',
             hero_cta: 'Бейнеге тапсырыс беру',
             home_sections_title: 'Бөлімдер',
-            nav_home: 'Басты', nav_courses: 'Курстар', nav_order: 'Тапсырыс', nav_soon: 'Жақында', nav_profile: 'Профиль',
+            nav_home: 'Басты', nav_courses: 'Курстар', nav_order: 'Тапсырыс', nav_soon: 'Құралдар', nav_profile: 'Профиль',
             quick_courses_desc: 'AI бейне және монтаж бойынша курстар',
             quick_order_desc: '15 секундтан 8+ минутқа дейін AI бейне',
-            quick_soon_desc: 'Жаңа AI құралдар мен мүмкіндіктер',
+            quick_soon_desc: 'ChatGPT және Gemini үшін 100 дайын AI промпт',
             quick_profile_desc: 'Жеке деректер, тіл және қолдау',
             why_title: 'Неліктен дәл AIUZBX?',
             why_sub: 'Идеяларыңызды кино деңгейіндегі бейнелерге айналдырамыз — жылдам, ашық және сапалы.',
@@ -3069,11 +3941,43 @@
               { q: 'Қосымша сұрақтар болса кімге жазамын?', a: 'Кез келген сұрақ бойынша Telegram арқылы <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> аккаунтына жаза аласыз.' }
             ],
 
-            soon_title: 'Жақында',
-            soon_desc: 'Бұл бөлiмде AIUZBX жаңа AI құралдары, дайын үлгілер мен арнайы бонустар іске қосылады.',
+            profile_soon: 'Жақында',
+            tools_sub_badge: 'AIUZBX арнасы жазылушылары үшін арнайы',
+            tools_title: 'Құралдар',
+            tools_desc: 'Сурет пен бейне жасауға арналған ең үздік AI промпттар жинағы — бір басумен көшіріп алыңыз.',
+            prompts_section_title: 'Промпттар',
+            prompts_section_desc: 'ChatGPT және Gemini үшін бөлек 50-ден кәсіби сурет пен бейне промпттары:',
+            platform_chatgpt_sub: '25 сурет + 25 бейне',
+            platform_gemini_sub: '25 сурет + 25 бейне',
+            filter_all: 'Барлығы (50)',
+            filter_images: '🖼️ Суреттер (25)',
+            filter_videos: '🎬 Бейнелер (25)',
+            prompt_search_placeholder: 'Промпт іздеу...',
+            prompt_cat_image: '🖼️ Сурет',
+            prompt_cat_video: '🎬 Бейне',
+            prompt_copy_btn: 'Көшіру',
+            prompt_copied_btn: 'Көшірілді',
+            prompt_copied_toast: 'Промпт көшірілді!',
+            prompt_empty: 'Іздеу бойынша промпт табылмады.',
+            tools_back_btn: 'Артқа',
+            tools_prompts_card_sub: 'ChatGPT және Gemini үшін дайын сурет пен бейне промпттары',
+            tools_choose_ai_title: 'AI платформасын таңдаңыз',
+            tools_choose_ai_desc: 'Қажетті жасанды интеллект бөліміне кіріңіз:',
+            tools_choose_cat_title: 'Бағытты таңдаңыз',
+            tools_choose_cat_desc: 'Сурет немесе бейне промпттары бөлімін ашыңыз:',
+            tools_images_title: 'Суреттер',
+            tools_images_sub: 'Фотореализм, жарнама, 3D және дизайн үшін 25 промпт',
+            tools_videos_title: 'Бейнелер',
+            tools_videos_sub: 'Кино-бейне, Reels және сценарийлер үшін 25 промпт',
+            tools_count_100: '100 дана',
+            tools_count_50: '50 дана',
+            tools_count_25: '25 дана',
             contact_admin: 'Админмен байланысу (@aiuzbadmin)',
             profile_lang: 'Тіл және валюта', profile_theme: 'Көрініс режимі', profile_status: 'Жеке кабинет',
             theme_light: 'Жарық режим', theme_dark: 'Қараңғы режим', guest_name: 'AIUZBX Қонақ',
+            profile_faq_badge: "❓ Профиль туралы FAQ",
+            profile_faq_title: "Профиль бойынша сұрақтар",
+            profile_faqs: [{"q": "Профиль деректерім қайдан алынады?", "a": "Атыңыз, username және профиль суретіңіз тікелей Telegram аккаунтыңыздан автоматты түрде алынады. Қосымша тіркелу немесе құпиясөз қажет емес."}, {"q": "Тілді, валютаны және түнгі режимді қалай өзгертемін?", "a": "Жоғарғы оң бұрыштағы тіл батырмасы арқылы 7 тілдің бірін таңдасаңыз, бағалар да сәйкес валютаға ауысады. Күн/ай батырмасы арқылы жарық немесе қараңғы режимді ауыстыра аласыз."}, {"q": "«Жеке кабинет — Жақында» бөлімінде не болады?", "a": "Жақында мұнда тапсырыстар тарихы, бейненің дайын болу күйін бақылау, сатып алынған курстарға жылдам кіру және арнайы бонустар іске қосылады."}, {"q": "Деректерім қауіпсіз бе және көмек үшін кімге жазамын?", "a": "Деректеріңіз үшінші тұлғаларға берілмейді. Кез келген сұрақ бойынша Telegram арқылы <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> аккаунтына жаза аласыз."}],
 
             step_1_badge: '1-кезең', step_1_title: 'Қандай бейне жасатқыңыз келеді?', step_1_desc: 'Өзіңізге сай бейне бағытын таңдаңыз:',
             step_2_badge: '2-кезең', step_2_title: 'Неше секундтық бейне керек?', step_2_desc: 'Қажетті ұзақтықты таңдаңыз — баға автоматты есептеледі:',
@@ -3128,10 +4032,10 @@
             hero_sub: 'Видеоҳои сатҳи синамо бо зеҳни сунъӣ, роликҳои аниматсионӣ ва курсҳои амалии AI дар як барнома.',
             hero_cta: 'Фармоиши видео',
             home_sections_title: 'Бахшҳо',
-            nav_home: 'Асосӣ', nav_courses: 'Курсҳо', nav_order: 'Фармоиш', nav_soon: 'Ба зудӣ', nav_profile: 'Профил',
+            nav_home: 'Асосӣ', nav_courses: 'Курсҳо', nav_order: 'Фармоиш', nav_soon: 'Абзорҳо', nav_profile: 'Профил',
             quick_courses_desc: 'Курсҳои амалӣ оид ба AI видео ва монтаж',
             quick_order_desc: 'Видеои AI аз 15 сония то 8+ дақиқа',
-            quick_soon_desc: 'Абзорҳои нави AI ва имкониятҳои махсус',
+            quick_soon_desc: '100 промпти тайёр барои ChatGPT ва Gemini',
             quick_profile_desc: 'Маълумоти шахсӣ, забон ва кӯмак',
             why_title: 'Чаро маҳз AIUZBX?',
             why_sub: 'Ғояҳои шуморо ба видеоҳои сатҳи синамо табдил медиҳем — зуд, шаффоф ва босифат.',
@@ -3226,11 +4130,43 @@
               { q: 'Агар саволҳои иловагӣ дошта бошам, ба кӣ муроҷиат кунам?', a: 'Барои ҳама гуна саволҳо метавонед дар Telegram ба аккаунти <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> нависед.' }
             ],
 
-            soon_title: 'Ба зудӣ',
-            soon_desc: 'Дар ин бахш абзорҳои нави AIUZBX, қолабҳои тайёр ва бонусҳои махсус ба кор медароянд.',
+            profile_soon: 'Ба зудӣ',
+            tools_sub_badge: 'Махсус барои обуначиёни канали AIUZBX',
+            tools_title: 'Абзорҳо',
+            tools_desc: 'Маҷмӯаи беҳтарин промптҳои AI барои расм ва видео — бо як пахш нусхабардорӣ кунед.',
+            prompts_section_title: 'Промптҳо',
+            prompts_section_desc: 'Барои ChatGPT ва Gemini 50-тогӣ промпти алоҳидаи расм ва видео:',
+            platform_chatgpt_sub: '25 расм + 25 видео',
+            platform_gemini_sub: '25 расм + 25 видео',
+            filter_all: 'Ҳама (50)',
+            filter_images: '🖼️ Расмҳо (25)',
+            filter_videos: '🎬 Видеоҳо (25)',
+            prompt_search_placeholder: 'Ҷустуҷӯи промпт...',
+            prompt_cat_image: '🖼️ Расм',
+            prompt_cat_video: '🎬 Видео',
+            prompt_copy_btn: 'Нусхабардорӣ',
+            prompt_copied_btn: 'Нусха шуд',
+            prompt_copied_toast: 'Промпт нусхабардорӣ шуд!',
+            prompt_empty: 'Мувофиқи ҷустуҷӯ промпт ёфт нашуд.',
+            tools_back_btn: 'Бозгашт',
+            tools_prompts_card_sub: 'Промптҳои тайёри расм ва видео барои ChatGPT ва Gemini',
+            tools_choose_ai_title: 'Платформаи AI-ро интихоб кунед',
+            tools_choose_ai_desc: 'Ба бахши лозимии зеҳни сунъӣ ворид шавед:',
+            tools_choose_cat_title: 'Самтро интихоб кунед',
+            tools_choose_cat_desc: 'Бахши промптҳои расм ё видеоро кушоед:',
+            tools_images_title: 'Расмҳо',
+            tools_images_sub: '25 промпт барои расмҳои воқеӣ, реклама, 3D ва дизайн',
+            tools_videos_title: 'Видеоҳо',
+            tools_videos_sub: '25 промпт барои видеоҳои синамоӣ, Reels ва сенарияҳо',
+            tools_count_100: '100 то',
+            tools_count_50: '50 то',
+            tools_count_25: '25 то',
             contact_admin: 'Тамос бо админ (@aiuzbadmin)',
             profile_lang: 'Забон ва асъор', profile_theme: 'Реҷаи намоиш', profile_status: 'Кабинети шахсӣ',
             theme_light: 'Реҷаи равшан', theme_dark: 'Реҷаи шабона', guest_name: 'Меҳмони AIUZBX',
+            profile_faq_badge: "❓ FAQ дар бораи профил",
+            profile_faq_title: "Саволҳо оид ба профил",
+            profile_faqs: [{"q": "Маълумоти профили ман аз куҷо гирифта мешавад?", "a": "Ном, username ва акси профили шумо худкор аз ҳисоби Telegram-и шумо гирифта мешавад. Бақайдгирии иловагӣ ё парол лозим нест."}, {"q": "Забон, асъор ва реҷаи шабонаро чӣ тавр иваз кунам?", "a": "Аз тугмаи забон дар кунҷи болои рост яке аз 7 забонро интихоб кунед — нархҳо низ ба асъори мувофиқ табдил меёбанд. Тугмаи офтоб/моҳ реҷаи равшан ва шабонаро иваз мекунад."}, {"q": "Дар бахши «Кабинети шахсӣ — Ба зудӣ» чӣ хоҳад буд?", "a": "Ба зудӣ дар ин ҷо таърихи фармоишҳо, пайгирии ҳолати омодашавии видео, дастрасии зуд ба курсҳои харидашуда ва бонусҳо фаъол мешаванд."}, {"q": "Оё маълумоти ман амн аст ва барои кӯмак ба кӣ нависам?", "a": "Маълумоти шумо ба шахсони сеюм дода намешавад. Барои ҳама гуна саволҳо дар Telegram ба <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> муроҷиат кунед."}],
 
             step_1_badge: 'Қадами 1', step_1_title: 'Кадом намуди видео мехоҳед?', step_1_desc: 'Самти мувофиқи видеоро интихоб кунед:',
             step_2_badge: 'Қадами 2', step_2_title: 'Видео чанд сония бошад?', step_2_desc: 'Давомнокиро интихоб кунед — нарх худкор ҳисоб мешавад:',
@@ -3285,10 +4221,10 @@
             hero_sub: 'Cinematic AI videos, custom animated stories, and practical AI courses all in one Telegram Mini App.',
             hero_cta: 'Order a Video',
             home_sections_title: 'Sections',
-            nav_home: 'Home', nav_courses: 'Courses', nav_order: 'Order', nav_soon: 'Soon', nav_profile: 'Profile',
+            nav_home: 'Home', nav_courses: 'Courses', nav_order: 'Order', nav_soon: 'Tools', nav_profile: 'Profile',
             quick_courses_desc: 'Hands-on AI video & editing courses',
             quick_order_desc: 'Custom AI videos from 15s to 8+ min',
-            quick_soon_desc: 'Upcoming AI tools & special perks',
+            quick_soon_desc: '100 ready-to-use AI prompts for ChatGPT & Gemini',
             quick_profile_desc: 'Your account, preferences & support',
             why_title: 'Why choose AIUZBX?',
             why_sub: 'We turn ideas into cinema-grade AI videos — fast, transparent, and tailored to you.',
@@ -3383,11 +4319,43 @@
               { q: 'Who can I contact if I have more questions?', a: 'Feel free to message <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> directly on Telegram.' }
             ],
 
-            soon_title: 'Coming Soon',
-            soon_desc: 'New AIUZBX tools, ready-to-use templates, and member bonuses are launching here soon.',
+            profile_soon: 'Coming Soon',
+            tools_sub_badge: 'Exclusive for AIUZBX channel subscribers',
+            tools_title: 'Tools',
+            tools_desc: 'Curated library of high-impact AI image and video prompts — copy any prompt in one tap.',
+            prompts_section_title: 'Prompts',
+            prompts_section_desc: '50 dedicated photo & video prompts each for ChatGPT and Gemini:',
+            platform_chatgpt_sub: '25 image + 25 video',
+            platform_gemini_sub: '25 image + 25 video',
+            filter_all: 'All (50)',
+            filter_images: '🖼️ Images (25)',
+            filter_videos: '🎬 Videos (25)',
+            prompt_search_placeholder: 'Search prompts...',
+            prompt_cat_image: '🖼️ Image',
+            prompt_cat_video: '🎬 Video',
+            prompt_copy_btn: 'Copy',
+            prompt_copied_btn: 'Copied',
+            prompt_copied_toast: 'Prompt copied!',
+            prompt_empty: 'No prompts match your search.',
+            tools_back_btn: 'Back',
+            tools_prompts_card_sub: 'Ready-to-use image & video prompts for ChatGPT and Gemini',
+            tools_choose_ai_title: 'Choose AI Platform',
+            tools_choose_ai_desc: 'Select an AI model section to continue:',
+            tools_choose_cat_title: 'Choose Category',
+            tools_choose_cat_desc: 'Open image or video prompts:',
+            tools_images_title: 'Images',
+            tools_images_sub: '25 prompts for photorealism, ads, 3D & design',
+            tools_videos_title: 'Videos',
+            tools_videos_sub: '25 prompts for cinematic video, Reels & scripts',
+            tools_count_100: '100',
+            tools_count_50: '50',
+            tools_count_25: '25',
             contact_admin: 'Contact Admin (@aiuzbadmin)',
             profile_lang: 'Language & Currency', profile_theme: 'Appearance', profile_status: 'Personal Area',
             theme_light: 'Light Mode', theme_dark: 'Dark Mode', guest_name: 'AIUZBX Guest',
+            profile_faq_badge: "❓ Profile FAQ",
+            profile_faq_title: "Questions About Your Profile",
+            profile_faqs: [{"q": "Where does my profile information come from?", "a": "Your name, username, and profile photo are loaded automatically from your Telegram account. No separate sign-up or password is needed."}, {"q": "How do I change the language, currency, or theme?", "a": "Tap the language button in the top-right corner to switch between 7 languages — all prices automatically convert to the matching currency. Use the sun/moon button to toggle Light or Dark mode; your choice is saved automatically."}, {"q": "What is coming to “Personal Area — Coming Soon”?", "a": "Soon you will be able to view your order history, track video production status, access purchased courses quickly, and unlock member bonuses right here."}, {"q": "Is my data safe and who can I contact for help?", "a": "Your information is never shared with third parties. For any questions about your profile or orders, message <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> on Telegram."}],
 
             step_1_badge: 'Step 1', step_1_title: 'What type of video do you want?', step_1_desc: 'Choose the video style that fits your idea:',
             step_2_badge: 'Step 2', step_2_title: 'Select video duration', step_2_desc: 'Pick the length you need — pricing updates automatically:',
@@ -3442,10 +4410,10 @@
             hero_sub: 'Жасалма интеллект негизиндеги кесипкөй видеолор, таасирдүү окуялар жана AI курстары бир тиркемеде.',
             hero_cta: 'Видеого буйрутма берүү',
             home_sections_title: 'Бөлүмдөр',
-            nav_home: 'Башкы', nav_courses: 'Курстар', nav_order: 'Буйрутма', nav_soon: 'Жакында', nav_profile: 'Профиль',
+            nav_home: 'Башкы', nav_courses: 'Курстар', nav_order: 'Буйрутма', nav_soon: 'Куралдар', nav_profile: 'Профиль',
             quick_courses_desc: 'AI видео жана монтаж боюнча курстар',
             quick_order_desc: '15 секунддан 8+ мүнөткө чейин видео',
-            quick_soon_desc: 'Жаңы AI куралдар жана мүмкүнчүлүктөр',
+            quick_soon_desc: 'ChatGPT жана Gemini үчүн 100 даяр AI промпт',
             quick_profile_desc: 'Аккаунтуңуз, жөндөөлөр жана байланыш',
             why_title: 'Эмне үчүн дал AIUZBX?',
             why_sub: 'Идеяларыңызды кино деңгээлиндеги видеого айландырабыз — тез жана сапаттуу.',
@@ -3540,11 +4508,43 @@
               { q: 'Кошумча суроолорум болсо кимге кайрылам?', a: 'Бардык суроолор боюнча Telegram аркылуу <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> аккаунтуна жазсаңыз болот.' }
             ],
 
-            soon_title: 'Жакында',
-            soon_desc: 'Бул бөлүмдө AIUZBX’тин жаңы AI куралдары жана атайын бонустары ишке кирет.',
+            profile_soon: 'Жакында',
+            tools_sub_badge: 'AIUZBX каналынын катталуучулары үчүн атайын',
+            tools_title: 'Куралдар',
+            tools_desc: 'Сүрөт жана видео жаратуу үчүн эң мыкты AI промпттар топтому — бир басууда көчүрүп алыңыз.',
+            prompts_section_title: 'Промпттар',
+            prompts_section_desc: 'ChatGPT жана Gemini үчүн өзүнчө 50дөн кесипкөй сүрөт жана видео промпттары:',
+            platform_chatgpt_sub: '25 сүрөт + 25 видео',
+            platform_gemini_sub: '25 сүрөт + 25 видео',
+            filter_all: 'Баары (50)',
+            filter_images: '🖼️ Сүрөттөр (25)',
+            filter_videos: '🎬 Видеолор (25)',
+            prompt_search_placeholder: 'Промпт издөө...',
+            prompt_cat_image: '🖼️ Сүрөт',
+            prompt_cat_video: '🎬 Видео',
+            prompt_copy_btn: 'Көчүрүү',
+            prompt_copied_btn: 'Көчүрүлдү',
+            prompt_copied_toast: 'Промпт көчүрүлдү!',
+            prompt_empty: 'Издөө боюнча промпт табылган жок.',
+            tools_back_btn: 'Артка',
+            tools_prompts_card_sub: 'ChatGPT жана Gemini үчүн даяр сүрөт жана видео промпттар',
+            tools_choose_ai_title: 'AI платформасын тандаңыз',
+            tools_choose_ai_desc: 'Керектүү жасалма интеллект бөлүмүнө кириңиз:',
+            tools_choose_cat_title: 'Багытты тандаңыз',
+            tools_choose_cat_desc: 'Сүрөт же видео промпттар бөлүмүн ачыңыз:',
+            tools_images_title: 'Сүрөттөр',
+            tools_images_sub: 'Фотореализм, жарнама, 3D жана дизайн үчүн 25 промпт',
+            tools_videos_title: 'Видеолор',
+            tools_videos_sub: 'Кино-видео, Reels жана сценарийлер үчүн 25 промпт',
+            tools_count_100: '100 даана',
+            tools_count_50: '50 даана',
+            tools_count_25: '25 даана',
             contact_admin: 'Админ менен байланышуу (@aiuzbadmin)',
             profile_lang: 'Тил жана валюта', profile_theme: 'Көрүнүш режими', profile_status: 'Жеке кабинет',
             theme_light: 'Жарык режим', theme_dark: 'Караңгы режим', guest_name: 'AIUZBX Конок',
+            profile_faq_badge: "❓ Профиль боюнча FAQ",
+            profile_faq_title: "Профиль тууралуу суроолор",
+            profile_faqs: [{"q": "Профиль маалыматтарым кайдан алынат?", "a": "Атыңыз, username жана профиль сүрөтүңүз түздөн-түз Telegram аккаунтуңуздан автоматтык алынат. Кошумча каттоо же сырсөз талап кылынбайт."}, {"q": "Тилди, валютаны жана караңгы режимди кантип өзгөртөм?", "a": "Жогорку оң бурчтагы тил баскычы аркылуу 7 тилдин бирин тандасаңыз, баалар да тиешелүү валютага өтөт. Күн/ай баскычы аркылуу жарык же караңгы режимди алмаштыра аласыз."}, {"q": "«Жеке кабинет — Жакында» бөлүмүндө эмнелер болот?", "a": "Жакында бул жерде буйрутмалар тарыхы, видеонун даярдалуу абалын көзөмөлдөө, сатып алынган курстарга тез кирүү жана атайын бонустар ишке кирет."}, {"q": "Маалыматтарым коопсузбу жана жардам үчүн кимге жазам?", "a": "Маалыматтарыңыз үчүнчү жактарга берилбейт. Бардык суроолор боюнча Telegram аркылуу <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> аккаунтуна жаза аласыз."}],
 
             step_1_badge: '1-кадам', step_1_title: 'Кандай видео жасаткыңыз келет?', step_1_desc: 'Өзүңүзгө ылайыктуу видео түрүн тандаңыз:',
             step_2_badge: '2-кадам', step_2_title: 'Видеонун узактыгы канча болсун?', step_2_desc: 'Керектүү убакытты тандаңыз — баалар автоматтык эсептелет:',
@@ -3599,10 +4599,10 @@
             hero_sub: 'Emeli aň esasyndaky hünärmen wideolar, täsirli hekaýalar we AI kurslary bir goşundyda.',
             hero_cta: 'Wideo sargyt etmek',
             home_sections_title: 'Bölümler',
-            nav_home: 'Baş sahypa', nav_courses: 'Kurslar', nav_order: 'Sargyt', nav_soon: 'Ýakynda', nav_profile: 'Profil',
+            nav_home: 'Baş sahypa', nav_courses: 'Kurslar', nav_order: 'Sargyt', nav_soon: 'Gurallar', nav_profile: 'Profil',
             quick_courses_desc: 'AI wideo we montaž boýunça kurslar',
             quick_order_desc: '15 sekuntdan 8+ minuda çenli AI wideo',
-            quick_soon_desc: 'Täze AI gurallary we mümkinçilikler',
+            quick_soon_desc: 'ChatGPT we Gemini üçin 100 taýýar AI prompt',
             quick_profile_desc: 'Hasabyňyz, sazlamalar we aragatnaşyk',
             why_title: 'Näme üçin hut AIUZBX?',
             why_sub: 'Pikirleriňizi kino derejesindäki wideolara öwürýäris — çalt, ygtybarly we elýeterli.',
@@ -3697,11 +4697,43 @@
               { q: 'Goşmaça soraglarym bolsa kime ýüz tutmaly?', a: 'Islendik soraglar boýunça Telegram arkaly <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> hasabyna ýazyp bilersiňiz.' }
             ],
 
-            soon_title: 'Ýakynda',
-            soon_desc: 'Bu bölümde AIUZBX-iň täze AI gurallary, taýýar şablonlary we ýörite bonuslary açylar.',
+            profile_soon: 'Ýakynda',
+            tools_sub_badge: 'AIUZBX kanalynyň agzalary üçin ýörite',
+            tools_title: 'Gurallar',
+            tools_desc: 'Surat we wideo döretmek üçin iň güýçli taýýar AI promptlar ýygyndysy — 1 basyşda göçürip ulanyň.',
+            prompts_section_title: 'Promptlar',
+            prompts_section_desc: 'ChatGPT we Gemini üçin aýratyn 50-den hünärmen surat we wideo promptlary:',
+            platform_chatgpt_sub: '25 surat + 25 wideo',
+            platform_gemini_sub: '25 surat + 25 wideo',
+            filter_all: 'Hemmesi (50)',
+            filter_images: '🖼️ Suratlar (25)',
+            filter_videos: '🎬 Wideolar (25)',
+            prompt_search_placeholder: 'Prompt gözlemek...',
+            prompt_cat_image: '🖼️ Surat',
+            prompt_cat_video: '🎬 Wideo',
+            prompt_copy_btn: 'Göçürmek',
+            prompt_copied_btn: 'Göçürildi',
+            prompt_copied_toast: 'Prompt göçürildi!',
+            prompt_empty: 'Gözleg boýunça prompt tapylmady.',
+            tools_back_btn: 'Yza',
+            tools_prompts_card_sub: 'ChatGPT we Gemini üçin taýýar surat we wideo promptlar',
+            tools_choose_ai_title: 'AI platformasyny saýlaň',
+            tools_choose_ai_desc: 'Gerekli emeli aň bölümine giriň:',
+            tools_choose_cat_title: 'Ugry saýlaň',
+            tools_choose_cat_desc: 'Surat ýa-da wideo promptlary bölümini açyň:',
+            tools_images_title: 'Suratlar',
+            tools_images_sub: 'Fotorealizm, mahabat, 3D we dizaýn üçin 25 prompt',
+            tools_videos_title: 'Wideolar',
+            tools_videos_sub: 'Kino-wideo, Reels we ssenariýler üçin 25 prompt',
+            tools_count_100: '100 sany',
+            tools_count_50: '50 sany',
+            tools_count_25: '25 sany',
             contact_admin: 'Admin bilen habarlaşmak (@aiuzbadmin)',
             profile_lang: 'Dil we walýuta', profile_theme: 'Görnüş düzgüni', profile_status: 'Şahsy kabinet',
             theme_light: 'Ýagty düzgün', theme_dark: 'Garaňky düzgün', guest_name: 'AIUZBX Myhman',
+            profile_faq_badge: "❓ Profil barada FAQ",
+            profile_faq_title: "Profil boýunça soraglar",
+            profile_faqs: [{"q": "Profil maglumatlarym nireden alynýar?", "a": "Adyňyz, username we profil suratyňyz göni Telegram hasabyňyzdan awtomatik alynýar. Goşmaça hasaba alyş ýa-da parol gerek däl."}, {"q": "Dili, walýutany we garaňky düzgüni nähili üýtgedip bilerin?", "a": "Ýokarky sag burçdaky dil düwmesi arkaly 7 dilden birini saýlasaňyz, bahalar hem degişli walýuta geçýär. Gün/aý düwmesi bilen ýagty ýa-da garaňky düzgüni saýlap bilersiňiz."}, {"q": "«Şahsy kabinet — Ýakynda» bölüminde nämeler bolar?", "a": "Ýakynda bu ýerde sargytlaryň taryhy, wideonyň taýýarlyk ýagdaýyny yzarlamak, satyn alnan kurslara çalt girmek we ýörite bonuslar açylar."}, {"q": "Maglumatlarym howpsuzmy we kömek üçin kime ýazmaly?", "a": "Maglumatlaryňyz üçünji taraplara berilmeýär. Islendik sorag boýunça Telegram arkaly <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> hasabyna ýazyp bilersiňiz."}],
 
             step_1_badge: '1-nji ädim', step_1_title: 'Nähili wideo ýasatmak isleýärsiňiz?', step_1_desc: 'Özüňize laýyk wideo görnüşini saýlaň:',
             step_2_badge: '2-nji ädim', step_2_title: 'Wideonyň dowamlylygy näçe bolsun?', step_2_desc: 'Gerekli wagty saýlaň — bahalar awtomatik hasaplanýar:',
@@ -3784,6 +4816,15 @@
           uzbekAck: false,
           openFaqIdx: 0
         },
+        profile: {
+          openFaqIdx: 0
+        },
+        tools: {
+          level: 'root',
+          platform: null,
+          category: null,
+          query: ''
+        },
         order: {
           typeIdx: null,
           durationIdx: null,
@@ -3819,6 +4860,12 @@
       function copyToClipboard(text) {
         let ok = false;
         try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(text).catch(() => {});
+            ok = true;
+          }
+        } catch (_) {}
+        try {
           const ta = document.createElement('textarea');
           ta.value = text;
           ta.setAttribute('readonly', '');
@@ -3828,11 +4875,9 @@
           document.body.appendChild(ta);
           ta.select();
           ta.setSelectionRange(0, text.length);
-          ok = document.execCommand('copy');
+          ok = document.execCommand('copy') || ok;
           document.body.removeChild(ta);
-        } catch (_) {
-          ok = false;
-        }
+        } catch (_) {}
         return ok;
       }
 
@@ -3854,13 +4899,25 @@
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
       }
 
+      function isInsideTelegram() {
+        return Boolean(
+          tg &&
+          ((tg.initData && tg.initData.length > 0) ||
+           (tg.platform && tg.platform !== 'unknown'))
+        );
+      }
+
       function openTelegramLink(url) {
-        if (tg && typeof tg.openTelegramLink === 'function') {
+        if (isInsideTelegram() && typeof tg.openTelegramLink === 'function') {
           try {
             tg.openTelegramLink(url);
-            return;
+            return true;
           } catch (_) {}
         }
+        try {
+          const win = window.open(url, '_blank', 'noopener,noreferrer');
+          if (win) return true;
+        } catch (_) {}
         try {
           const a = document.createElement('a');
           a.href = url;
@@ -3869,9 +4926,11 @@
           document.body.appendChild(a);
           a.click();
           a.remove();
+          return true;
         } catch (_) {
-          window.location.href = url;
+          try { window.location.href = url; } catch (__) {}
         }
+        return false;
       }
 
       /* ========================================================================
@@ -4058,25 +5117,108 @@
           }
         }
 
-        const botUrl = `https://t.me/${COURSE_BOT_USERNAME}?start=minikurs`;
-        regBotLink.href = botUrl;
-
         regSubmitBtn.disabled = false;
         regSubmitText.textContent = t.reg_submit_btn;
-        regFormView.style.display = 'none';
-        regSuccessView.classList.add('show');
         haptic('success');
-
-        setTimeout(() => {
-          openTelegramLink(botUrl);
-        }, 750);
+        closeCourseRegisterModal();
+        showCoursePaymentView();
+        showToast(t.reg_success_title || 'Ma’lumotlar saqlandi!', 'success');
       });
 
       regBotLink.addEventListener('click', (e) => {
-        if (tg && typeof tg.openTelegramLink === 'function') {
+        if (isInsideTelegram() && typeof tg.openTelegramLink === 'function') {
           e.preventDefault();
           openTelegramLink(regBotLink.href);
         }
+      });
+
+      /* Integrated Course Payment View Logic */
+      const coursesContainerEl = document.getElementById('courses-container');
+      const coursePaymentViewEl = document.getElementById('course-payment-view');
+      const payCountdownEl = document.getElementById('pay-countdown-display');
+      const payTimerStatusEl = document.getElementById('pay-timer-status');
+      let payTimerInterval = null;
+      let payRemainingSec = 15 * 60;
+
+      function startPayCountdown() {
+        clearInterval(payTimerInterval);
+        payRemainingSec = 15 * 60;
+        payCountdownEl.classList.remove('expired');
+        payTimerStatusEl.textContent = 'Chegirma narx band qilindi';
+
+        function tickPay() {
+          const mins = Math.floor(payRemainingSec / 60);
+          const secs = payRemainingSec % 60;
+          payCountdownEl.textContent = String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+          if (payRemainingSec <= 0) {
+            clearInterval(payTimerInterval);
+            payCountdownEl.textContent = '00:00';
+            payCountdownEl.classList.add('expired');
+            payTimerStatusEl.textContent = 'Vaqt tugadi — qayta oching';
+            return;
+          }
+          payRemainingSec--;
+        }
+        tickPay();
+        payTimerInterval = setInterval(tickPay, 1000);
+      }
+
+      function showCoursePaymentView() {
+        coursesContainerEl.style.display = 'none';
+        coursePaymentViewEl.classList.add('active');
+        coursePaymentViewEl.setAttribute('aria-hidden', 'false');
+        startPayCountdown();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function hideCoursePaymentView() {
+        clearInterval(payTimerInterval);
+        coursePaymentViewEl.classList.remove('active');
+        coursePaymentViewEl.setAttribute('aria-hidden', 'true');
+        coursesContainerEl.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('pay-back-btn').addEventListener('click', () => {
+        haptic('selection');
+        hideCoursePaymentView();
+      });
+
+      document.getElementById('pay-copy-amount-btn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        copyToClipboard('99000');
+        haptic('success');
+        btn.classList.add('copied');
+        btn.textContent = '✓ Nusxalandi!';
+        showToast('Summa nusxalandi: 99000', 'success');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = 'Nusxalash';
+        }, 1800);
+      });
+
+      document.getElementById('pay-copy-card-btn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        const labelEl = document.getElementById('pay-copy-card-label');
+        copyToClipboard('4073420068726854');
+        haptic('success');
+        btn.classList.add('copied');
+        if (labelEl) labelEl.textContent = '✓ Nusxalandi!';
+        showToast('Karta raqami nusxalandi!', 'success');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          if (labelEl) labelEl.textContent = 'Nusxalash';
+        }, 1800);
+      });
+
+      document.getElementById('pay-send-receipt-btn').addEventListener('click', () => {
+        haptic('medium');
+        openTelegramLink(`https://t.me/${COURSE_BOT_USERNAME}?start=minikurs`);
+      });
+
+      document.getElementById('pay-admin-support-btn').addEventListener('click', () => {
+        haptic('light');
+        openTelegramLink(`https://t.me/${ADMIN_USERNAME}`);
       });
 
       function renderCourseSection() {
@@ -4246,6 +5388,8 @@
         renderOrderOptions();
         updateOrderSummary();
         updateProfileMeta();
+        renderProfileFaq();
+        renderToolsSection();
         requestAnimationFrame(() => positionPill(state.activeTab, false));
       }
 
@@ -4512,7 +5656,7 @@
       });
 
       document.getElementById('modal-tg-link').addEventListener('click', (e) => {
-        if (tg && typeof tg.openTelegramLink === 'function') {
+        if (isInsideTelegram() && typeof tg.openTelegramLink === 'function') {
           e.preventDefault();
           openTelegramLink(state.lastTgUrl);
         }
@@ -4552,10 +5696,289 @@
         state.lastOrderMsg = msg;
         state.lastTgUrl = url;
 
+        copyToClipboard(msg);
         haptic('success');
         openOrderModal(msg, url);
         openTelegramLink(url);
       });
+
+      /* ========================================================================
+         8.5 TAB 3 — INSTRUMENTLAR (PROMPTLAR -> CHATGPT & GEMINI, 50 EACH)
+         ======================================================================== */
+      const PROMPTS_DB = {
+        chatgpt: [{"cat": "image", "title": "Kinematik studiya portreti", "text": "Create an ultra-realistic studio portrait of a confident young entrepreneur in a tailored charcoal blazer, dramatic Rembrandt lighting, shallow depth of field, 85mm lens, subtle film grain, dark slate backdrop, crisp skin texture, 4K editorial quality."}, {"cat": "image", "title": "Hashamatli atir reklama surati", "text": "Generate a luxury commercial product photo of a minimalist glass perfume bottle standing on wet black obsidian stone, golden sunset rim light, delicate water droplets, floating mist, reflections, ultra-sharp advertising photography, 4:5 vertical."}, {"cat": "image", "title": "3D zamonaviy ilova ikonasi", "text": "Design a glossy 3D glassmorphism app icon of a glowing blue rocket launching out of a translucent frosted glass tile, soft studio shadows, Apple iOS aesthetic, clean light-blue gradient background, centered composition, ultra-clean render."}, {"cat": "image", "title": "Qahvaxona mahsulot fotosessiyasi", "text": "Create a warm lifestyle commercial photo of an iced caramel latte in a clear cup with condensation droplets on a rustic oak table, morning sunlight rays through cafe windows, blurred coffee bar background, appetizing color grading."}, {"cat": "image", "title": "Minimalist brend logotipi", "text": "Design a clean minimalist geometric vector logo for a modern AI tech brand, sharp navy and electric blue gradients, balanced negative space, flat presentation on pure white background, no clutter, timeless corporate identity."}, {"cat": "image", "title": "YouTube / Reels muqova (Thumbnail)", "text": "Create a high-click-through-rate thumbnail background: futuristic glowing neon studio desk with holographic screens, dramatic blue and orange split lighting, clean empty space on the right side for bold title text, 16:9 aspect ratio."}, {"cat": "image", "title": "Kiberpank tungi shahar manzarasi", "text": "Generate a breathtaking cyberpunk metropolis at night after rain, neon cyan and magenta reflections on wet asphalt, towering futuristic skyscrapers, flying vehicles in mist, cinematic wide-angle shot, hyper-detailed 8K."}, {"cat": "image", "title": "Ertak qahramonlari bilan 3D illyustratsiya", "text": "Create a heartwarming Pixar-style 3D animated scene of a cheerful child holding a glowing lantern inside a magical enchanted forest with friendly glowing fireflies, soft volumetric lighting, rich colors, cinematic depth."}, {"cat": "image", "title": "Zamonaviy oshxona interyeri", "text": "Generate a photorealistic architectural interior photograph of a luxury minimalist kitchen with white marble island, warm hidden LED strip lighting, matte wood cabinets, natural daylight, Architectural Digest style."}, {"cat": "image", "title": "Sport krossovkasi dinamik reklamasi", "text": "Create an explosive commercial ad photo of a futuristic running sneaker suspended mid-air, dynamic splash of neon blue water and fine dust particles around it, crisp studio strobe lighting, dark gradient background, ultra-sharp focus."}, {"cat": "image", "title": "Smartfon va gadjet taqdimoti", "text": "Generate a sleek flagship smartphone floating at a 30-degree angle over reflective dark glass, subtle cyan and cobalt light trails illuminating the metallic titanium frame, minimalist Apple-style product showcase."}, {"cat": "image", "title": "O‘zbekona zamonaviy moda portreti", "text": "Create a high-fashion editorial portrait blending traditional Uzbek silk ikat (adras) jacket patterns with modern minimalist streetwear, golden hour lighting in Samarkand courtyard, 50mm lens, Vogue magazine aesthetic."}, {"cat": "image", "title": "Restoran taomi (Food Photography)", "text": "Generate a mouthwatering overhead food photograph of freshly cooked Uzbek plov served in a handcrafted ceramic lagan, rising steam, vibrant pomegranate seeds, crisp herbs, warm rustic wooden table, natural side lighting."}, {"cat": "image", "title": "Biznes taqdimot uchun izometrik 3D", "text": "Create a clean isometric 3D illustration of a modern digital marketing agency workspace with floating analytics charts, video cameras, and AI brain icons, pastel blue and white palette, soft clay-render shadows."}, {"cat": "image", "title": "Qadoqlash (Packaging) dizayn maketi", "text": "Generate a photorealistic mockup of a premium matte black coffee bag with gold foil embossed typography standing beside roasted coffee beans on warm travertine stone, soft diffused studio lighting."}, {"cat": "image", "title": "Kosmik fantastika posteri", "text": "Create an epic sci-fi movie poster scene of a lone astronaut standing on an alien desert ridge looking up at a massive ringed planet rising on the horizon, warm amber dust and deep indigo sky, IMAX cinematic framing."}, {"cat": "image", "title": "Bolalar kitobi uchun akvarel rasm", "text": "Illustrate a gentle hand-painted watercolor storybook scene of a little fox wearing a red scarf riding a paper boat across a starry midnight river, dreamy soft edges, warm whimsical mood."}, {"cat": "image", "title": "Avtomobil tungi reklama surati", "text": "Generate a dramatic automotive commercial photo of a matte silver electric sports car parked on a rain-slicked mountain overlook at twilight, glowing LED headlights cutting through mist, low-angle heroic shot."}, {"cat": "image", "title": "Shaxsiy brend uchun Instagram avatar", "text": "Create a clean, charismatic 3D stylized avatar portrait of a friendly creative designer wearing sleek glasses and a navy hoodie, soft blue rim lighting, subtle gradient backdrop, centered circular framing."}, {"cat": "image", "title": "Zargarlik buyumlari makro surati", "text": "Generate an ultra-detailed macro product photograph of a diamond gold ring resting on folded cream silk fabric, crisp specular highlights, soft bokeh sparkle, luxury jewelry campaign look."}, {"cat": "image", "title": "Eski suratni zamonaviy uslubda qayta chizish", "text": "Transform a vintage black-and-white family portrait into a richly detailed, natural-color modern photograph with authentic skin tones, restored crisp fabric textures, soft daylight, zero artificial over-smoothing."}, {"cat": "image", "title": "Podkast studiyasi vizualizatsiyasi", "text": "Create a cozy, high-end podcast studio interior with two broadcast microphones on boom arms, warm tungsten practical lamps, acoustic wood slat walls, subtle blue neon accent light, shallow depth of field."}, {"cat": "image", "title": "Kosmetika brendi minimalist stendi", "text": "Generate a clean skincare campaign photo of three frosted glass serum bottles arranged on geometric travertine blocks with soft palm leaf shadows, morning sunbeams, airy pastel beige and sky-blue tones."}, {"cat": "image", "title": "Kino afishasi uchun dramatik sahna", "text": "Create a moody neo-noir film still of a detective standing under a single flickering streetlamp in a foggy alleyway, long dramatic shadows, cool teal and warm amber color palette, anamorphic lens flare."}, {"cat": "image", "title": "Telegram kanal banneri dizayni", "text": "Design a sleek wide banner background for an AI & technology Telegram channel: glowing translucent glass waves, subtle geometric neural network nodes, deep royal blue to cyan gradient, clean center space for logo."}, {"cat": "video", "title": "Sora uchun kinematik mahsulot videosi", "text": "Cinematic 10-second commercial video: a chilled glass bottle of sparkling citrus drink rises slowly from crystal-clear water in ultra slow motion, glistening droplets fly outward catching golden sunlight, smooth orbital camera move, 4K advertising look."}, {"cat": "video", "title": "Viral 30 soniyalik Reels ssenariysi", "text": "Act as a viral Reels scriptwriter. Write a high-retention 30-second vertical video script about [YOUR TOPIC] with a 3-second pattern-interrupt hook, 3 fast-paced value points, visual shot directions, and a strong call-to-action at the end."}, {"cat": "video", "title": "Love Story romantik AI video", "text": "Dreamy cinematic video: a couple walking hand in hand along a quiet glowing beach at golden sunset, warm ocean breeze moving hair and fabric, gentle camera tracking shot from behind slowly arcing to their smiles, soft lens flare."}, {"cat": "video", "title": "Mahsulot reklama roligi ssenariysi", "text": "Create a complete 45-second commercial video storyboard for [PRODUCT NAME]. Include scene-by-scene timestamps, camera angles, on-screen text overlays, voiceover lines, and background music mood."}, {"cat": "video", "title": "O‘tmishga qaytish (Nostalgiya) videosi", "text": "Emotional cinematic video: slow push-in on an old wooden desk with a glowing vintage photo album; as a page turns, the photograph smoothly comes to life into a warm 1990s sunny courtyard scene with gentle dust motes in golden light."}, {"cat": "video", "title": "Shahar ustidan FPV dron parvozi", "text": "Dynamic FPV drone video soaring smoothly through a futuristic sunlit glass city skyline, diving gracefully past reflective skyscrapers toward a lively riverside promenade, crisp 60fps cinematic motion."}, {"cat": "video", "title": "Qahva quyilish makro sekinlashtirilgan video", "text": "Extreme macro slow-motion video of rich dark espresso pouring into iced milk inside a crystal glass, hypnotic swirling clouds forming in mid-liquid, warm backlit cafe ambiance, shallow depth of field."}, {"cat": "video", "title": "10 ta kuchli Reels Hook (boshlanish)", "text": "Generate 10 scroll-stopping 3-second video hooks in Uzbek for a [NICHE] Instagram page. Make each hook curiosity-driven, natural-sounding, and tailored for short-form Reels/Shorts retention."}, {"cat": "video", "title": "AI avatar uchun tabiiy diktor matni", "text": "Write a natural, conversational 60-second spoken script for an AI presenter introducing [SERVICE/COURSE]. Keep sentences short, rhythmic, easy for AI voice synthesis to pronounce, with natural pause markers."}, {"cat": "video", "title": "Kiyim brendi podium videosi", "text": "High-fashion slow-motion video of a model walking confidently down a minimalist architectural corridor wearing a flowing tailored coat, fabric billowing gracefully, crisp natural side light, smooth gimbal tracking shot."}, {"cat": "video", "title": "3D logotip ochilish animatsiyasi", "text": "Sleek 5-second motion graphics video: liquid silver and electric blue glass ribbons swirl together in zero gravity, crystallizing into a glowing minimalist 3D emblem with subtle light refraction on a dark obsidian background."}, {"cat": "video", "title": "Avtomobil tungi shahar harakati", "text": "Cinematic rolling car shot at night: a sleek black coupe cruising across a neon-lit bridge, city lights streaking across glossy paintwork, low camera angle hugging the asphalt, dramatic rain mist."}, {"cat": "video", "title": "Ertak qal’asi ustidan uchish", "text": "Magical animated fantasy video: camera glides through soft golden clouds to reveal a floating crystal castle surrounded by waterfalls and glowing lanterns at twilight, sweeping orchestral atmosphere."}, {"cat": "video", "title": "YouTube Shorts ta’limiy video rejasi", "text": "Create a 45-second educational YouTube Shorts script explaining [COMPLEX CONCEPT] in simple everyday language. Structure: surprising question, visual metaphor, quick example, and memorable takeaway."}, {"cat": "video", "title": "Koinot va sayyoralar kinematik parvozi", "text": "Epic space documentary video: smooth forward camera glide over icy rings of Saturn with sparkling ice crystals drifting past the lens, distant sun casting crisp rim light across the planet's curved horizon."}, {"cat": "video", "title": "Taom tayyorlash (Food Reel) videosi", "text": "High-energy culinary close-up video: sizzling golden spices hitting a hot cast-iron pan, rising aromatic steam, quick rhythmic cuts of fresh herbs falling in slow motion, rich warm restaurant lighting."}, {"cat": "video", "title": "UGC reklama videosi ssenariysi", "text": "Write an authentic 35-second UGC (User-Generated Content) style ad script for [PRODUCT]. Sound like a genuine friend sharing a personal discovery: relatable problem, honest demo, clear result, soft CTA."}, {"cat": "video", "title": "Tabiat fasllari almashinuvi (Time-lapse)", "text": "Seamless cinematic time-lapse video of a lone majestic tree on a mountain meadow transitioning smoothly from snowy winter to blooming spring, lush summer, and golden autumn under drifting clouds."}, {"cat": "video", "title": "Smartfon ilovasi reklama sahnasi", "text": "Clean tech commercial video: a hand holds a glowing modern smartphone while translucent 3D UI cards gently float out from the screen with smooth spring physics, bright minimalist studio background."}, {"cat": "video", "title": "Motivatsion qisqa rolik ssenariysi", "text": "Write a cinematic 40-second motivational video script with powerful voiceover lines and matching visual B-roll descriptions for each sentence, building from quiet struggle to triumphant breakthrough."}, {"cat": "video", "title": "Sport mashg‘uloti dinamik sahnasi", "text": "Gritty cinematic fitness video: an athlete sprinting up misty stadium stairs at dawn, dramatic backlight illuminating breath in cool morning air, handheld dynamic tracking shot, high-contrast film look."}, {"cat": "video", "title": "Me’moriy bino qurilish time-lapse", "text": "Photorealistic architectural time-lapse video of a futuristic glass-and-wood eco-villa assembling smoothly from foundation to glowing sunset completion, locked-off wide camera, shifting sunlight shadows."}, {"cat": "video", "title": "O‘yin qahramoni treyler sahnasi", "text": "AAA video game trailer shot: a hooded cyberpunk hero stands atop a rainy rooftop overlooking glowing holographic billboards, cloak fluttering in wind, camera slowly orbits around to a dramatic close-up."}, {"cat": "video", "title": "Sayohat vlagi uchun kirish (Intro)", "text": "Vibrant travel montage video: seamless speed-ramp transition from turquoise Registan mosaic tiles in Samarkand to snow-capped Chimgan mountains at golden hour, crisp cinematic color grading."}, {"cat": "video", "title": "Brend hikoyasi (Brand Story) ssenariysi", "text": "Draft a compelling 60-second brand story video script for [BRAND NAME]. Focus on the founder's mission, the human impact for customers, visual storytelling cues, and a memorable closing slogan."}],
+        gemini: [{"cat": "image", "title": "Nano Banana fotorealistik portret", "text": "Photorealistic editorial portrait of a smiling Uzbek tech founder in a sunlit modern Tashkent studio, wearing a clean navy overshirt, soft natural window light, 85mm f/1.8 lens bokeh, true-to-life skin texture, crisp detail."}, {"cat": "image", "title": "Personaj yuzini saqlash (Character Sheet)", "text": "Create a 4-panel character consistency turnaround sheet of a charismatic young animated hero wearing a cobalt jacket and white sneakers: front view, 3/4 view, side profile, and expressive close-up, uniform studio lighting, clean white background."}, {"cat": "image", "title": "Studiyasiz mahsulot reklamasi", "text": "Place a sleek matte-white wireless headphones pair on a sculpted wet limestone podium surrounded by subtle eucalyptus shadows, soft morning golden-hour light, ultra-clean commercial photography, 4:5 aspect ratio."}, {"cat": "image", "title": "Miniatyura dunyo (Tilt-Shift 3D)", "text": "Create a hyper-detailed miniature diorama inside an open vintage coffee cup showing tiny baristas crafting latte art amid steaming clouds, warm macro tilt-shift photography, shallow focus, charming cinematic lighting."}, {"cat": "image", "title": "Jurnal muqovasi uslubidagi surat", "text": "High-fashion magazine cover photograph of a model in a tailored emerald coat standing against a minimalist concrete arch, crisp directional sunlight, dramatic shadows, clean upper space for masthead typography, medium format film look."}, {"cat": "image", "title": "O‘zbekiston kelajak shahri (Sci-Fi)", "text": "Photorealistic futuristic vision of Tashkent in 2050 blending traditional turquoise geometric tile motifs with sleek biophilic glass skyscrapers, lush sky gardens, golden sunset reflections, wide-angle architectural photo."}, {"cat": "image", "title": "Suv ostidagi hashamatli soat reklamasi", "text": "Commercial macro photograph of a luxury titanium diver watch submerged in crystal-clear turquoise water, shimmering caustic light patterns dancing across the dial, micro air bubbles rising, razor-sharp focus."}, {"cat": "image", "title": "Kino kadri (Anamorphic Still)", "text": "Cinematic 2.39:1 widescreen film still of a lone traveler standing at a misty mountain train station at blue hour, warm glowing carriage windows, subtle teal-and-orange color grade, authentic 35mm Kodak film grain."}, {"cat": "image", "title": "Shisha (Liquid Glass) 3D abstrakt fon", "text": "Abstract Apple-inspired Liquid Glass wallpaper: translucent curved crystal waves refracting electric blue, cyan, and soft pearl light on a clean cool slate background, smooth specular highlights, 8K minimal aesthetic."}, {"cat": "image", "title": "Zamonaviy restoran menyusi surati", "text": "Editorial food photography of a gourmet double smash burger with melted cheddar and crisp caramelized onions on a dark stoneware plate, dramatic moody side lighting, steam rising, crisp textures."}, {"cat": "image", "title": "Kiyim-kechak e-commerce katalogi", "text": "Clean e-commerce lookbook photo of a minimalist beige linen overshirt displayed on a poised model in a bright Scandinavian daylight loft, true fabric weave detail, soft shadows, neutral cream backdrop."}, {"cat": "image", "title": "Fantastik kitob muqovasi illyustratsiyasi", "text": "Epic digital painting of an ancient library carved inside a giant glowing crystal cavern, floating golden lanterns, a young scholar opening a radiant book, rich atmospheric depth, painterly fantasy art."}, {"cat": "image", "title": "Qishki tog‘ uyi (Cozy Cabin)", "text": "Photorealistic twilight photograph of a modern glass A-frame cabin nestled in snowy pine mountains, warm golden fireplace glow radiating from inside onto fresh blue-tinted snow, peaceful winter atmosphere."}, {"cat": "image", "title": "Minimalist infografika fon dizayni", "text": "Clean modern presentation slide background with soft frosted glass geometric cards floating over a subtle royal-blue and ice-white gradient, crisp lighting, generous negative space for text."}, {"cat": "image", "title": "Bolalar uchun 3D o‘yinchoq qahramon", "text": "Adorable 3D vinyl toy collectible figurine of a tiny astronaut snow leopard holding a glowing star, soft matte and glossy textures, studio rim lighting, pastel sky-blue background, centered product shot."}, {"cat": "image", "title": "Mevani yorib chiqayotgan sharbat reklamasi", "text": "High-speed commercial photograph of a fresh pomegranate bursting mid-air with ruby-red juice ribbons and sparkling droplets frozen in time, crisp backlit studio strobe, clean light backdrop, ultra-sharp."}, {"cat": "image", "title": "Tarixiy Samarqand oltin soatda", "text": "Breathtaking National Geographic style photograph of Registan Square at golden sunrise, warm sunlight illuminating intricate azure mosaic arches, empty reflective stone courtyard, dramatic sky clouds, 24mm wide lens."}, {"cat": "image", "title": "O‘yin xonasi (Gaming Setup) dizayni", "text": "Photorealistic interior shot of an ultra-clean minimalist gaming and video editing desk with curved ultrawide monitor, warm wood desk, subtle ice-blue ambient backlighting, sleek cable-free aesthetic."}, {"cat": "image", "title": "Hashamatli shokolad reklamasi", "text": "Decadent macro commercial shot of glossy dark chocolate squares stacked diagonally with molten chocolate ribbon pouring smoothly over roasted hazelnuts, warm studio spotlight, rich dark background."}, {"cat": "image", "title": "Zamonaviy ofis jamoasi portreti", "text": "Authentic lifestyle business photograph of three diverse creative professionals collaborating around a sleek glass table with laptops in a bright plant-filled sunlit studio, natural candid expressions, 35mm lens."}, {"cat": "image", "title": "Yomg‘irli tungi ko‘cha refleksi", "text": "Atmospheric street photograph of a quiet rain-soaked Tokyo alley at night, vibrant paper lanterns and neon signs reflecting like oil paint in puddles, cinematic moody lighting, 50mm f/1.4."}, {"cat": "image", "title": "Ekologik kosmetika tabiat qo‘ynida", "text": "Natural commercial product shot of an amber glass essential oil dropper bottle resting on mossy river stones beside a gentle mountain stream, dappled forest sunlight, fresh organic aesthetic."}, {"cat": "image", "title": "Kiber-robot zamonaviy dizayni", "text": "Sleek industrial design concept photo of a friendly white-and-glass humanoid assistant robot with soft glowing blue optics standing in a sunlit minimalist living room, photorealistic materials and reflections."}, {"cat": "image", "title": "Qog‘oz san’ati (Paper Cutout 3D)", "text": "Layered 3D paper-cut shadow box artwork depicting a serene desert caravan walking under a glowing crescent moon and starry indigo sky, delicate paper grain, warm backlit depth between layers."}, {"cat": "image", "title": "Sifatni oshirish va qayta ishlash (Upscale)", "text": "Restore and enhance this portrait to ultra-high studio clarity: preserve the exact facial identity and expression, refine natural skin texture, sharpen eyes and hair strands, balance soft daylight exposure, remove noise."}, {"cat": "video", "title": "Veo kinematik atir ochilishi (Ovoz bilan)", "text": "Cinematic 8-second Veo video: slow dolly-in toward a crystal perfume bottle on dark wet slate as golden mist swirls around it; soft shimmering glass chime sound and gentle ambient breeze, crisp luxury commercial lighting."}, {"cat": "video", "title": "Tabiat ustidan kinematik dron parvozi", "text": "Sweeping aerial drone video gliding smoothly above emerald alpine lakes and snow-dusted peaks at sunrise, golden mist lifting off the water, serene wind ambience, ultra-smooth 4K cinema camera movement."}, {"cat": "video", "title": "Mahsulot 360° studiya aylanishi", "text": "Ultra-clean studio commercial video: a sleek matte-black smartwatch rotates smoothly 360 degrees on a floating glass pedestal, crisp blue rim light tracing the sapphire display, subtle modern tech whoosh audio."}, {"cat": "video", "title": "Kino uslubidagi yomg‘irli ko‘cha sahnasi", "text": "Moody cinematic video: slow tracking shot following a person with a clear umbrella walking through a neon-lit street at night, raindrops sparkling in bokeh lights, soft rain patter and distant city hum."}, {"cat": "video", "title": "Qahva donalarining sekin qulashi", "text": "Extreme slow-motion macro video: freshly roasted coffee beans tumbling gracefully through warm golden sunbeams onto a wooden bar, rich depth of field, crisp gentle clatter audio."}, {"cat": "video", "title": "Ertak qahramoni bilan jonli sahna", "text": "Charming 3D animated video: a tiny glowing forest spirit hops curiously across mossy stones and smiles directly at the camera as sparkling pollen floats in warm sunbeams, gentle magical harp chimes."}, {"cat": "video", "title": "Olov va taom tayyorlash dinamikasi", "text": "Cinematic close-up culinary video: chef tosses vibrant stir-fry ingredients in a glowing wok as dramatic flames rise in crisp slow motion, warm kitchen lighting, authentic sizzling audio."}, {"cat": "video", "title": "Love Story oltin soatda yurish", "text": "Romantic cinematic handheld video of a happy couple laughing together in a sunlit lavender field at sunset, golden sun flare brushing across the lens, gentle acoustic warmth, natural authentic motion."}, {"cat": "video", "title": "O‘zbekiston me’morchiligi kinematik kadr", "text": "Majestic slow tilt-up video capturing sunlight sweeping across intricate turquoise tile domes of historic Samarkand at dawn, pigeons gliding softly across the golden sky, rich cinematic contrast."}, {"cat": "video", "title": "Kelajak avtomobili reklama videosi", "text": "Sleek automotive video: a futuristic silver electric SUV glides silently along a winding coastal cliff highway at sunset, camera tracking low beside the spinning alloy wheels, ocean waves below."}, {"cat": "video", "title": "Kosmik kema orbitaga chiqishi", "text": "Epic sci-fi cinema video: massive white exploration spacecraft slowly emerging from Earth's shadow into brilliant orbital sunlight, lens flare glinting off solar panels, deep atmospheric hum."}, {"cat": "video", "title": "Rasmdan jonlantirish (Image-to-Video)", "text": "Animate this still photograph subtly and naturally: gentle breeze moving hair and clothing, soft blinking and natural warm smile, subtle cinematic camera push-in, preserve exact face and lighting."}, {"cat": "video", "title": "Suyuq shisha (Liquid Glass) fon videosi", "text": "Seamless looping 4K motion background: translucent sapphire and ice-blue liquid glass waves flowing smoothly in slow motion with soft rainbow prism refractions, clean minimalist tech aesthetic."}, {"cat": "video", "title": "Sportchi g‘alaba lahzasi (Slow Motion)", "text": "Inspirational slow-motion video: a marathon runner breaking through the finish tape at sunrise, fine mist and confetti catching warm backlight, emotional triumphant expression, smooth Steadicam orbit."}, {"cat": "video", "title": "Gullar ochilishi (Macro Time-lapse)", "text": "Mesmerizing macro time-lapse video of a vibrant royal-blue lotus flower slowly blooming petal by petal under soft morning dew, sparkling water droplets, serene nature ambiance."}, {"cat": "video", "title": "Interyer bo‘ylab silliq sayohat", "text": "Architectural real-estate video: smooth gliding gimbal shot moving from a sunlit minimalist living room out through floor-to-ceiling glass doors onto a poolside terrace overlooking city lights at dusk."}, {"cat": "video", "title": "Zargarlik buyumi yorug‘lik o‘yini", "text": "Luxury macro video: soft spotlight glides slowly across a handcrafted diamond necklace resting on black velvet, creating crisp prismatic sparkles, ultra-smooth subtle camera drift."}, {"cat": "video", "title": "Tungi yulduzli osmon (Astrophotography)", "text": "Breathtaking night sky time-lapse video of the glowing Milky Way arcing smoothly above silhouettes of desert sand dunes, occasional shooting stars streaking softly across the cosmos."}, {"cat": "video", "title": "Krossovka tushishi va zarba to‘lqini", "text": "High-impact commercial video: a colorful modern sneaker drops onto a wet studio floor in ultra slow motion, sending a symmetrical ring of glowing cyan water droplets outward, crisp punchy bass hit."}, {"cat": "video", "title": "Mushukcha bilan kulgili 3D video", "text": "Playful photorealistic video of a fluffy orange kitten wearing tiny round sunglasses curiously pawing at a floating soap bubble in a sunny garden, shallow depth of field, heartwarming comedic timing."}, {"cat": "video", "title": "Hujjatli film uslubidagi hunarmand", "text": "Authentic documentary close-up video of a master Uzbek potter shaping wet clay on a spinning wheel, warm workshop window light illuminating textured hands and flying clay droplets, calm natural sound."}, {"cat": "video", "title": "Okean to‘lqini ichidan kadr", "text": "Stunning crystal-clear underwater video looking up inside a curling turquoise ocean wave as golden sunbeams pierce the surface, sparkling bubbles dancing, ultra-smooth 60fps slow motion."}, {"cat": "video", "title": "Kiberpank neon shahar sayohati", "text": "Cinematic first-person glide down a futuristic rain-slicked neon boulevard with floating holographic signs in blue and violet, steam rising from vents, atmospheric synth ambience."}, {"cat": "video", "title": "Kitob sahifasidan jonlanuvchi ertak", "text": "Magical cinematic video: camera pushes into an open illustrated storybook on a cozy wooden desk as glowing golden paper birds lift off the page and fly gracefully around the warm room."}, {"cat": "video", "title": "Gapiruvchi qahramon (Lip-Sync sahna)", "text": "Medium close-up studio video of a friendly, confident presenter speaking directly to camera with natural hand gestures and warm eye contact, soft blue-accented modern studio backdrop, crisp broadcast lighting."}]
+      };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function goToolsLevel(level, platform = null, category = null) {
+        state.tools.level = level;
+        state.tools.platform = platform;
+        state.tools.category = category;
+        state.tools.query = '';
+        haptic('selection');
+        renderToolsSection(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderPromptCardsOnly() {
+        const t = LANGUAGES[state.lang].t;
+        const listEl = document.getElementById('prompt-list');
+        if (!listEl) return;
+
+        const platform = state.tools.platform;
+        const category = state.tools.category;
+        const q = state.tools.query.trim().toLowerCase();
+
+        const items = (PROMPTS_DB[platform] || [])
+          .filter((item) => item.cat === category)
+          .map((item, idx) => ({ ...item, num: idx + 1 }))
+          .filter((item) => {
+            if (q && !item.title.toLowerCase().includes(q) && !item.text.toLowerCase().includes(q)) return false;
+            return true;
+          });
+
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="glass prompt-empty">${escapeHtml(t.prompt_empty || 'Topilmadi')}</div>`;
+          return;
+        }
+
+        listEl.innerHTML = items.map((item) => {
+          const numStr = String(item.num).padStart(2, '0');
+          const catLabel = item.cat === 'video' ? (t.prompt_cat_video || '🎬 Video') : (t.prompt_cat_image || '🖼️ Rasm');
+          const catClass = item.cat === 'video' ? ' video' : '';
+          return `
+            <div class="glass prompt-card">
+              <div class="prompt-card-head">
+                <div class="prompt-card-title-wrap">
+                  <span class="prompt-num">${numStr}</span>
+                  <div class="prompt-title">${escapeHtml(item.title)}</div>
+                </div>
+                <span class="prompt-cat-badge${catClass}">${catLabel}</span>
+              </div>
+              <div class="prompt-text-box">${escapeHtml(item.text)}</div>
+              <button type="button" class="prompt-copy-btn" data-prompt-text="${escapeHtml(item.text)}">
+                <span>📋</span>
+                <span class="prompt-copy-label">${escapeHtml(t.prompt_copy_btn || 'Nusxalash')}</span>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('.prompt-copy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const rawText = btn.closest('.prompt-card').querySelector('.prompt-text-box').textContent;
+            copyToClipboard(rawText);
+            haptic('success');
+            const labelEl = btn.querySelector('.prompt-copy-label');
+            const origText = t.prompt_copy_btn || 'Nusxalash';
+            const copiedText = t.prompt_copied_btn || 'Nusxalandi';
+            btn.classList.add('copied');
+            if (labelEl) labelEl.textContent = '✓ ' + copiedText;
+            showToast(t.prompt_copied_toast || 'Prompt nusxalandi!', 'success');
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              if (labelEl) labelEl.textContent = origText;
+            }, 1600);
+          });
+        });
+      }
+
+      function renderToolsSection(animate = false) {
+        const t = LANGUAGES[state.lang].t;
+        const stage = document.getElementById('tools-dynamic-stage');
+        if (!stage) return;
+
+        const { level, platform, category } = state.tools;
+        const animClass = animate ? ' tools-stage-anim' : '';
+        const platformLabel = platform === 'gemini' ? 'Gemini' : 'ChatGPT';
+        const catLabel = category === 'video' ? (t.tools_videos_title || 'Videolar') : (t.tools_images_title || 'Rasmlar');
+
+        // LEVEL 0: Instrumentlar root -> shows "Promptlar" card (ready for more tools later)
+        if (level === 'root') {
+          stage.innerHTML = `
+            <div class="tools-folder-list${animClass}">
+              <button type="button" class="tools-folder-card" id="open-prompts-folder-btn">
+                <span class="tools-folder-left">
+                  <span class="tools-folder-icon accent">✨</span>
+                  <span>
+                    <div class="tools-folder-title">${escapeHtml(t.prompts_section_title || 'Promptlar')}</div>
+                    <div class="tools-folder-sub">${escapeHtml(t.tools_prompts_card_sub || 'ChatGPT va Gemini uchun tayyor rasm va video promptlar')}</div>
+                  </span>
+                </span>
+                <span class="tools-folder-right">
+                  <span class="tools-count-pill">${escapeHtml(t.tools_count_100 || '100 ta')}</span>
+                  <span class="tools-chevron">›</span>
+                </span>
+              </button>
+            </div>
+          `;
+          document.getElementById('open-prompts-folder-btn').addEventListener('click', () => {
+            goToolsLevel('prompts');
+          });
+          return;
+        }
+
+        // LEVEL 1: Promptlar -> ChatGPT & Gemini cards
+        if (level === 'prompts') {
+          stage.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Instrumentlar')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(t.prompts_section_title || 'Promptlar')}</span>
+                </div>
+              </div>
+
+              <div class="card glass" style="margin-bottom:12px;">
+                <h3 class="card-title">${escapeHtml(t.tools_choose_ai_title || 'AI platformani tanlang')}</h3>
+                <p class="card-desc" style="margin-bottom:0;">${escapeHtml(t.tools_choose_ai_desc || 'Kerakli sun’iy intellekt bo‘limiga kiring:')}</p>
+              </div>
+
+              <div class="tools-folder-list">
+                <button type="button" class="tools-folder-card" id="open-chatgpt-folder-btn">
+                  <span class="tools-folder-left">
+                    <span class="tools-folder-icon emerald">🤖</span>
+                    <span>
+                      <div class="tools-folder-title">ChatGPT</div>
+                      <div class="tools-folder-sub">${escapeHtml(t.platform_chatgpt_sub || '25 rasm + 25 video')}</div>
+                    </span>
+                  </span>
+                  <span class="tools-folder-right">
+                    <span class="tools-count-pill">${escapeHtml(t.tools_count_50 || '50 ta')}</span>
+                    <span class="tools-chevron">›</span>
+                  </span>
+                </button>
+
+                <button type="button" class="tools-folder-card" id="open-gemini-folder-btn">
+                  <span class="tools-folder-left">
+                    <span class="tools-folder-icon purple">✨</span>
+                    <span>
+                      <div class="tools-folder-title">Gemini</div>
+                      <div class="tools-folder-sub">${escapeHtml(t.platform_gemini_sub || '25 rasm + 25 video')}</div>
+                    </span>
+                  </span>
+                  <span class="tools-folder-right">
+                    <span class="tools-count-pill">${escapeHtml(t.tools_count_50 || '50 ta')}</span>
+                    <span class="tools-chevron">›</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('tools-back-btn').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelector('[data-crumb="root"]').addEventListener('click', () => goToolsLevel('root'));
+          document.getElementById('open-chatgpt-folder-btn').addEventListener('click', () => goToolsLevel('platform', 'chatgpt'));
+          document.getElementById('open-gemini-folder-btn').addEventListener('click', () => goToolsLevel('platform', 'gemini'));
+          return;
+        }
+
+        // LEVEL 2: Inside ChatGPT or Gemini -> Rasmlar & Videolar cards
+        if (level === 'platform') {
+          stage.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Instrumentlar')}</button>
+                  <span>›</span>
+                  <button type="button" class="crumb-btn" data-crumb="prompts">${escapeHtml(t.prompts_section_title || 'Promptlar')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${platformLabel}</span>
+                </div>
+              </div>
+
+              <div class="card glass" style="margin-bottom:12px;">
+                <h3 class="card-title">${platform === 'gemini' ? '✨ Gemini' : '🤖 ChatGPT'} — ${escapeHtml(t.tools_choose_cat_title || 'Yo‘nalishni tanlang')}</h3>
+                <p class="card-desc" style="margin-bottom:0;">${escapeHtml(t.tools_choose_cat_desc || 'Rasm yoki video uchun tayyor promptlar bo‘limini oching:')}</p>
+              </div>
+
+              <div class="tools-folder-list">
+                <button type="button" class="tools-folder-card" id="open-images-cat-btn">
+                  <span class="tools-folder-left">
+                    <span class="tools-folder-icon accent">🖼️</span>
+                    <span>
+                      <div class="tools-folder-title">${escapeHtml(t.tools_images_title || 'Rasmlar')}</div>
+                      <div class="tools-folder-sub">${escapeHtml(t.tools_images_sub || 'Fotorealistik, reklama, 3D va dizayn uchun 25 ta prompt')}</div>
+                    </span>
+                  </span>
+                  <span class="tools-folder-right">
+                    <span class="tools-count-pill">${escapeHtml(t.tools_count_25 || '25 ta')}</span>
+                    <span class="tools-chevron">›</span>
+                  </span>
+                </button>
+
+                <button type="button" class="tools-folder-card" id="open-videos-cat-btn">
+                  <span class="tools-folder-left">
+                    <span class="tools-folder-icon purple">🎬</span>
+                    <span>
+                      <div class="tools-folder-title">${escapeHtml(t.tools_videos_title || 'Videolar')}</div>
+                      <div class="tools-folder-sub">${escapeHtml(t.tools_videos_sub || 'Kinematik video, Reels va ssenariylar uchun 25 ta prompt')}</div>
+                    </span>
+                  </span>
+                  <span class="tools-folder-right">
+                    <span class="tools-count-pill">${escapeHtml(t.tools_count_25 || '25 ta')}</span>
+                    <span class="tools-chevron">›</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('tools-back-btn').addEventListener('click', () => goToolsLevel('prompts'));
+          stage.querySelector('[data-crumb="root"]').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelector('[data-crumb="prompts"]').addEventListener('click', () => goToolsLevel('prompts'));
+          document.getElementById('open-images-cat-btn').addEventListener('click', () => goToolsLevel('list', platform, 'image'));
+          document.getElementById('open-videos-cat-btn').addEventListener('click', () => goToolsLevel('list', platform, 'video'));
+          return;
+        }
+
+        // LEVEL 3: Prompt list for selected platform + category (25 prompts)
+        stage.innerHTML = `
+          <div class="${animClass}">
+            <div class="tools-nav-bar">
+              <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+              <div class="tools-breadcrumb">
+                <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Instrumentlar')}</button>
+                <span>›</span>
+                <button type="button" class="crumb-btn" data-crumb="prompts">${escapeHtml(t.prompts_section_title || 'Promptlar')}</button>
+                <span>›</span>
+                <button type="button" class="crumb-btn" data-crumb="platform">${platformLabel}</button>
+                <span>›</span>
+                <span class="crumb-active">${escapeHtml(catLabel)}</span>
+              </div>
+            </div>
+
+            <div class="card glass" style="margin-bottom:0;">
+              <h3 class="card-title" style="margin-bottom:10px;">${platformLabel} • ${escapeHtml(catLabel)} (25)</h3>
+              <input type="search" id="prompt-search-input" class="prompt-search-input" value="${escapeHtml(state.tools.query)}" placeholder="${escapeHtml(t.prompt_search_placeholder || 'Prompt qidirish...')}" autocomplete="off" />
+              <div class="prompt-list" id="prompt-list"></div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('tools-back-btn').addEventListener('click', () => goToolsLevel('platform', platform));
+        stage.querySelector('[data-crumb="root"]').addEventListener('click', () => goToolsLevel('root'));
+        stage.querySelector('[data-crumb="prompts"]').addEventListener('click', () => goToolsLevel('prompts'));
+        stage.querySelector('[data-crumb="platform"]').addEventListener('click', () => goToolsLevel('platform', platform));
+
+        document.getElementById('prompt-search-input').addEventListener('input', (e) => {
+          state.tools.query = e.target.value || '';
+          renderPromptCardsOnly();
+        });
+
+        renderPromptCardsOnly();
+      }
 
       /* ========================================================================
          9. TAB 4 — PROFILE, ADMIN CONTACT & ZIP EXPORT
@@ -4565,97 +5988,37 @@
         openTelegramLink(`https://t.me/${ADMIN_USERNAME}`);
       });
 
-      function buildSingleFileZip(filename, contentStr) {
-        const enc = new TextEncoder();
-        const fileBytes = enc.encode(contentStr);
-        const nameBytes = enc.encode(filename);
+      function renderProfileFaq() {
+        const t = LANGUAGES[state.lang].t;
+        const faqListEl = document.getElementById('profile-faq-list');
+        if (!faqListEl || !t.profile_faqs) return;
 
-        const crcTable = new Uint32Array(256);
-        for (let i = 0; i < 256; i++) {
-          let c = i;
-          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-          crcTable[i] = c >>> 0;
-        }
-        let crc = 0xffffffff;
-        for (let i = 0; i < fileBytes.length; i++) {
-          crc = crcTable[(crc ^ fileBytes[i]) & 0xff] ^ (crc >>> 8);
-        }
-        crc = (crc ^ 0xffffffff) >>> 0;
+        faqListEl.innerHTML = t.profile_faqs.map((item, idx) => `
+          <div class="glass faq-item${state.profile.openFaqIdx === idx ? ' open' : ''}" data-profile-faq-idx="${idx}">
+            <button type="button" class="faq-trigger">
+              <span>${item.q}</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="faq-body">
+              <div class="faq-answer">${item.a}</div>
+            </div>
+          </div>
+        `).join('');
 
-        const now = new Date();
-        const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((Math.floor(now.getSeconds() / 2)) & 0x1f);
-        const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0xf) << 5) | (now.getDate() & 0x1f);
-
-        const localHeaderLen = 30 + nameBytes.length;
-        const centralHeaderLen = 46 + nameBytes.length;
-        const eocdLen = 22;
-        const totalLen = localHeaderLen + fileBytes.length + centralHeaderLen + eocdLen;
-
-        const out = new Uint8Array(totalLen);
-        const view = new DataView(out.buffer);
-        let p = 0;
-
-        view.setUint32(p, 0x04034b50, true); p += 4;
-        view.setUint16(p, 20, true); p += 2;
-        view.setUint16(p, 0x0800, true); p += 2;
-        view.setUint16(p, 0, true); p += 2;
-        view.setUint16(p, dosTime, true); p += 2;
-        view.setUint16(p, dosDate, true); p += 2;
-        view.setUint32(p, crc, true); p += 4;
-        view.setUint32(p, fileBytes.length, true); p += 4;
-        view.setUint32(p, fileBytes.length, true); p += 4;
-        view.setUint16(p, nameBytes.length, true); p += 2;
-        view.setUint16(p, 0, true); p += 2;
-        out.set(nameBytes, p); p += nameBytes.length;
-
-        out.set(fileBytes, p); p += fileBytes.length;
-
-        const centralOffset = p;
-        view.setUint32(p, 0x02014b50, true); p += 4;
-        view.setUint16(p, 20, true); p += 2;
-        view.setUint16(p, 20, true); p += 2;
-        view.setUint16(p, 0x0800, true); p += 2;
-        view.setUint16(p, 0, true); p += 2;
-        view.setUint16(p, dosTime, true); p += 2;
-        view.setUint16(p, dosDate, true); p += 2;
-        view.setUint32(p, crc, true); p += 4;
-        view.setUint32(p, fileBytes.length, true); p += 4;
-        view.setUint32(p, fileBytes.length, true); p += 4;
-        view.setUint16(p, nameBytes.length, true); p += 2;
-        view.setUint16(p, 0, true); p += 2;
-        view.setUint16(p, 0, true); p += 2;
-        view.setUint16(p, 0, true); p += 2;
-        view.setUint16(p, 0, true); p += 2;
-        view.setUint32(p, 0, true); p += 4;
-        view.setUint32(p, 0, true); p += 4;
-        out.set(nameBytes, p); p += nameBytes.length;
-
-        view.setUint32(p, 0x06054b50, true); p += 4;
-        view.setUint16(p, 0, true); p += 2;
-        view.setUint16(p, 0, true); p += 2;
-        view.setUint16(p, 1, true); p += 2;
-        view.setUint16(p, 1, true); p += 2;
-        view.setUint32(p, centralHeaderLen, true); p += 4;
-        view.setUint32(p, centralOffset, true); p += 4;
-        view.setUint16(p, 0, true); p += 2;
-
-        return new Blob([out], { type: 'application/zip' });
+        faqListEl.querySelectorAll('.faq-trigger').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const parent = btn.closest('.faq-item');
+            const idx = Number(parent.getAttribute('data-profile-faq-idx'));
+            state.profile.openFaqIdx = state.profile.openFaqIdx === idx ? -1 : idx;
+            haptic('selection');
+            faqListEl.querySelectorAll('.faq-item').forEach((el, i) => {
+              el.classList.toggle('open', i === state.profile.openFaqIdx);
+            });
+          });
+        });
       }
-
-      document.getElementById('download-zip-btn').addEventListener('click', () => {
-        haptic('success');
-        const cleanHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const zipBlob = buildSingleFileZip('index.html', cleanHtml);
-        const url = URL.createObjectURL(zipBlob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'aiuzbx-mini-app.zip';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        showToast('aiuzbx-mini-app.zip yuklab olindi!', 'success');
-      });
 
       function initProfile() {
         const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
@@ -4732,6 +6095,10 @@
         positionPill(newIdx, true);
 
         if (newIdx === oldIdx && !fromScrub) {
+          if (newIdx === 3 && state.tools.level !== 'root') {
+            goToolsLevel('root');
+            return;
+          }
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
