@@ -420,22 +420,22 @@
 
     .tab-view.enter-from-right {
       display: block;
-      animation: slideInRight 0.34s var(--smooth) forwards;
+      animation: slideInRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .tab-view.enter-from-left {
       display: block;
-      animation: slideInLeft 0.34s var(--smooth) forwards;
+      animation: slideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes slideInRight {
-      0% { opacity: 0; transform: translate3d(28px, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+      0% { opacity: 0; transform: translate3d(22px, 6px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     @keyframes slideInLeft {
-      0% { opacity: 0; transform: translate3d(-28px, 0, 0); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+      0% { opacity: 0; transform: translate3d(-22px, 6px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     /* ==========================================================================
@@ -1057,7 +1057,7 @@
     }
 
     .course-price-now {
-      font-size: 28px;
+      font-size: 22px;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: var(--accent);
@@ -1429,18 +1429,18 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 15px 16px;
+      padding: 12px 15px;
     }
 
     .pay-price-row {
       display: flex;
       align-items: baseline;
-      gap: 10px;
-      margin-top: 3px;
+      gap: 8px;
+      margin-top: 2px;
     }
 
     .pay-price-main {
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 900;
       color: var(--accent);
       letter-spacing: -0.02em;
@@ -1473,7 +1473,7 @@
 
     .pay-bank-card {
       border-radius: var(--radius-xl);
-      padding: 20px 18px;
+      padding: 16px 16px;
       margin-bottom: 14px;
       color: #ffffff;
       background:
@@ -1521,14 +1521,14 @@
     }
 
     .pay-card-number {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: 0.10em;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
       line-height: 1.15;
       color: #ffffff;
       user-select: all;
       -webkit-user-select: all;
-      margin-bottom: 16px;
+      margin-bottom: 13px;
     }
 
     .pay-bank-bottom {
@@ -1580,25 +1580,32 @@
       margin-bottom: 12px;
     }
 
+    .pay-steps-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
     .pay-steps-list {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 14px;
     }
 
     .pay-step-item {
       display: flex;
       align-items: flex-start;
-      gap: 11px;
+      gap: 12px;
     }
 
     .pay-step-num {
-      width: 26px;
-      height: 26px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: linear-gradient(135deg, #1283ff, #0054db);
       color: #ffffff;
-      font-size: 12px;
+      font-size: 13.5px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -1614,23 +1621,24 @@
     }
 
     .pay-step-text {
-      font-size: 13.5px;
-      line-height: 1.46;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.52;
       color: var(--text-primary);
     }
 
     .pay-notice-box {
-      margin-top: 13px;
-      padding: 11px 13px;
+      margin-top: 15px;
+      padding: 12px 14px;
       border-radius: 15px;
       background: var(--notice-info-bg);
       border: 1px solid var(--notice-info-border);
       display: flex;
       align-items: flex-start;
       gap: 9px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      line-height: 1.42;
+      line-height: 1.48;
       color: var(--text-primary);
     }
 
@@ -2486,16 +2494,33 @@
       background: var(--pill-bg);
       border: 1px solid var(--pill-border);
       box-shadow: var(--pill-shadow);
-      backdrop-filter: blur(12px) saturate(220%);
-      -webkit-backdrop-filter: blur(12px) saturate(220%);
+      backdrop-filter: blur(14px) saturate(230%);
+      -webkit-backdrop-filter: blur(14px) saturate(230%);
       z-index: 1;
       pointer-events: none;
       will-change: transform, width;
-      transition: transform 0.42s var(--spring), width 0.34s var(--spring);
+      transition: transform 0.54s cubic-bezier(0.22, 1.32, 0.36, 1), width 0.38s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.35s ease;
     }
 
     .nav-liquid-pill.dragging {
       transition: none;
+    }
+
+    .nav-liquid-pill.bubble-pop::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 34px;
+      background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.36) 0%, rgba(10, 122, 255, 0.14) 52%, transparent 76%);
+      animation: pillBubbleGlow 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      pointer-events: none;
+    }
+
+    @keyframes pillBubbleGlow {
+      0%   { opacity: 0; transform: scale(0.68); }
+      38%  { opacity: 1; transform: scale(1.12); }
+      72%  { opacity: 0.45; transform: scale(0.98); }
+      100% { opacity: 0; transform: scale(1.06); }
     }
 
     .nav-liquid-pill::after {
@@ -2504,9 +2529,9 @@
       top: 2px;
       left: 12%;
       right: 12%;
-      height: 42%;
+      height: 44%;
       border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
       pointer-events: none;
     }
 
@@ -2526,7 +2551,8 @@
       padding: 4px 2px;
       border-radius: 30px;
       font-family: inherit;
-      transition: color 0.22s ease, transform 0.22s var(--spring);
+      overflow: visible;
+      transition: color 0.28s ease, transform 0.26s cubic-bezier(0.22, 1.28, 0.36, 1);
     }
 
     .nav-item.active {
@@ -2534,20 +2560,66 @@
     }
 
     .nav-item:active {
-      transform: scale(0.92);
+      transform: scale(0.90);
+    }
+
+    .nav-bubble-ripple {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(10, 122, 255, 0.18) 48%, rgba(255, 255, 255, 0) 74%);
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      transform: translate3d(-50%, -50%, 0) scale(0.3);
+      opacity: 0;
+      pointer-events: none;
+      animation: tabBubbleRipple 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 0;
+    }
+
+    @keyframes tabBubbleRipple {
+      0%   { opacity: 0.95; transform: translate3d(-50%, -50%, 0) scale(0.32); }
+      55%  { opacity: 0.6;  transform: translate3d(-50%, -50%, 0) scale(1.18); }
+      100% { opacity: 0;    transform: translate3d(-50%, -50%, 0) scale(1.45); }
     }
 
     .nav-icon-wrap {
+      position: relative;
+      z-index: 1;
       width: 28px;
       height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.32s var(--spring);
+      transition: transform 0.42s cubic-bezier(0.22, 1.35, 0.36, 1);
     }
 
     .nav-item.active .nav-icon-wrap {
-      transform: translate3d(0, -1px, 0) scale(1.1);
+      transform: translate3d(0, -1.5px, 0) scale(1.12);
+    }
+
+    .nav-item.bubble-bounce .nav-icon-wrap {
+      animation: iconBubblePop 0.54s cubic-bezier(0.22, 1.38, 0.36, 1) forwards;
+    }
+
+    .nav-item.bubble-bounce .nav-label {
+      animation: labelBubblePop 0.46s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+
+    @keyframes iconBubblePop {
+      0%   { transform: translate3d(0, 2px, 0) scale(0.78, 0.78); }
+      32%  { transform: translate3d(0, -5px, 0) scale(1.24, 1.18); }
+      58%  { transform: translate3d(0, 0px, 0) scale(0.95, 1.04); }
+      80%  { transform: translate3d(0, -2.5px, 0) scale(1.14, 1.11); }
+      100% { transform: translate3d(0, -1.5px, 0) scale(1.12, 1.12); }
+    }
+
+    @keyframes labelBubblePop {
+      0%   { transform: scale(0.88); opacity: 0.72; }
+      50%  { transform: scale(1.08); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
 
     .nav-plus-badge {
@@ -2696,6 +2768,30 @@
       filter: drop-shadow(0 6px 14px rgba(10, 122, 255, 0.28));
     }
 
+    .auth-status-pill {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--notice-info-bg);
+      border: 1px solid var(--notice-info-border);
+      color: var(--text-primary);
+    }
+
+    .auth-status-pill.show {
+      display: flex;
+    }
+
+    .auth-status-pill.found {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: var(--success);
+    }
+
     @media (max-width: 360px) {
       .brand-sub { max-width: 135px; }
       .course-hero-title { font-size: 18.5px; }
@@ -2785,7 +2881,7 @@
           <button class="quick-card" type="button" data-go-tab="3">
             <div class="quick-icon">✨</div>
             <div>
-              <div class="quick-title" data-i18n="nav_soon">Instrumentlar</div>
+              <div class="quick-title" data-i18n="nav_soon">Foydali</div>
               <div class="quick-sub" data-i18n="quick_soon_desc">Yangi AI vositalar va maxsus imkoniyatlar</div>
             </div>
           </button>
@@ -2908,10 +3004,6 @@
                   <div class="course-price-kicker" data-i18n="course_disc_price_label">Chegirma narx</div>
                   <div class="course-price-now" id="course-hero-new-price">99 000 so‘m</div>
                 </div>
-                <div class="deadline-pill">
-                  <span class="deadline-pill-label" data-i18n="course_deadline_label">5-dekabrgacha</span>
-                  <span class="deadline-pill-timer" id="course-deadline-timer">--:--:--</span>
-                </div>
               </div>
 
               <span class="course-lifetime-pill" data-i18n="course_lifetime_badge">∞ Umrbod kirish • Yangiliklar tekin</span>
@@ -2953,7 +3045,7 @@
               <span class="price-strike" id="course-offer-old-price" style="font-size:16px;">999 000 so‘m</span>
               <span class="discount-badge">-90%</span>
             </div>
-            <div class="course-price-now" id="course-offer-new-price" style="font-size:32px;margin-bottom:4px;">99 000 so‘m</div>
+            <div class="course-price-now" id="course-offer-new-price" style="font-size:25px;margin-bottom:4px;">99 000 so‘m</div>
 
             <div class="course-offer-pills" id="course-offer-pills"></div>
 
@@ -3059,8 +3151,8 @@
           <!-- Instructions Card -->
           <div class="card glass">
             <div class="pay-steps-head">
-              <span class="pay-kicker">To‘lovdan keyingi qadamlar</span>
-              <span style="font-size:11.5px;font-weight:800;color:var(--success);">⚡ Tezkor kirish</span>
+              <span class="pay-steps-title">To‘lovdan keyingi qadamlar</span>
+              <span style="font-size:12px;font-weight:800;color:var(--success);">⚡ Tezkor kirish</span>
             </div>
 
             <div class="pay-steps-list">
@@ -3070,11 +3162,11 @@
               </div>
               <div class="pay-step-item">
                 <span class="pay-step-num">2</span>
-                <p class="pay-step-text">Chekni <b>adminga (@aiuzbxadmin) yuboring</b> (pastdagi tugmani bosib admin chatiga o‘ting va chekni tashlang).</p>
+                <p class="pay-step-text">Pastdagi <b>«Chekni adminga yuborish»</b> tugmasini bosing va saqlagan chekingizni <b>@aiuzbxadmin</b> ga yuboring.</p>
               </div>
               <div class="pay-step-item">
                 <span class="pay-step-num done">3</span>
-                <p class="pay-step-text"><b>Admin tekshiradi va tasdiqlanishi bilan sizga 1 martalik havola beriladi</b> — u orqali yopiq kurs kanaliga qo‘shilasiz!</p>
+                <p class="pay-step-text">Admin chekni tekshirib tasdiqlashi bilan sizga <b>1 martalik maxsus havola</b> yuboradi — u orqali yopiq kurs kanaliga darhol qo‘shilasiz!</p>
               </div>
             </div>
 
@@ -3199,7 +3291,7 @@
             <span>⭐</span>
             <span data-i18n="tools_sub_badge">AIUZBX kanali obunachilari uchun maxsus</span>
           </div>
-          <h2 class="card-title" style="font-size:21px;" data-i18n="tools_title">Instrumentlar</h2>
+          <h2 class="card-title" style="font-size:21px;" data-i18n="tools_title">Foydali</h2>
           <p class="card-desc" style="margin-bottom:0;" data-i18n="tools_desc">Rasm va videolar yaratish uchun foydali AI vositalar va tayyor promptlar to‘plami.</p>
         </div>
 
@@ -3303,7 +3395,7 @@
             <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"></path>
           </svg>
         </span>
-        <span class="nav-label" data-i18n="nav_soon">Instrumentlar</span>
+        <span class="nav-label" data-i18n="nav_soon">Foydali</span>
       </button>
 
       <button class="nav-item" type="button" data-tab="4">
@@ -3400,7 +3492,7 @@
     </div>
   </div>
 
-  <!-- App-Entry Registration Modal (Name + Phone -> Google Sheets) -->
+  <!-- App-Entry Auth Modal (Auto-Recognize by Phone OR Register -> Google Sheets) -->
   <div class="modal-overlay" id="app-auth-modal" aria-hidden="true">
     <div class="modal-sheet" style="max-height:92dvh;overflow-y:auto;">
       <div class="reg-modal-header" style="margin-bottom:10px;">
@@ -3408,33 +3500,36 @@
           <div class="auth-logo-slot" id="auth-logo-slot"></div>
           <div>
             <div class="step-badge" style="margin-bottom:4px;">AIUZBX</div>
-            <h3 class="card-title" style="margin-bottom:0;" data-i18n="auth_title">Ro‘yxatdan o‘tish</h3>
+            <h3 class="card-title" style="margin-bottom:0;" data-i18n="auth_title">Kirish / Ro‘yxatdan o‘tish</h3>
           </div>
         </div>
         <button type="button" class="reg-close-btn" id="auth-close-btn" aria-label="Close" style="display:none;">✕</button>
       </div>
-      <p class="card-desc" data-i18n="auth_sub">Ilovaga kirish uchun ism-familiyangiz va telefon raqamingizni kiriting — ma’lumotlaringiz avtomatik saqlanadi.</p>
+      <p class="card-desc" data-i18n="auth_sub">Telefon raqamingizni kiriting — avval ro‘yxatdan o‘tgan bo‘lsangiz, ilova sizni avtomatik tanib darhol kiritadi.</p>
 
       <form id="app-auth-form" novalidate>
         <div class="reg-field">
-          <label for="auth-fullname" class="reg-label" data-i18n="reg_name_label">Ism-familiya</label>
-          <input type="text" id="auth-fullname" class="reg-input" autocomplete="name" required placeholder="Ism-familiya" />
-        </div>
-
-        <div class="reg-field">
           <label for="auth-phone" class="reg-label" data-i18n="reg_phone_label">Telefon raqamingiz</label>
           <input type="tel" id="auth-phone" class="reg-input" autocomplete="tel" inputmode="tel" required value="+998 " placeholder="+998 __ ___ __ __" />
-          <div class="reg-privacy">
-            <span>🔒</span>
-            <span data-i18n="reg_privacy">Biz sizning ma’lumotlaringizni hech kimga oshkor qilmaymiz. Sizning xavfsizligingiz biz uchun muhim!</span>
-          </div>
+        </div>
+
+        <div class="auth-status-pill" id="auth-status-pill"></div>
+
+        <div class="reg-field" id="auth-name-wrap" style="display:none;">
+          <label for="auth-fullname" class="reg-label" data-i18n="reg_name_label">Ism-familiya</label>
+          <input type="text" id="auth-fullname" class="reg-input" autocomplete="name" placeholder="Ism-familiya" />
+        </div>
+
+        <div class="reg-privacy" style="margin-bottom:12px;">
+          <span>🔒</span>
+          <span data-i18n="reg_privacy">Biz sizning ma’lumotlaringizni hech kimga oshkor qilmaymiz. Sizning xavfsizligingiz biz uchun muhim!</span>
         </div>
 
         <div class="reg-error" id="auth-error"></div>
 
         <button type="submit" class="primary-btn" id="auth-submit-btn">
-          <span>✓</span>
-          <span id="auth-submit-text" data-i18n="auth_submit_btn">Ro‘yxatdan o‘tish va kirish</span>
+          <span>→</span>
+          <span id="auth-submit-text" data-i18n="auth_continue_btn">Davom etish</span>
         </button>
       </form>
     </div>
@@ -3539,7 +3634,7 @@
             hero_sub: 'Sun’iy intellekt asosidagi kino darajasidagi videolar, maxsus animatsion roliklar va amaliy AI kurslari bir ilovada.',
             hero_cta: 'Video buyurtma berish',
             home_sections_title: 'Bo‘limlar',
-            nav_home: 'Asosiy', nav_courses: 'Kurslar', nav_order: 'Buyurtma', nav_soon: 'Instrumentlar', nav_profile: 'Profil',
+            nav_home: 'Asosiy', nav_courses: 'Kurslar', nav_order: 'Buyurtma', nav_soon: 'Foydali', nav_profile: 'Profil',
             quick_courses_desc: 'AI video va montaj bo‘yicha amaliy kurslar',
             quick_order_desc: '15 soniyadan 8+ daqiqagacha maxsus AI video',
             quick_soon_desc: 'ChatGPT va Gemini uchun 100 ta tayyor AI prompt',
@@ -3601,8 +3696,12 @@
             reg_success_title: 'Ma’lumotlar saqlandi!',
             reg_success_sub: 'To‘lov oynasi ochildi. Savollar bo‘lsa @aiuzbxadmin ga murojaat qiling:',
             reg_open_admin: '@aiuzbxadmin ga yozish',
-            auth_title: 'Ro‘yxatdan o‘tish',
-            auth_sub: 'Ilovaga kirish uchun ism-familiyangiz va telefon raqamingizni kiriting — ma’lumotlaringiz avtomatik saqlanadi.',
+            auth_title: 'Kirish / Ro‘yxatdan o‘tish',
+            auth_sub: 'Telefon raqamingizni kiriting — avval ro‘yxatdan o‘tgan bo‘lsangiz, ilova sizni avtomatik tanib darhol kiritadi.',
+            auth_continue_btn: 'Davom etish',
+            auth_checking: 'Tekshirilmoqda...',
+            auth_welcome_back: 'Xush kelibsiz, {name}!',
+            auth_new_user_hint: 'Yangi foydalanuvchi — davom etish uchun ism-familiyangizni kiriting.',
             auth_submit_btn: 'Ro‘yxatdan o‘tish va kirish',
             auth_saved_toast: 'Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi!',
             profile_phone: 'Telefon raqam',
@@ -3645,7 +3744,7 @@
 
             profile_soon: 'Tez kunda',
             tools_sub_badge: 'AIUZBX kanali obunachilari uchun maxsus',
-            tools_title: 'Instrumentlar',
+            tools_title: 'Foydali',
             tools_desc: 'Rasm va videolar yaratish uchun eng kuchli tayyor AI promptlar to‘plami — keraklisini 1 bosishda nusxalab ishlating.',
             prompts_section_title: 'Promptlar',
             prompts_section_desc: 'ChatGPT va Gemini uchun alohida ajratilgan 50 tadan professional rasm va video promptlar:',
@@ -3734,7 +3833,7 @@
             hero_sub: 'Кинематографичные AI-видео, уникальные анимационные ролики и практические курсы по нейросетям в одном приложении.',
             hero_cta: 'Заказать видео',
             home_sections_title: 'Разделы',
-            nav_home: 'Главная', nav_courses: 'Курсы', nav_order: 'Заказ', nav_soon: 'Инструменты', nav_profile: 'Профиль',
+            nav_home: 'Главная', nav_courses: 'Курсы', nav_order: 'Заказ', nav_soon: 'Полезное', nav_profile: 'Профиль',
             quick_courses_desc: 'Практические курсы по AI-видео и монтажу',
             quick_order_desc: 'AI-видео от 15 секунд до 8+ минут под ключ',
             quick_soon_desc: '100 готовых AI-промптов для ChatGPT и Gemini',
@@ -3796,8 +3895,12 @@
             reg_success_title: 'Данные сохранены!',
             reg_success_sub: 'Окно оплаты открыто. Если есть вопросы, напишите админу @aiuzbxadmin:',
             reg_open_admin: 'Написать @aiuzbxadmin',
-            auth_title: 'Регистрация',
-            auth_sub: 'Введите имя, фамилию и номер телефона для входа в приложение — данные сохранятся автоматически.',
+            auth_title: 'Вход / Регистрация',
+            auth_sub: 'Введите номер телефона — если вы уже регистрировались, приложение узнает вас и сразу войдёт.',
+            auth_continue_btn: 'Продолжить',
+            auth_checking: 'Проверка...',
+            auth_welcome_back: 'С возвращением, {name}!',
+            auth_new_user_hint: 'Новый пользователь — введите имя и фамилию для регистрации.',
             auth_submit_btn: 'Зарегистрироваться и войти',
             auth_saved_toast: 'Регистрация успешно завершена!',
             profile_phone: 'Номер телефона',
@@ -3840,7 +3943,7 @@
 
             profile_soon: 'Скоро',
             tools_sub_badge: 'Специально для подписчиков канала AIUZBX',
-            tools_title: 'Инструменты',
+            tools_title: 'Полезное',
             tools_desc: 'Коллекция лучших AI-промптов для фото и видео — копируйте нужный в одно нажатие.',
             prompts_section_title: 'Промпты',
             prompts_section_desc: 'По 50 отдельных профессиональных промптов для фото и видео в ChatGPT и Gemini:',
@@ -3929,7 +4032,7 @@
             hero_sub: 'Жасанды интеллект негізіндегі кино деңгейіндегі бейнелер, ерекше роликтер және AI курстары бір қосымшада.',
             hero_cta: 'Бейнеге тапсырыс беру',
             home_sections_title: 'Бөлімдер',
-            nav_home: 'Басты', nav_courses: 'Курстар', nav_order: 'Тапсырыс', nav_soon: 'Құралдар', nav_profile: 'Профиль',
+            nav_home: 'Басты', nav_courses: 'Курстар', nav_order: 'Тапсырыс', nav_soon: 'Пайдалы', nav_profile: 'Профиль',
             quick_courses_desc: 'AI бейне және монтаж бойынша курстар',
             quick_order_desc: '15 секундтан 8+ минутқа дейін AI бейне',
             quick_soon_desc: 'ChatGPT және Gemini үшін 100 дайын AI промпт',
@@ -3991,8 +4094,12 @@
             reg_success_title: 'Деректер сақталды!',
             reg_success_sub: 'Төлем терезесі ашылды. Сұрақтарыңыз болса @aiuzbxadmin-ге жазыңыз:',
             reg_open_admin: '@aiuzbxadmin-ге жазу',
-            auth_title: 'Тіркелу',
-            auth_sub: 'Қосымшаға кіру үшін аты-жөніңіз бен телефон нөміріңізді енгізіңіз — деректеріңіз автоматты сақталады.',
+            auth_title: 'Кіру / Тіркелу',
+            auth_sub: 'Телефон нөміріңізді енгізіңіз — бұрын тіркелген болсаңыз, қосымша сізді автоматты танып кіргізеді.',
+            auth_continue_btn: 'Жалғастыру',
+            auth_checking: 'Тексерілуде...',
+            auth_welcome_back: 'Қош келдіңіз, {name}!',
+            auth_new_user_hint: 'Жаңа пайдаланушы — аты-жөніңізді енгізіңіз.',
             auth_submit_btn: 'Тіркелу және кіру',
             auth_saved_toast: 'Тіркелу сәтті аяқталды!',
             profile_phone: 'Телефон нөмірі',
@@ -4035,7 +4142,7 @@
 
             profile_soon: 'Жақында',
             tools_sub_badge: 'AIUZBX арнасы жазылушылары үшін арнайы',
-            tools_title: 'Құралдар',
+            tools_title: 'Пайдалы',
             tools_desc: 'Сурет пен бейне жасауға арналған ең үздік AI промпттар жинағы — бір басумен көшіріп алыңыз.',
             prompts_section_title: 'Промпттар',
             prompts_section_desc: 'ChatGPT және Gemini үшін бөлек 50-ден кәсіби сурет пен бейне промпттары:',
@@ -4124,7 +4231,7 @@
             hero_sub: 'Видеоҳои сатҳи синамо бо зеҳни сунъӣ, роликҳои аниматсионӣ ва курсҳои амалии AI дар як барнома.',
             hero_cta: 'Фармоиши видео',
             home_sections_title: 'Бахшҳо',
-            nav_home: 'Асосӣ', nav_courses: 'Курсҳо', nav_order: 'Фармоиш', nav_soon: 'Абзорҳо', nav_profile: 'Профил',
+            nav_home: 'Асосӣ', nav_courses: 'Курсҳо', nav_order: 'Фармоиш', nav_soon: 'Муфид', nav_profile: 'Профил',
             quick_courses_desc: 'Курсҳои амалӣ оид ба AI видео ва монтаж',
             quick_order_desc: 'Видеои AI аз 15 сония то 8+ дақиқа',
             quick_soon_desc: '100 промпти тайёр барои ChatGPT ва Gemini',
@@ -4186,8 +4293,12 @@
             reg_success_title: 'Маълумот захира шуд!',
             reg_success_sub: 'Равзанаи пардохт кушода шуд. Барои саволҳо ба @aiuzbxadmin нависед:',
             reg_open_admin: 'Навиштан ба @aiuzbxadmin',
-            auth_title: 'Бақайдгирӣ',
-            auth_sub: 'Барои ворид шудан ба барнома ному насаб ва рақами телефонатонро ворид кунед — маълумот худкор захира мешавад.',
+            auth_title: 'Воридшавӣ / Бақайдгирӣ',
+            auth_sub: 'Рақами телефонатонро ворид кунед — агар қаблан сабт шуда бошед, барнома шуморо худкор мешиносад.',
+            auth_continue_btn: 'Идома додан',
+            auth_checking: 'Санҷиш...',
+            auth_welcome_back: 'Хуш омадед, {name}!',
+            auth_new_user_hint: 'Корбари нав — ному насабатонро ворид кунед.',
             auth_submit_btn: 'Бақайдгирӣ ва воридшавӣ',
             auth_saved_toast: 'Бақайдгирӣ бомуваффақият анҷом ёфт!',
             profile_phone: 'Рақами телефон',
@@ -4230,7 +4341,7 @@
 
             profile_soon: 'Ба зудӣ',
             tools_sub_badge: 'Махсус барои обуначиёни канали AIUZBX',
-            tools_title: 'Абзорҳо',
+            tools_title: 'Муфид',
             tools_desc: 'Маҷмӯаи беҳтарин промптҳои AI барои расм ва видео — бо як пахш нусхабардорӣ кунед.',
             prompts_section_title: 'Промптҳо',
             prompts_section_desc: 'Барои ChatGPT ва Gemini 50-тогӣ промпти алоҳидаи расм ва видео:',
@@ -4319,7 +4430,7 @@
             hero_sub: 'Cinematic AI videos, custom animated stories, and practical AI courses all in one Telegram Mini App.',
             hero_cta: 'Order a Video',
             home_sections_title: 'Sections',
-            nav_home: 'Home', nav_courses: 'Courses', nav_order: 'Order', nav_soon: 'Tools', nav_profile: 'Profile',
+            nav_home: 'Home', nav_courses: 'Courses', nav_order: 'Order', nav_soon: 'Useful', nav_profile: 'Profile',
             quick_courses_desc: 'Hands-on AI video & editing courses',
             quick_order_desc: 'Custom AI videos from 15s to 8+ min',
             quick_soon_desc: '100 ready-to-use AI prompts for ChatGPT & Gemini',
@@ -4381,8 +4492,12 @@
             reg_success_title: 'Details Saved!',
             reg_success_sub: 'The payment screen is open. Message @aiuzbxadmin if you have any questions:',
             reg_open_admin: 'Message @aiuzbxadmin',
-            auth_title: 'Registration',
-            auth_sub: 'Enter your full name and phone number to enter the app — your details will be saved automatically.',
+            auth_title: 'Sign In / Register',
+            auth_sub: 'Enter your phone number — if you already registered before, the app recognizes you automatically.',
+            auth_continue_btn: 'Continue',
+            auth_checking: 'Checking...',
+            auth_welcome_back: 'Welcome back, {name}!',
+            auth_new_user_hint: 'New user — enter your full name to finish registration.',
             auth_submit_btn: 'Register & Continue',
             auth_saved_toast: 'Registration completed successfully!',
             profile_phone: 'Phone Number',
@@ -4425,7 +4540,7 @@
 
             profile_soon: 'Coming Soon',
             tools_sub_badge: 'Exclusive for AIUZBX channel subscribers',
-            tools_title: 'Tools',
+            tools_title: 'Useful',
             tools_desc: 'Curated library of high-impact AI image and video prompts — copy any prompt in one tap.',
             prompts_section_title: 'Prompts',
             prompts_section_desc: '50 dedicated photo & video prompts each for ChatGPT and Gemini:',
@@ -4514,7 +4629,7 @@
             hero_sub: 'Жасалма интеллект негизиндеги кесипкөй видеолор, таасирдүү окуялар жана AI курстары бир тиркемеде.',
             hero_cta: 'Видеого буйрутма берүү',
             home_sections_title: 'Бөлүмдөр',
-            nav_home: 'Башкы', nav_courses: 'Курстар', nav_order: 'Буйрутма', nav_soon: 'Куралдар', nav_profile: 'Профиль',
+            nav_home: 'Башкы', nav_courses: 'Курстар', nav_order: 'Буйрутма', nav_soon: 'Пайдалуу', nav_profile: 'Профиль',
             quick_courses_desc: 'AI видео жана монтаж боюнча курстар',
             quick_order_desc: '15 секунддан 8+ мүнөткө чейин видео',
             quick_soon_desc: 'ChatGPT жана Gemini үчүн 100 даяр AI промпт',
@@ -4576,8 +4691,12 @@
             reg_success_title: 'Маалыматтар сакталды!',
             reg_success_sub: 'Төлөм терезеси ачылды. Суроолоруңуз болсо @aiuzbxadmin ге жазыңыз:',
             reg_open_admin: '@aiuzbxadmin ге жазуу',
-            auth_title: 'Катталуу',
-            auth_sub: 'Тиркемеге кирүү үчүн аты-жөнүңүздү жана телефон номериңизди киргизиңиз — маалыматтарыңыз автоматтык сакталат.',
+            auth_title: 'Кирүү / Катталуу',
+            auth_sub: 'Телефон номериңизди киргизиңиз — мурун катталган болсоңуз, тиркеме сизди автоматтык таанып киргизет.',
+            auth_continue_btn: 'Улантуу',
+            auth_checking: 'Текшерилүүдө...',
+            auth_welcome_back: 'Кош келиңиз, {name}!',
+            auth_new_user_hint: 'Жаңы колдонуучу — аты-жөнүңүздү киргизиңиз.',
             auth_submit_btn: 'Катталуу жана кирүү',
             auth_saved_toast: 'Катталуу ийгиликтүү аяктады!',
             profile_phone: 'Телефон номери',
@@ -4620,7 +4739,7 @@
 
             profile_soon: 'Жакында',
             tools_sub_badge: 'AIUZBX каналынын катталуучулары үчүн атайын',
-            tools_title: 'Куралдар',
+            tools_title: 'Пайдалуу',
             tools_desc: 'Сүрөт жана видео жаратуу үчүн эң мыкты AI промпттар топтому — бир басууда көчүрүп алыңыз.',
             prompts_section_title: 'Промпттар',
             prompts_section_desc: 'ChatGPT жана Gemini үчүн өзүнчө 50дөн кесипкөй сүрөт жана видео промпттары:',
@@ -4709,7 +4828,7 @@
             hero_sub: 'Emeli aň esasyndaky hünärmen wideolar, täsirli hekaýalar we AI kurslary bir goşundyda.',
             hero_cta: 'Wideo sargyt etmek',
             home_sections_title: 'Bölümler',
-            nav_home: 'Baş sahypa', nav_courses: 'Kurslar', nav_order: 'Sargyt', nav_soon: 'Gurallar', nav_profile: 'Profil',
+            nav_home: 'Baş sahypa', nav_courses: 'Kurslar', nav_order: 'Sargyt', nav_soon: 'Peýdaly', nav_profile: 'Profil',
             quick_courses_desc: 'AI wideo we montaž boýunça kurslar',
             quick_order_desc: '15 sekuntdan 8+ minuda çenli AI wideo',
             quick_soon_desc: 'ChatGPT we Gemini üçin 100 taýýar AI prompt',
@@ -4771,8 +4890,12 @@
             reg_success_title: 'Maglumatlar ýatda saklandy!',
             reg_success_sub: 'Töleg penjiresi açyldy. Soraglaryňyz bolsa @aiuzbxadmin ýazyň:',
             reg_open_admin: '@aiuzbxadmin ýazmak',
-            auth_title: 'Hasaba alynmak',
-            auth_sub: 'Goşunda girmek üçin adyňyzy we telefon belgiňizi giriziň — maglumatlaryňyz awtomatik ýatda saklanar.',
+            auth_title: 'Girmek / Hasaba alynmak',
+            auth_sub: 'Telefon belgiňizi giriziň — öň hasaba alnan bolsaňyz, goşundy sizi awtomatik tanap girizer.',
+            auth_continue_btn: 'Dowam etmek',
+            auth_checking: 'Barlanýar...',
+            auth_welcome_back: 'Hoş geldiňiz, {name}!',
+            auth_new_user_hint: 'Täze ulanyjy — adyňyzy we familiýaňyzy giriziň.',
             auth_submit_btn: 'Hasaba alynmak we girmek',
             auth_saved_toast: 'Hasaba alyş üstünlikli tamamlandy!',
             profile_phone: 'Telefon belgisi',
@@ -4815,7 +4938,7 @@
 
             profile_soon: 'Ýakynda',
             tools_sub_badge: 'AIUZBX kanalynyň agzalary üçin ýörite',
-            tools_title: 'Gurallar',
+            tools_title: 'Peýdaly',
             tools_desc: 'Surat we wideo döretmek üçin iň güýçli taýýar AI promptlar ýygyndysy — 1 basyşda göçürip ulanyň.',
             prompts_section_title: 'Promptlar',
             prompts_section_desc: 'ChatGPT we Gemini üçin aýratyn 50-den hünärmen surat we wideo promptlary:',
@@ -5204,25 +5327,96 @@
         }
       }
 
-      /* App-Entry Registration Modal Logic */
+      async function lookupUserByPhone(phoneRaw) {
+        if (!GOOGLE_SHEETS_URL || !GOOGLE_SHEETS_URL.startsWith('https://script.google.com/')) {
+          return { found: false };
+        }
+        const digits = phoneRaw.replace(/\D/g, '');
+        if (digits.length < 9) return { found: false };
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6000);
+        try {
+          const url = `${GOOGLE_SHEETS_URL}?phone=${encodeURIComponent(digits)}`;
+          const res = await fetch(url, { method: 'GET', signal: controller.signal });
+          if (!res.ok) return { found: false };
+          const data = await res.json();
+          if (data && data.found && data.name) {
+            return { found: true, name: String(data.name).trim(), phone: data.phone ? String(data.phone).trim() : phoneRaw.trim() };
+          }
+          return { found: false };
+        } catch (_) {
+          return { found: false };
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      }
+
+      /* App-Entry Auth Modal Logic (Auto-Recognize by Phone OR Register New User) */
       const authModal = document.getElementById('app-auth-modal');
       const authForm = document.getElementById('app-auth-form');
       const authFullName = document.getElementById('auth-fullname');
+      const authNameWrap = document.getElementById('auth-name-wrap');
       const authPhone = document.getElementById('auth-phone');
+      const authStatusPill = document.getElementById('auth-status-pill');
       const authError = document.getElementById('auth-error');
       const authSubmitBtn = document.getElementById('auth-submit-btn');
       const authSubmitText = document.getElementById('auth-submit-text');
       const authCloseBtn = document.getElementById('auth-close-btn');
+
+      let authMode = 'phone'; // 'phone' | 'register' | 'edit'
+      let authLookupSeq = 0;
+
+      function setAuthStatus(text, isFound = false) {
+        if (!text) {
+          authStatusPill.classList.remove('show', 'found');
+          authStatusPill.textContent = '';
+          return;
+        }
+        authStatusPill.textContent = text;
+        authStatusPill.classList.add('show');
+        authStatusPill.classList.toggle('found', isFound);
+      }
+
+      function setAuthStep(mode) {
+        const t = LANGUAGES[state.lang].t;
+        authMode = mode;
+        if (mode === 'phone') {
+          authNameWrap.style.display = 'none';
+          authSubmitText.textContent = t.auth_continue_btn || 'Davom etish';
+        } else {
+          authNameWrap.style.display = 'block';
+          authSubmitText.textContent = t.auth_submit_btn || 'Ro‘yxatdan o‘tish va kirish';
+        }
+      }
+
+      function completeAutoLogin(name, phone) {
+        const t = LANGUAGES[state.lang].t;
+        saveUserProfile(name, phone);
+        initProfile();
+        updateProfileMeta();
+        haptic('success');
+        const welcomeMsg = (t.auth_welcome_back || 'Xush kelibsiz, {name}!').replace('{name}', name);
+        setAuthStatus('✓ ' + welcomeMsg, true);
+        setTimeout(() => {
+          closeAuthModal();
+          setAuthStatus('');
+          showToast(welcomeMsg, 'success');
+        }, 420);
+      }
 
       function openAuthModal(allowClose = false) {
         const existing = getSavedUserProfile();
         authFullName.value = existing ? existing.name : '';
         authPhone.value = existing ? existing.phone : '+998 ';
         authError.classList.remove('show');
+        setAuthStatus('');
         authCloseBtn.style.display = allowClose ? 'flex' : 'none';
+        setAuthStep(allowClose ? 'edit' : 'phone');
         authModal.classList.add('open');
         authModal.setAttribute('aria-hidden', 'false');
-        setTimeout(() => { try { authFullName.focus(); } catch (_) {} }, 180);
+        setTimeout(() => {
+          try { (allowClose ? authFullName : authPhone).focus(); } catch (_) {}
+        }, 180);
       }
 
       function closeAuthModal() {
@@ -5237,13 +5431,78 @@
         if (e.target === authModal && getSavedUserProfile()) closeAuthModal();
       });
 
-      authPhone.addEventListener('input', (e) => {
+      function isPhoneComplete(phoneRaw) {
+        const digitsOnly = phoneRaw.replace(/\D/g, '');
+        const uzLocalDigits = digitsOnly.startsWith('998') ? digitsOnly.slice(3) : digitsOnly;
+        return (state.lang === 'uz' || digitsOnly.startsWith('998'))
+          ? uzLocalDigits.length === 9
+          : digitsOnly.length >= 9;
+      }
+
+      authPhone.addEventListener('input', async (e) => {
         e.target.value = formatPhoneInputValue(e.target.value);
+        authError.classList.remove('show');
+
+        if (authMode === 'edit') return;
+
+        // Auto-recognize as soon as a full 9-digit +998 phone number is entered!
+        const val = e.target.value;
+        const digitsOnly = val.replace(/\D/g, '');
+        const uzLocalDigits = digitsOnly.startsWith('998') ? digitsOnly.slice(3) : digitsOnly;
+        if ((state.lang === 'uz' || digitsOnly.startsWith('998')) && uzLocalDigits.length === 9) {
+          const mySeq = ++authLookupSeq;
+          const t = LANGUAGES[state.lang].t;
+          setAuthStatus('⏳ ' + (t.auth_checking || 'Tekshirilmoqda...'), false);
+          const foundRes = await lookupUserByPhone(val);
+          if (mySeq !== authLookupSeq) return;
+          if (foundRes.found) {
+            completeAutoLogin(foundRes.name, foundRes.phone);
+          } else {
+            setAuthStatus(t.auth_new_user_hint || 'Yangi foydalanuvchi — davom etish uchun ism-familiyangizni kiriting.', false);
+            setAuthStep('register');
+            try { authFullName.focus(); } catch (_) {}
+          }
+        } else {
+          authLookupSeq++;
+          setAuthStatus('');
+          if (authMode === 'register') setAuthStep('phone');
+        }
       });
 
       authForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const t = LANGUAGES[state.lang].t;
+
+        if (!isPhoneComplete(authPhone.value)) {
+          authError.textContent = t.reg_err_phone;
+          authError.classList.add('show');
+          haptic('error');
+          authPhone.focus();
+          return;
+        }
+
+        // Step 1: If in phone-only step, check Google Sheets first!
+        if (authMode === 'phone') {
+          authError.classList.remove('show');
+          authSubmitBtn.disabled = true;
+          authSubmitText.textContent = t.auth_checking || 'Tekshirilmoqda...';
+          setAuthStatus('⏳ ' + (t.auth_checking || 'Tekshirilmoqda...'), false);
+
+          const foundRes = await lookupUserByPhone(authPhone.value);
+          authSubmitBtn.disabled = false;
+
+          if (foundRes.found) {
+            completeAutoLogin(foundRes.name, foundRes.phone);
+            return;
+          }
+
+          setAuthStatus(t.auth_new_user_hint || 'Yangi foydalanuvchi — davom etish uchun ism-familiyangizni kiriting.', false);
+          setAuthStep('register');
+          try { authFullName.focus(); } catch (_) {}
+          return;
+        }
+
+        // Step 2: New user registration OR Profile edit -> validate name + phone & save to Google Sheets
         const check = validateNameAndPhone(authFullName.value, authPhone.value);
         if (!check.ok) {
           authError.textContent = check.error;
@@ -5267,6 +5526,7 @@
         initProfile();
         updateProfileMeta();
         closeAuthModal();
+        setAuthStatus('');
         showToast(t.auth_saved_toast || 'Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi!', 'success');
       });
 
@@ -5569,30 +5829,7 @@
         openTelegramLink(`https://t.me/${ADMIN_USERNAME}`);
       });
 
-      // Live Deadline Countdown Timer (5-dekabr 2026 23:59:59 +05:00 — goes negative after deadline)
-      (function initCourseDeadlineTimer() {
-        const timerEl = document.getElementById('course-deadline-timer');
-        if (!timerEl) return;
-        const deadlineMs = new Date('2026-12-05T23:59:59+05:00').getTime();
 
-        function formatSignedHMS(diffMs) {
-          const isNeg = diffMs < 0;
-          const totalSec = Math.floor(Math.abs(diffMs) / 1000);
-          const h = Math.floor(totalSec / 3600);
-          const m = Math.floor((totalSec % 3600) / 60);
-          const s = totalSec % 60;
-          const pad2 = (n) => String(n).padStart(2, '0');
-          const hStr = h >= 100 ? String(h) : pad2(h);
-          const core = `${hStr}:${pad2(m)}:${pad2(s)}`;
-          return isNeg ? `-${core}` : core;
-        }
-
-        function tick() {
-          timerEl.textContent = formatSignedHMS(deadlineMs - Date.now());
-        }
-        tick();
-        setInterval(tick, 1000);
-      })();
 
       /* ========================================================================
          7. APPLY LANGUAGE ACROSS ALL 5 TABS
@@ -6064,7 +6301,7 @@
               <div class="tools-nav-bar">
                 <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
                 <div class="tools-breadcrumb">
-                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Instrumentlar')}</button>
+                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Foydali')}</button>
                   <span>›</span>
                   <span class="crumb-active">${escapeHtml(t.prompts_section_title || 'Promptlar')}</span>
                 </div>
@@ -6121,7 +6358,7 @@
               <div class="tools-nav-bar">
                 <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
                 <div class="tools-breadcrumb">
-                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Instrumentlar')}</button>
+                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Foydali')}</button>
                   <span>›</span>
                   <button type="button" class="crumb-btn" data-crumb="prompts">${escapeHtml(t.prompts_section_title || 'Promptlar')}</button>
                   <span>›</span>
@@ -6180,7 +6417,7 @@
             <div class="tools-nav-bar">
               <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
               <div class="tools-breadcrumb">
-                <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Instrumentlar')}</button>
+                <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Foydali')}</button>
                 <span>›</span>
                 <button type="button" class="crumb-btn" data-crumb="prompts">${escapeHtml(t.prompts_section_title || 'Promptlar')}</button>
                 <span>›</span>
@@ -6316,6 +6553,30 @@
         }
       }
 
+      function triggerTabBubble(idx) {
+        const targetBtn = navItems[idx];
+        if (!targetBtn) return;
+
+        // Pill luminous liquid-bubble pop
+        navPill.classList.remove('bubble-pop');
+        void navPill.offsetWidth;
+        navPill.classList.add('bubble-pop');
+
+        // Icon + label elastic bubble bounce
+        navItems.forEach((btn) => btn.classList.remove('bubble-bounce'));
+        void targetBtn.offsetWidth;
+        targetBtn.classList.add('bubble-bounce');
+
+        // Expanding glass bubble ripple behind the tapped tab
+        const oldRipple = targetBtn.querySelector('.nav-bubble-ripple');
+        if (oldRipple) oldRipple.remove();
+        const ripple = document.createElement('span');
+        ripple.className = 'nav-bubble-ripple';
+        ripple.setAttribute('aria-hidden', 'true');
+        targetBtn.appendChild(ripple);
+        setTimeout(() => { if (ripple.parentNode) ripple.remove(); }, 620);
+      }
+
       function switchTab(newIdx, fromScrub = false) {
         closeLangDropdown();
         newIdx = Math.max(0, Math.min(navItems.length - 1, Number(newIdx)));
@@ -6323,6 +6584,7 @@
 
         navItems.forEach((btn, i) => btn.classList.toggle('active', i === newIdx));
         positionPill(newIdx, true);
+        triggerTabBubble(newIdx);
 
         if (newIdx === oldIdx && !fromScrub) {
           if (newIdx === 3 && state.tools.level !== 'root') {
