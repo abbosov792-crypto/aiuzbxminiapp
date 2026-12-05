@@ -2672,6 +2672,30 @@
       gap: 9px;
     }
 
+    /* App-Entry Registration Modal (Liquid Glass, Light & Dark Adaptive) */
+    #app-auth-modal {
+      align-items: center;
+      z-index: 200;
+    }
+
+    .auth-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .auth-logo-slot {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 6px 14px rgba(10, 122, 255, 0.28));
+    }
+
     @media (max-width: 360px) {
       .brand-sub { max-width: 135px; }
       .course-hero-title { font-size: 18.5px; }
@@ -2808,7 +2832,7 @@
               <div class="why-icon">🤝</div>
               <div>
                 <div class="why-title" data-i18n="why_4_t">Admin bilan to‘g‘ridan-to‘g‘ri aloqa</div>
-                <div class="why-desc" data-i18n="why_4_d">Har bir detalni @aiuzbadmin bilan shaxsan kelishasiz va natija aynan siz kutgandek chiqadi.</div>
+                <div class="why-desc" data-i18n="why_4_d">Har bir detalni @aiuzbxadmin bilan shaxsan kelishasiz va natija aynan siz kutgandek chiqadi.</div>
               </div>
             </div>
           </div>
@@ -2901,7 +2925,7 @@
               </button>
               <button type="button" class="secondary-btn" id="course-hero-admin-btn">
                 <span>✈️</span>
-                <span data-i18n="course_admin_btn">@aiuzbadmin bilan bog‘lanish</span>
+                <span data-i18n="course_admin_btn">@aiuzbxadmin bilan bog‘lanish</span>
               </button>
             </div>
           </div>
@@ -2952,7 +2976,7 @@
             <p class="card-desc" data-i18n="course_contact_sub">Kurs bo‘yicha qo‘shimcha ma’lumot olish uchun adminga yozing:</p>
             <button type="button" class="primary-btn" id="course-contact-admin-btn">
               <span>✈️</span>
-              <span data-i18n="course_contact_btn">@aiuzbadmin ga yozish</span>
+              <span data-i18n="course_contact_btn">@aiuzbxadmin ga yozish</span>
             </button>
           </div>
 
@@ -3046,7 +3070,7 @@
               </div>
               <div class="pay-step-item">
                 <span class="pay-step-num">2</span>
-                <p class="pay-step-text">Chekni <b>adminga emas, botga yuboring</b> (pastdagi tugmani bosib bot chatiga qayting va chekni tashlang).</p>
+                <p class="pay-step-text">Chekni <b>adminga (@aiuzbxadmin) yuboring</b> (pastdagi tugmani bosib admin chatiga o‘ting va chekni tashlang).</p>
               </div>
               <div class="pay-step-item">
                 <span class="pay-step-num done">3</span>
@@ -3056,7 +3080,7 @@
 
             <div class="pay-notice-box">
               <span style="font-size:15px;flex-shrink:0;">ℹ️</span>
-              <span>Diqqat: Chekni adminga emas, faqat botga yuboring. Berilgan 1 martalik havola faqat siz uchun ishlaydi.</span>
+              <span>Diqqat: To‘lov chekini faqat @aiuzbxadmin ga yuboring. Tasdiqlangach beriladigan 1 martalik havola faqat siz uchun ishlaydi.</span>
             </div>
           </div>
 
@@ -3065,12 +3089,12 @@
             <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
             </svg>
-            <span>Chekni botga yuborish</span>
+            <span>Chekni adminga yuborish</span>
           </button>
 
           <div class="pay-support-wrap">
             <button type="button" class="pay-support-btn" id="pay-admin-support-btn">
-              Savolingiz bormi? @aiuzbadmin ga yozing
+              Savolingiz bormi? @aiuzbxadmin ga yozing
             </button>
           </div>
         </div>
@@ -3191,11 +3215,15 @@
             <div class="profile-avatar" id="profile-avatar">👤</div>
             <div>
               <h2 class="card-title" id="profile-name" style="margin-bottom:2px;">AIUZBX Mehmon</h2>
-              <div class="card-desc" id="profile-handle" style="margin-bottom:0;">Telegram profili</div>
+              <div class="card-desc" id="profile-handle" style="margin-bottom:0;">Ro‘yxatdan o‘tilmagan</div>
             </div>
           </div>
 
           <div class="profile-meta-list">
+            <div class="profile-meta-row">
+              <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_phone">Telefon raqam</span>
+              <span style="font-weight:800;" id="profile-phone-val">—</span>
+            </div>
             <div class="profile-meta-row">
               <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_lang">Til va valyuta</span>
               <span style="font-weight:800;" id="profile-lang-val">O‘zbekcha (so‘m)</span>
@@ -3210,10 +3238,16 @@
             </div>
           </div>
 
-          <button class="primary-btn" id="profile-admin-btn" type="button">
-            <span>💬</span>
-            <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbadmin)</span>
-          </button>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <button class="primary-btn" id="profile-admin-btn" type="button">
+              <span>💬</span>
+              <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
+            </button>
+            <button class="secondary-btn" id="profile-edit-btn" type="button">
+              <span>✏️</span>
+              <span data-i18n="profile_edit_btn">Ma’lumotlarni tahrirlash</span>
+            </button>
+          </div>
         </div>
 
         <div class="course-section-head" style="margin-top:18px;">
@@ -3288,12 +3322,12 @@
   <div class="modal-overlay" id="order-modal" aria-hidden="true">
     <div class="modal-sheet">
       <h3 class="card-title" data-i18n="modal_title">Buyurtma tayyor!</h3>
-      <p class="card-desc" style="margin-bottom:4px;" data-i18n="modal_desc">Agar Telegram avtomatik ochilmasa, pastdagi tugmani bosing yoki matnni nusxalab @aiuzbadmin ga yuboring:</p>
+      <p class="card-desc" style="margin-bottom:4px;" data-i18n="modal_desc">Agar Telegram avtomatik ochilmasa, pastdagi tugmani bosing yoki matnni nusxalab @aiuzbxadmin ga yuboring:</p>
       <div class="modal-preview" id="modal-msg-preview"></div>
       <div class="modal-actions">
-        <a class="primary-btn" id="modal-tg-link" href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">
+        <a class="primary-btn" id="modal-tg-link" href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">
           <span>✈️</span>
-          <span data-i18n="modal_open_tg">Telegramda ochish (@aiuzbadmin)</span>
+          <span data-i18n="modal_open_tg">Telegramda ochish (@aiuzbxadmin)</span>
         </a>
         <button class="secondary-btn" id="modal-copy-btn" type="button">
           <span>📋</span>
@@ -3313,7 +3347,7 @@
           <div>
             <div class="step-badge" style="margin-bottom:6px;">AIUZBX MINI KURS</div>
             <h3 class="card-title" style="margin-bottom:2px;" data-i18n="reg_title">Kursga ro‘yxatdan o‘tish</h3>
-            <p class="card-desc" style="margin-bottom:0;" data-i18n="reg_sub">Ism-familiya va telefon raqamingizni kiriting — so‘ng Telegram botga o‘tasiz.</p>
+            <p class="card-desc" style="margin-bottom:0;" data-i18n="reg_sub">Ism-familiya va telefon raqamingizni kiriting — so‘ng rasmiy to‘lov oynasi ochiladi.</p>
           </div>
           <button type="button" class="reg-close-btn" id="reg-close-btn" aria-label="Close">✕</button>
         </div>
@@ -3345,7 +3379,7 @@
 
           <button type="submit" class="primary-btn" id="reg-submit-btn">
             <span>✈️</span>
-            <span id="reg-submit-text" data-i18n="reg_submit_btn">Telegram botga o‘tish</span>
+            <span id="reg-submit-text" data-i18n="reg_submit_btn">To‘lov oynasiga o‘tish</span>
           </button>
         </form>
       </div>
@@ -3354,15 +3388,55 @@
       <div class="reg-success-view" id="reg-success-view">
         <div class="reg-success-icon">✓</div>
         <h3 class="card-title" data-i18n="reg_success_title">Ma’lumotlar saqlandi!</h3>
-        <p class="card-desc" data-i18n="reg_success_sub">Hozir avtomatik ravishda Telegram botimizga o‘tasiz. Agar o‘tmasa, tugmani bosing:</p>
+        <p class="card-desc" data-i18n="reg_success_sub">To‘lov oynasi ochildi. Savollar bo‘lsa adminga murojaat qiling:</p>
         <div class="modal-actions">
-          <a class="primary-btn" id="reg-bot-link" href="https://t.me/aiuzbx_bot?start=minikurs" target="_blank" rel="noopener noreferrer">
+          <a class="primary-btn" id="reg-admin-link" href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">
             <span>✈️</span>
-            <span data-i18n="reg_open_bot">Telegram botni ochish</span>
+            <span data-i18n="reg_open_admin">@aiuzbxadmin ga yozish</span>
           </a>
           <button type="button" class="secondary-btn" id="reg-done-close-btn" data-i18n="modal_close">Yopish</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- App-Entry Registration Modal (Name + Phone -> Google Sheets) -->
+  <div class="modal-overlay" id="app-auth-modal" aria-hidden="true">
+    <div class="modal-sheet" style="max-height:92dvh;overflow-y:auto;">
+      <div class="reg-modal-header" style="margin-bottom:10px;">
+        <div class="auth-logo-row" style="margin-bottom:0;">
+          <div class="auth-logo-slot" id="auth-logo-slot"></div>
+          <div>
+            <div class="step-badge" style="margin-bottom:4px;">AIUZBX</div>
+            <h3 class="card-title" style="margin-bottom:0;" data-i18n="auth_title">Ro‘yxatdan o‘tish</h3>
+          </div>
+        </div>
+        <button type="button" class="reg-close-btn" id="auth-close-btn" aria-label="Close" style="display:none;">✕</button>
+      </div>
+      <p class="card-desc" data-i18n="auth_sub">Ilovaga kirish uchun ism-familiyangiz va telefon raqamingizni kiriting — ma’lumotlaringiz avtomatik saqlanadi.</p>
+
+      <form id="app-auth-form" novalidate>
+        <div class="reg-field">
+          <label for="auth-fullname" class="reg-label" data-i18n="reg_name_label">Ism-familiya</label>
+          <input type="text" id="auth-fullname" class="reg-input" autocomplete="name" required placeholder="Ism-familiya" />
+        </div>
+
+        <div class="reg-field">
+          <label for="auth-phone" class="reg-label" data-i18n="reg_phone_label">Telefon raqamingiz</label>
+          <input type="tel" id="auth-phone" class="reg-input" autocomplete="tel" inputmode="tel" required value="+998 " placeholder="+998 __ ___ __ __" />
+          <div class="reg-privacy">
+            <span>🔒</span>
+            <span data-i18n="reg_privacy">Biz sizning ma’lumotlaringizni hech kimga oshkor qilmaymiz. Sizning xavfsizligingiz biz uchun muhim!</span>
+          </div>
+        </div>
+
+        <div class="reg-error" id="auth-error"></div>
+
+        <button type="submit" class="primary-btn" id="auth-submit-btn">
+          <span>✓</span>
+          <span id="auth-submit-text" data-i18n="auth_submit_btn">Ro‘yxatdan o‘tish va kirish</span>
+        </button>
+      </form>
     </div>
   </div>
 
@@ -3373,8 +3447,7 @@
       /* ========================================================================
          1. CORE CONSTANTS & INLINE AI UZB LOGO SVG BUILDER
          ======================================================================== */
-      const ADMIN_USERNAME = 'aiuzbadmin';
-      const COURSE_BOT_USERNAME = 'aiuzbx_bot';
+      const ADMIN_USERNAME = 'aiuzbxadmin';
       const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwv7GD5Rqtk6hH_5-NTDodWKtK9NKxhMRjYR8UUVxN8Jwhmo2yJr_thgMyf1jfEtA5X/exec';
       const COURSE_PRICE_UZS = 99000;
       const COURSE_OLD_PRICE_UZS = 999000;
@@ -3417,6 +3490,7 @@
       document.getElementById('course-logo-front').innerHTML = createLogoSVG('crsf', 70);
       document.getElementById('course-logo-back').innerHTML = createLogoSVG('crsb', 70);
       document.getElementById('pay-logo-slot').innerHTML = createLogoSVG('payl', 46);
+      document.getElementById('auth-logo-slot').innerHTML = createLogoSVG('auth', 52);
 
       // Safe localStorage wrapper
       const storage = {
@@ -3479,7 +3553,7 @@
             why_3_t: 'Oldindan to‘liq to‘lov yo‘q',
             why_3_d: 'Buyurtmani faqat umumiy summa ichiga kiruvchi kichik zaklad bilan boshlaysiz, qolganini video tayyor bo‘lgach to‘laysiz.',
             why_4_t: 'Admin bilan to‘g‘ridan-to‘g‘ri aloqa',
-            why_4_d: 'Har bir detalni @aiuzbadmin bilan shaxsan kelishasiz va natija aynan siz kutgandek chiqadi.',
+            why_4_d: 'Har bir detalni @aiuzbxadmin bilan shaxsan kelishasiz va natija aynan siz kutgandek chiqadi.',
 
             // Course Tab (UZ)
             cap_lessons: '20+ amaliy darslar',
@@ -3499,7 +3573,7 @@
             course_deadline_label: '5-dekabrgacha',
             course_lifetime_badge: '∞ Umrbod kirish • Yangiliklar tekin',
             course_buy_btn: 'Kursni sotib olish',
-            course_admin_btn: '@aiuzbadmin bilan bog‘lanish',
+            course_admin_btn: '@aiuzbxadmin bilan bog‘lanish',
             course_lessons_badge: '🎓 20+ Amaliy darslar',
             course_lessons_title: 'Kurs darslari ro‘yxati',
             course_lessons_sub: 'Har bir dars qisqa, tushunarli va to‘liq amaliyotga asoslangan — 0 dan natijagacha.',
@@ -3512,7 +3586,7 @@
             course_faq_title: 'Ko‘p beriladigan savollar',
             course_contact_title: 'Savollar va murojaat uchun',
             course_contact_sub: 'Kurs bo‘yicha qo‘shimcha ma’lumot olish uchun adminga yozing:',
-            course_contact_btn: '@aiuzbadmin ga yozish',
+            course_contact_btn: '@aiuzbxadmin ga yozish',
             course_footer_copy: '© 2026 AIUZBX. Barcha huquqlar himoyalangan.',
             reg_title: 'Kursga ro‘yxatdan o‘tish',
             reg_sub: 'Ism-familiya va telefon raqamingizni kiriting — so‘ng rasmiy to‘lov oynasi ochiladi.',
@@ -3525,8 +3599,14 @@
             reg_err_name: 'Iltimos, ism va familiyangizni to‘liq kiriting.',
             reg_err_phone: 'Iltimos, telefon raqamingizni to‘liq kiriting.',
             reg_success_title: 'Ma’lumotlar saqlandi!',
-            reg_success_sub: 'Hozir avtomatik ravishda Telegram botimizga o‘tasiz. Agar o‘tmasa, tugmani bosing:',
-            reg_open_bot: 'Telegram botni ochish',
+            reg_success_sub: 'To‘lov oynasi ochildi. Savollar bo‘lsa @aiuzbxadmin ga murojaat qiling:',
+            reg_open_admin: '@aiuzbxadmin ga yozish',
+            auth_title: 'Ro‘yxatdan o‘tish',
+            auth_sub: 'Ilovaga kirish uchun ism-familiyangiz va telefon raqamingizni kiriting — ma’lumotlaringiz avtomatik saqlanadi.',
+            auth_submit_btn: 'Ro‘yxatdan o‘tish va kirish',
+            auth_saved_toast: 'Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi!',
+            profile_phone: 'Telefon raqam',
+            profile_edit_btn: 'Ma’lumotlarni tahrirlash',
             course_lessons: [
               'Google va Gemini darsliklari bilan tanishtiruv',
               'ChatGPT va Claude AI bilan professional ishlash',
@@ -3557,10 +3637,10 @@
               { title: 'Yopiq hamjamiyat va yangilanishlar', desc: 'Kursga qo‘shiladigan barcha yangi darslar siz uchun bepul.' }
             ],
             course_faqs: [
-              { q: 'Kursga qanday ro‘yxatdan o‘tiladi va to‘lov qilinadi?', a: '«Kursni sotib olish» tugmasini bosib, ism-familiyangiz va telefon raqamingizni kiritasiz. Shundan so‘ng avtomatik ravishda Telegram botimizga (@aiuzbx_bot) yo‘naltirilasiz va to‘lov chekini yuborib, kursga kirish havolasini olasiz.' },
+              { q: 'Kursga qanday ro‘yxatdan o‘tiladi va to‘lov qilinadi?', a: '«Kursni sotib olish» tugmasini bosib, ism-familiyangiz va telefon raqamingizni tasdiqlaysiz. Shundan so‘ng rasmiy to‘lov oynasi ochiladi — to‘lov chekini <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> ga yuborasiz va kursga kirish havolasini olasiz.' },
               { q: 'Kursni o‘rganish uchun kompyuter shartmi?', a: 'Yo‘q, barcha darslarni oddiy smartfon orqali ham bemalol o‘rganib, amalda qo‘llashingiz mumkin. Kompyuteringiz bo‘lsa, yanada qulay bo‘ladi.' },
               { q: 'Darslar qachongacha ochiq turadi?', a: 'Bir marta to‘lov qilasiz — kursga umrbod kirish huquqiga ega bo‘lasiz va kelajakda qo‘shiladigan barcha yangi darslar siz uchun tekin bo‘ladi.' },
-              { q: 'Qo‘shimcha savollarim bo‘lsa kimga murojaat qilaman?', a: 'Istalgan savol va murojaatlar bo‘yicha Telegram orqali <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> akkauntiga yozishingiz mumkin.' }
+              { q: 'Qo‘shimcha savollarim bo‘lsa kimga murojaat qilaman?', a: 'Istalgan savol va murojaatlar bo‘yicha Telegram orqali <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> akkauntiga yozishingiz mumkin.' }
             ],
 
             profile_soon: 'Tez kunda',
@@ -3594,12 +3674,12 @@
             tools_count_100: '100 ta',
             tools_count_50: '50 ta',
             tools_count_25: '25 ta',
-            contact_admin: 'Admin bilan bog‘lanish (@aiuzbadmin)',
+            contact_admin: 'Admin bilan bog‘lanish (@aiuzbxadmin)',
             profile_lang: 'Til va valyuta', profile_theme: 'Ko‘rinish rejimi', profile_status: 'Shaxsiy kabinet',
             theme_light: 'Yorug‘ rejim', theme_dark: 'Tungi rejim', guest_name: 'AIUZBX Mehmon',
             profile_faq_badge: "❓ Profil haqida FAQ",
             profile_faq_title: "Profil bo‘yicha savollar",
-            profile_faqs: [{"q": "Profil ma’lumotlarim qayerdan olinadi?", "a": "Ismingiz, username va profil rasmingiz to‘g‘ridan-to‘g‘ri Telegram hisobingizdan avtomatik olinadi. Qo‘shimcha ro‘yxatdan o‘tish yoki parol kiritish shart emas."}, {"q": "Til, valyuta va tungi rejimni qanday o‘zgartiraman?", "a": "Yuqori o‘ng burchakdagi til tugmasi orqali 7 ta tildan birini tanlasangiz, barcha narxlar ham mos valyutaga o‘tadi. Quyosh/oy tugmasi orqali yorug‘ yoki tungi rejimni almashtirishingiz mumkin — tanlovingiz avtomatik saqlanadi."}, {"q": "«Shaxsiy kabinet — Tez kunda» bo‘limida nimalar bo‘ladi?", "a": "Tez orada bu yerda buyurtmalar tarixi, video tayyorlanish holatini kuzatish, sotib olingan kurslarga tezkor kirish va maxsus bonuslar ishga tushiriladi."}, {"q": "Ma’lumotlarim xavfsizmi va yordam uchun kimga yozaman?", "a": "Ma’lumotlaringiz uchinchi shaxslarga berilmaydi. Profil, buyurtma yoki kurslar bo‘yicha istalgan savol uchun Telegram orqali <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> ga yozishingiz mumkin."}],
+            profile_faqs: [{"q": "Profil ma’lumotlarim qayerdan olinadi?", "a": "Ism-familiyangiz va telefon raqamingiz ilovaga kirishda ro‘yxatdan o‘tganingizda avtomatik saqlanadi. Istalgan vaqtda «Ma’lumotlarni tahrirlash» tugmasi orqali yangilashingiz mumkin."}, {"q": "Til, valyuta va tungi rejimni qanday o‘zgartiraman?", "a": "Yuqori o‘ng burchakdagi til tugmasi orqali 7 ta tildan birini tanlasangiz, barcha narxlar ham mos valyutaga o‘tadi. Quyosh/oy tugmasi orqali yorug‘ yoki tungi rejimni almashtirishingiz mumkin — tanlovingiz avtomatik saqlanadi."}, {"q": "«Shaxsiy kabinet — Tez kunda» bo‘limida nimalar bo‘ladi?", "a": "Tez orada bu yerda buyurtmalar tarixi, video tayyorlanish holatini kuzatish, sotib olingan kurslarga tezkor kirish va maxsus bonuslar ishga tushiriladi."}, {"q": "Ma’lumotlarim xavfsizmi va yordam uchun kimga yozaman?", "a": "Ma’lumotlaringiz uchinchi shaxslarga berilmaydi. Profil, buyurtma yoki kurslar bo‘yicha istalgan savol uchun Telegram orqali <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> ga yozishingiz mumkin."}],
 
             step_1_badge: '1-bosqich', step_1_title: 'Qanday video yasatmoqchisiz?', step_1_desc: 'O‘zingizga mos video yo‘nalishini tanlang:',
             step_2_badge: '2-bosqich', step_2_title: 'Nechchi soniyalik video kerak?', step_2_desc: 'Kerakli davomiylikni tanlang — narxlar avtomatik hisoblanadi:',
@@ -3639,8 +3719,8 @@
             missing_type: 'video turi', missing_duration: 'video davomiyligi', missing_voice: 'gapirsinmi yoki yo‘qmi',
             missing_deadline: 'tayyorlash muddati', missing_consent: 'zaklad shartiga rozilik',
             modal_title: 'Buyurtma tayyor!',
-            modal_desc: 'Agar Telegram avtomatik ochilmasa, pastdagi tugmani bosing yoki matnni nusxalab @aiuzbadmin ga yuboring:',
-            modal_open_tg: 'Telegramda ochish (@aiuzbadmin)', modal_copy: 'Matnni nusxalash', modal_close: 'Yopish',
+            modal_desc: 'Agar Telegram avtomatik ochilmasa, pastdagi tugmani bosing yoki matnni nusxalab @aiuzbxadmin ga yuboring:',
+            modal_open_tg: 'Telegramda ochish (@aiuzbxadmin)', modal_copy: 'Matnni nusxalash', modal_close: 'Yopish',
             copied_toast: 'Buyurtma matni nusxalandi!',
             msg_intro: 'Assalomu alaykum! Men AIUZBX orqali quyidagi video xizmatini tanladim:',
             msg_footer: 'Zaklad to‘lovi uchun karta raqamingizni yuborsangiz.'
@@ -3668,7 +3748,7 @@
             why_3_t: 'Без полной предоплаты',
             why_3_d: 'Старт по небольшому задатку, который входит в общую сумму; остаток — после готовности видео.',
             why_4_t: 'Прямая связь с админом',
-            why_4_d: 'Обсуждаете каждую деталь напрямую с @aiuzbadmin для идеального результата.',
+            why_4_d: 'Обсуждаете каждую деталь напрямую с @aiuzbxadmin для идеального результата.',
 
             // Course Tab (RU)
             cap_lessons: '20+ практических уроков',
@@ -3688,7 +3768,7 @@
             course_deadline_label: 'До 5 декабря',
             course_lifetime_badge: '∞ Пожизненный доступ • Обновления бесплатно',
             course_buy_btn: 'Купить курс',
-            course_admin_btn: 'Связаться с @aiuzbadmin',
+            course_admin_btn: 'Связаться с @aiuzbxadmin',
             course_lessons_badge: '🎓 20+ Практических уроков',
             course_lessons_title: 'Программа курса',
             course_lessons_sub: 'Каждый урок короткий, понятный и основан на практике — от нуля до результата.',
@@ -3701,21 +3781,27 @@
             course_faq_title: 'Часто задаваемые вопросы',
             course_contact_title: 'По вопросам и обращениям',
             course_contact_sub: 'Напишите админу, чтобы получить дополнительную информацию о курсе:',
-            course_contact_btn: 'Написать @aiuzbadmin',
+            course_contact_btn: 'Написать @aiuzbxadmin',
             course_footer_copy: '© 2026 AIUZBX. Все права защищены.',
             reg_title: 'Регистрация на курс',
-            reg_sub: 'Введите имя, фамилию и номер телефона — затем перейдёте в Telegram-бота.',
+            reg_sub: 'Введите имя, фамилию и номер телефона — затем откроется официальное окно оплаты.',
             reg_name_label: 'Имя и фамилия',
             reg_name_placeholder: 'Имя и фамилия',
             reg_phone_label: 'Ваш номер телефона',
             reg_privacy: 'Мы никому не передаём ваши данные. Ваша безопасность важна для нас!',
-            reg_submit_btn: 'Перейти в Telegram-бота',
+            reg_submit_btn: 'Перейти к оплате',
             reg_saving_btn: 'Сохранение...',
             reg_err_name: 'Пожалуйста, введите имя и фамилию полностью.',
             reg_err_phone: 'Пожалуйста, введите корректный номер телефона.',
             reg_success_title: 'Данные сохранены!',
-            reg_success_sub: 'Сейчас вы автоматически перейдёте в наш Telegram-бот. Если переход не произошёл, нажмите кнопку:',
-            reg_open_bot: 'Открыть Telegram-бота',
+            reg_success_sub: 'Окно оплаты открыто. Если есть вопросы, напишите админу @aiuzbxadmin:',
+            reg_open_admin: 'Написать @aiuzbxadmin',
+            auth_title: 'Регистрация',
+            auth_sub: 'Введите имя, фамилию и номер телефона для входа в приложение — данные сохранятся автоматически.',
+            auth_submit_btn: 'Зарегистрироваться и войти',
+            auth_saved_toast: 'Регистрация успешно завершена!',
+            profile_phone: 'Номер телефона',
+            profile_edit_btn: 'Редактировать данные',
             course_lessons: [
               'Знакомство с уроками Google и Gemini',
               'Профессиональная работа с ChatGPT и Claude AI',
@@ -3746,10 +3832,10 @@
               { title: 'Закрытое сообщество и обновления', desc: 'Все новые уроки, добавляемые в курс, для вас бесплатны.' }
             ],
             course_faqs: [
-              { q: 'Как зарегистрироваться и оплатить курс?', a: 'Нажмите «Купить курс», введите имя и номер телефона. После этого вы автоматически перейдёте в наш Telegram-бот (@aiuzbx_bot), отправите чек оплаты и получите ссылку на курс.' },
+              { q: 'Как зарегистрироваться и оплатить курс?', a: 'Нажмите «Купить курс», подтвердите имя и номер телефона. Откроется окно оплаты — отправьте чек админу <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> и получите ссылку на курс.' },
               { q: 'Нужен ли компьютер для обучения?', a: 'Нет, все уроки можно спокойно проходить и применять с обычного смартфона. Если есть компьютер — будет ещё удобнее.' },
               { q: 'Как долго будут открыты уроки?', a: 'Вы платите один раз — получаете пожизненный доступ к курсу, а все будущие новые уроки будут для вас бесплатны.' },
-              { q: 'К кому обратиться, если останутся вопросы?', a: 'По любым вопросам вы можете написать в Telegram на аккаунт <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a>.' }
+              { q: 'К кому обратиться, если останутся вопросы?', a: 'По любым вопросам вы можете написать в Telegram на аккаунт <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a>.' }
             ],
 
             profile_soon: 'Скоро',
@@ -3783,12 +3869,12 @@
             tools_count_100: '100 шт',
             tools_count_50: '50 шт',
             tools_count_25: '25 шт',
-            contact_admin: 'Связаться с админом (@aiuzbadmin)',
+            contact_admin: 'Связаться с админом (@aiuzbxadmin)',
             profile_lang: 'Язык и валюта', profile_theme: 'Тема оформления', profile_status: 'Личный кабинет',
             theme_light: 'Светлая тема', theme_dark: 'Тёмная тема', guest_name: 'Гость AIUZBX',
             profile_faq_badge: "❓ FAQ о профиле",
             profile_faq_title: "Вопросы о профиле",
-            profile_faqs: [{"q": "Откуда берутся данные моего профиля?", "a": "Ваше имя, username и фото профиля автоматически загружаются из вашего аккаунта Telegram. Дополнительная регистрация или пароль не требуются."}, {"q": "Как изменить язык, валюту и тему оформления?", "a": "Нажмите кнопку языка в правом верхнем углу, чтобы выбрать один из 7 языков — цены автоматически пересчитаются в нужную валюту. Кнопка солнца/луны переключает светлую и тёмную тему, а настройки сохраняются автоматически."}, {"q": "Что появится в разделе «Личный кабинет — Скоро»?", "a": "Скоро здесь будут доступны история заказов, отслеживание статуса видео, быстрый доступ к купленным курсам и персональные бонусы."}, {"q": "Безопасны ли мои данные и куда писать за помощью?", "a": "Ваши данные не передаются третьим лицам. По любым вопросам о профиле или заказах пишите напрямую в Telegram на <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a>."}],
+            profile_faqs: [{"q": "Откуда берутся данные моего профиля?", "a": "Ваши имя, фамилия и номер телефона сохраняются автоматически при регистрации в приложении. Вы можете обновить их в любой момент кнопкой «Редактировать данные»."}, {"q": "Как изменить язык, валюту и тему оформления?", "a": "Нажмите кнопку языка в правом верхнем углу, чтобы выбрать один из 7 языков — цены автоматически пересчитаются в нужную валюту. Кнопка солнца/луны переключает светлую и тёмную тему, а настройки сохраняются автоматически."}, {"q": "Что появится в разделе «Личный кабинет — Скоро»?", "a": "Скоро здесь будут доступны история заказов, отслеживание статуса видео, быстрый доступ к купленным курсам и персональные бонусы."}, {"q": "Безопасны ли мои данные и куда писать за помощью?", "a": "Ваши данные не передаются третьим лицам. По любым вопросам о профиле или заказах пишите напрямую в Telegram на <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a>."}],
 
             step_1_badge: 'Шаг 1', step_1_title: 'Какое видео вы хотите заказать?', step_1_desc: 'Выберите подходящее направление ролика:',
             step_2_badge: 'Шаг 2', step_2_title: 'Сколько секунд должно длиться видео?', step_2_desc: 'Выберите длительность — цена рассчитается автоматически:',
@@ -3828,8 +3914,8 @@
             missing_type: 'тип видео', missing_duration: 'длительность видео', missing_voice: 'озвучку',
             missing_deadline: 'срок готовности', missing_consent: 'согласие с условиями задатка',
             modal_title: 'Заказ готов!',
-            modal_desc: 'Если Telegram не открылся автоматически, нажмите кнопку ниже или скопируйте текст и отправьте @aiuzbadmin:',
-            modal_open_tg: 'Открыть в Telegram (@aiuzbadmin)', modal_copy: 'Скопировать текст', modal_close: 'Закрыть',
+            modal_desc: 'Если Telegram не открылся автоматически, нажмите кнопку ниже или скопируйте текст и отправьте @aiuzbxadmin:',
+            modal_open_tg: 'Открыть в Telegram (@aiuzbxadmin)', modal_copy: 'Скопировать текст', modal_close: 'Закрыть',
             copied_toast: 'Текст заказа скопирован!',
             msg_intro: 'Здравствуйте! Я выбрал(а) следующую видеоуслугу через AIUZBX:',
             msg_footer: 'Пожалуйста, отправьте номер карты для оплаты задатка.'
@@ -3857,7 +3943,7 @@
             why_3_t: 'Алдын ала толық төлем жоқ',
             why_3_d: 'Жалпы сомаға кіретін шағын задатокпен бастайсыз, қалғанын бейне дайын болғанда төлейсіз.',
             why_4_t: 'Админмен тікелей байланыс',
-            why_4_d: 'Әрбір детальді @aiuzbadmin-мен тікелей келісіп, мінсіз нәтиже аласыз.',
+            why_4_d: 'Әрбір детальді @aiuzbxadmin-мен тікелей келісіп, мінсіз нәтиже аласыз.',
 
             // Course Tab (KK)
             cap_lessons: '20+ практикалық сабақ',
@@ -3877,7 +3963,7 @@
             course_deadline_label: '5 желтоқсанға дейін',
             course_lifetime_badge: '∞ Өмір бойы қолжетімді • Жаңартулар тегін',
             course_buy_btn: 'Курсты сатып алу',
-            course_admin_btn: '@aiuzbadmin-мен байланысу',
+            course_admin_btn: '@aiuzbxadmin-мен байланысу',
             course_lessons_badge: '🎓 20+ Практикалық сабақ',
             course_lessons_title: 'Курс сабақтарының тізімі',
             course_lessons_sub: 'Әр сабақ қысқа, түсінікті және толық практикаға негізделген — 0-ден нәтижеге дейін.',
@@ -3890,21 +3976,27 @@
             course_faq_title: 'Жиі қойылатын сұрақтар',
             course_contact_title: 'Сұрақтар мен өтініштер үшін',
             course_contact_sub: 'Курс бойынша қосымша ақпарат алу үшін админге жазыңыз:',
-            course_contact_btn: '@aiuzbadmin-ге жазу',
+            course_contact_btn: '@aiuzbxadmin-ге жазу',
             course_footer_copy: '© 2026 AIUZBX. Барлық құқықтар қорғалған.',
             reg_title: 'Курсқа тіркелу',
-            reg_sub: 'Аты-жөніңіз бен телефон нөміріңізді енгізіңіз — сосын Telegram ботқа өтесіз.',
+            reg_sub: 'Аты-жөніңіз бен телефон нөміріңізді енгізіңіз — сосын ресми төлем терезесі ашылады.',
             reg_name_label: 'Аты-жөні',
             reg_name_placeholder: 'Аты-жөні',
             reg_phone_label: 'Телефон нөміріңіз',
             reg_privacy: 'Біз сіздің деректеріңізді ешкімге жарияламаймыз. Сіздің қауіпсіздігіңіз біз үшін маңызды!',
-            reg_submit_btn: 'Telegram ботқа өту',
+            reg_submit_btn: 'Төлем терезесіне өту',
             reg_saving_btn: 'Сақталуда...',
             reg_err_name: 'Аты-жөніңізді толық енгізіңіз.',
             reg_err_phone: 'Телефон нөміріңізді толық енгізіңіз.',
             reg_success_title: 'Деректер сақталды!',
-            reg_success_sub: 'Қазір автоматты түрде Telegram ботымызға өтесіз. Егер өтпесе, батырманы басыңыз:',
-            reg_open_bot: 'Telegram ботты ашу',
+            reg_success_sub: 'Төлем терезесі ашылды. Сұрақтарыңыз болса @aiuzbxadmin-ге жазыңыз:',
+            reg_open_admin: '@aiuzbxadmin-ге жазу',
+            auth_title: 'Тіркелу',
+            auth_sub: 'Қосымшаға кіру үшін аты-жөніңіз бен телефон нөміріңізді енгізіңіз — деректеріңіз автоматты сақталады.',
+            auth_submit_btn: 'Тіркелу және кіру',
+            auth_saved_toast: 'Тіркелу сәтті аяқталды!',
+            profile_phone: 'Телефон нөмірі',
+            profile_edit_btn: 'Деректерді өзгерту',
             course_lessons: [
               'Google және Gemini сабақтарымен танысу',
               'ChatGPT және Claude AI-мен кәсіби жұмыс істеу',
@@ -3935,10 +4027,10 @@
               { title: 'Жабық қауымдастық және жаңартулар', desc: 'Курсқа қосылатын барлық жаңа сабақтар сізге тегін.' }
             ],
             course_faqs: [
-              { q: 'Курсқа қалай тіркеліп, төлем жасаймын?', a: '«Курсты сатып алу» батырмасын басып, аты-жөніңіз бен телефон нөміріңізді енгізіңіз. Содан кейін Telegram ботымызға (@aiuzbx_bot) өтіп, төлем чегін жіберіп, курсқа кіру сілтемесін аласыз.' },
+              { q: 'Курсқа қалай тіркеліп, төлем жасаймын?', a: '«Курсты сатып алу» батырмасын басып, аты-жөніңіз бен телефон нөміріңізді растаңыз. Төлем терезесі ашылады — чекті <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a>-ге жіберіп, курсқа кіру сілтемесін аласыз.' },
               { q: 'Оқу үшін компьютер міндетті ме?', a: 'Жоқ, барлық сабақтарды қарапайым смартфон арқылы да үйреніп, қолдана аласыз. Компьютеріңіз болса, тіпті ыңғайлы.' },
               { q: 'Сабақтар қашанға дейін ашық тұрады?', a: 'Бір рет төлейсіз — курсқа өмір бойы кіру құқығын аласыз және болашақтағы барлық жаңа сабақтар тегін болады.' },
-              { q: 'Қосымша сұрақтар болса кімге жазамын?', a: 'Кез келген сұрақ бойынша Telegram арқылы <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> аккаунтына жаза аласыз.' }
+              { q: 'Қосымша сұрақтар болса кімге жазамын?', a: 'Кез келген сұрақ бойынша Telegram арқылы <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> аккаунтына жаза аласыз.' }
             ],
 
             profile_soon: 'Жақында',
@@ -3972,12 +4064,12 @@
             tools_count_100: '100 дана',
             tools_count_50: '50 дана',
             tools_count_25: '25 дана',
-            contact_admin: 'Админмен байланысу (@aiuzbadmin)',
+            contact_admin: 'Админмен байланысу (@aiuzbxadmin)',
             profile_lang: 'Тіл және валюта', profile_theme: 'Көрініс режимі', profile_status: 'Жеке кабинет',
             theme_light: 'Жарық режим', theme_dark: 'Қараңғы режим', guest_name: 'AIUZBX Қонақ',
             profile_faq_badge: "❓ Профиль туралы FAQ",
             profile_faq_title: "Профиль бойынша сұрақтар",
-            profile_faqs: [{"q": "Профиль деректерім қайдан алынады?", "a": "Атыңыз, username және профиль суретіңіз тікелей Telegram аккаунтыңыздан автоматты түрде алынады. Қосымша тіркелу немесе құпиясөз қажет емес."}, {"q": "Тілді, валютаны және түнгі режимді қалай өзгертемін?", "a": "Жоғарғы оң бұрыштағы тіл батырмасы арқылы 7 тілдің бірін таңдасаңыз, бағалар да сәйкес валютаға ауысады. Күн/ай батырмасы арқылы жарық немесе қараңғы режимді ауыстыра аласыз."}, {"q": "«Жеке кабинет — Жақында» бөлімінде не болады?", "a": "Жақында мұнда тапсырыстар тарихы, бейненің дайын болу күйін бақылау, сатып алынған курстарға жылдам кіру және арнайы бонустар іске қосылады."}, {"q": "Деректерім қауіпсіз бе және көмек үшін кімге жазамын?", "a": "Деректеріңіз үшінші тұлғаларға берілмейді. Кез келген сұрақ бойынша Telegram арқылы <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> аккаунтына жаза аласыз."}],
+            profile_faqs: [{"q": "Профиль деректерім қайдан алынады?", "a": "Аты-жөніңіз бен телефон нөміріңіз қосымшаға тіркелген кезде автоматты сақталады. Кез келген уақытта «Деректерді өзгерту» арқылы жаңарта аласыз."}, {"q": "Тілді, валютаны және түнгі режимді қалай өзгертемін?", "a": "Жоғарғы оң бұрыштағы тіл батырмасы арқылы 7 тілдің бірін таңдасаңыз, бағалар да сәйкес валютаға ауысады. Күн/ай батырмасы арқылы жарық немесе қараңғы режимді ауыстыра аласыз."}, {"q": "«Жеке кабинет — Жақында» бөлімінде не болады?", "a": "Жақында мұнда тапсырыстар тарихы, бейненің дайын болу күйін бақылау, сатып алынған курстарға жылдам кіру және арнайы бонустар іске қосылады."}, {"q": "Деректерім қауіпсіз бе және көмек үшін кімге жазамын?", "a": "Деректеріңіз үшінші тұлғаларға берілмейді. Кез келген сұрақ бойынша Telegram арқылы <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> аккаунтына жаза аласыз."}],
 
             step_1_badge: '1-кезең', step_1_title: 'Қандай бейне жасатқыңыз келеді?', step_1_desc: 'Өзіңізге сай бейне бағытын таңдаңыз:',
             step_2_badge: '2-кезең', step_2_title: 'Неше секундтық бейне керек?', step_2_desc: 'Қажетті ұзақтықты таңдаңыз — баға автоматты есептеледі:',
@@ -4017,8 +4109,8 @@
             missing_type: 'бейне түрі', missing_duration: 'бейне ұзақтығы', missing_voice: 'дыбыстау',
             missing_deadline: 'дайындау мерзімі', missing_consent: 'задаток шартына келісім',
             modal_title: 'Тапсырыс дайын!',
-            modal_desc: 'Telegram автоматты ашылмаса, төмендегі батырманы басыңыз немесе мәтінді көшіріп @aiuzbadmin-ге жіберіңіз:',
-            modal_open_tg: 'Telegram-да ашу (@aiuzbadmin)', modal_copy: 'Мәтінді көшіру', modal_close: 'Жабу',
+            modal_desc: 'Telegram автоматты ашылмаса, төмендегі батырманы басыңыз немесе мәтінді көшіріп @aiuzbxadmin-ге жіберіңіз:',
+            modal_open_tg: 'Telegram-да ашу (@aiuzbxadmin)', modal_copy: 'Мәтінді көшіру', modal_close: 'Жабу',
             copied_toast: 'Тапсырыс мәтіні көшірілді!',
             msg_intro: 'Сәлеметсіз бе! Мен AIUZBX арқылы мына бейне қызметін таңдадым:',
             msg_footer: 'Задаток төлеу үшін карта нөмірін жіберіңізші.'
@@ -4046,7 +4138,7 @@
             why_3_t: 'Пешпардохти пурра нест',
             why_3_d: 'Танҳо бо задатоки хурде, ки ба нархи умумӣ дохил мешавад, оғоз мекунед.',
             why_4_t: 'Тамоси мустақим бо админ',
-            why_4_d: 'Ҳар як ҷузъиётро бевосита бо @aiuzbadmin мувофиқа мекунед.',
+            why_4_d: 'Ҳар як ҷузъиётро бевосита бо @aiuzbxadmin мувофиқа мекунед.',
 
             // Course Tab (TG)
             cap_lessons: '20+ дарси амалӣ',
@@ -4066,7 +4158,7 @@
             course_deadline_label: 'То 5 декабр',
             course_lifetime_badge: '∞ Дастрасии якумра • Навсозиҳо ройгон',
             course_buy_btn: 'Харидани курс',
-            course_admin_btn: 'Тамос бо @aiuzbadmin',
+            course_admin_btn: 'Тамос бо @aiuzbxadmin',
             course_lessons_badge: '🎓 20+ Дарси амалӣ',
             course_lessons_title: 'Рӯйхати дарсҳои курс',
             course_lessons_sub: 'Ҳар як дарс кӯтоҳ, фаҳмо ва пурра ба амалия асос ёфтааст — аз сифр то натиҷа.',
@@ -4079,21 +4171,27 @@
             course_faq_title: 'Саволҳои маъмул',
             course_contact_title: 'Барои саволҳо ва муроҷиат',
             course_contact_sub: 'Барои гирифтани маълумоти иловагӣ оид ба курс ба админ нависед:',
-            course_contact_btn: 'Навиштан ба @aiuzbadmin',
+            course_contact_btn: 'Навиштан ба @aiuzbxadmin',
             course_footer_copy: '© 2026 AIUZBX. Ҳамаи ҳуқуқҳо ҳифз шудаанд.',
             reg_title: 'Бақайдгирӣ ба курс',
-            reg_sub: 'Ному насаб ва рақами телефонатонро ворид кунед — сипас ба Telegram-бот мегузаред.',
+            reg_sub: 'Ному насаб ва рақами телефонатонро ворид кунед — сипас равзанаи пардохт кушода мешавад.',
             reg_name_label: 'Ном ва насаб',
             reg_name_placeholder: 'Ном ва насаб',
             reg_phone_label: 'Рақами телефони шумо',
             reg_privacy: 'Мо маълумоти шуморо ба касе ошкор намекунем. Амнияти шумо барои мо муҳим аст!',
-            reg_submit_btn: 'Гузаштан ба Telegram-бот',
+            reg_submit_btn: 'Гузаштан ба пардохт',
             reg_saving_btn: 'Захира мешавад...',
             reg_err_name: 'Лутфан ном ва насаби худро пурра ворид кунед.',
             reg_err_phone: 'Лутфан рақами телефони худро пурра ворид кунед.',
             reg_success_title: 'Маълумот захира шуд!',
-            reg_success_sub: 'Ҳоло худкор ба Telegram-боти мо мегузаред. Агар нагузарад, тугмаро пахш кунед:',
-            reg_open_bot: 'Кушодани Telegram-бот',
+            reg_success_sub: 'Равзанаи пардохт кушода шуд. Барои саволҳо ба @aiuzbxadmin нависед:',
+            reg_open_admin: 'Навиштан ба @aiuzbxadmin',
+            auth_title: 'Бақайдгирӣ',
+            auth_sub: 'Барои ворид шудан ба барнома ному насаб ва рақами телефонатонро ворид кунед — маълумот худкор захира мешавад.',
+            auth_submit_btn: 'Бақайдгирӣ ва воридшавӣ',
+            auth_saved_toast: 'Бақайдгирӣ бомуваффақият анҷом ёфт!',
+            profile_phone: 'Рақами телефон',
+            profile_edit_btn: 'Таҳрири маълумот',
             course_lessons: [
               'Шиносоӣ бо дарсҳои Google ва Gemini',
               'Кори касбӣ бо ChatGPT ва Claude AI',
@@ -4124,10 +4222,10 @@
               { title: 'Ҷамъияти пӯшида ва навсозиҳо', desc: 'Ҳамаи дарсҳои нави ба курс иловашаванда барои шумо ройгон аст.' }
             ],
             course_faqs: [
-              { q: 'Чӣ тавр ба курс номнавис шавам ва пардохт кунам?', a: 'Тугмаи «Харидани курс»-ро пахш карда, ному насаб ва рақами телефонатонро ворид кунед. Сипас ба Telegram-боти мо (@aiuzbx_bot) мегузаред ва чеки пардохтро фиристода, пайванди курсро мегиред.' },
+              { q: 'Чӣ тавр ба курс номнавис шавам ва пардохт кунам?', a: 'Тугмаи «Харидани курс»-ро пахш карда, ному насаб ва рақами телефонатонро тасдиқ кунед. Равзанаи пардохт кушода мешавад — чекро ба <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> фиристода, пайванди курсро мегиред.' },
               { q: 'Барои омӯзиш компютер ҳатмист?', a: 'Не, ҳамаи дарсҳоро бо смартфони оддӣ низ омӯхта, дар амал татбиқ кардан мумкин аст. Агар компютер дошта бошед, боз ҳам қулайтар мешавад.' },
               { q: 'Дарсҳо то кай кушода мемонанд?', a: 'Як бор пардохт мекунед — ба курс дастрасии якумра мегиред ва ҳамаи дарсҳои нави оянда барои шумо ройгон мемонанд.' },
-              { q: 'Агар саволҳои иловагӣ дошта бошам, ба кӣ муроҷиат кунам?', a: 'Барои ҳама гуна саволҳо метавонед дар Telegram ба аккаунти <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> нависед.' }
+              { q: 'Агар саволҳои иловагӣ дошта бошам, ба кӣ муроҷиат кунам?', a: 'Барои ҳама гуна саволҳо метавонед дар Telegram ба аккаунти <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> нависед.' }
             ],
 
             profile_soon: 'Ба зудӣ',
@@ -4161,12 +4259,12 @@
             tools_count_100: '100 то',
             tools_count_50: '50 то',
             tools_count_25: '25 то',
-            contact_admin: 'Тамос бо админ (@aiuzbadmin)',
+            contact_admin: 'Тамос бо админ (@aiuzbxadmin)',
             profile_lang: 'Забон ва асъор', profile_theme: 'Реҷаи намоиш', profile_status: 'Кабинети шахсӣ',
             theme_light: 'Реҷаи равшан', theme_dark: 'Реҷаи шабона', guest_name: 'Меҳмони AIUZBX',
             profile_faq_badge: "❓ FAQ дар бораи профил",
             profile_faq_title: "Саволҳо оид ба профил",
-            profile_faqs: [{"q": "Маълумоти профили ман аз куҷо гирифта мешавад?", "a": "Ном, username ва акси профили шумо худкор аз ҳисоби Telegram-и шумо гирифта мешавад. Бақайдгирии иловагӣ ё парол лозим нест."}, {"q": "Забон, асъор ва реҷаи шабонаро чӣ тавр иваз кунам?", "a": "Аз тугмаи забон дар кунҷи болои рост яке аз 7 забонро интихоб кунед — нархҳо низ ба асъори мувофиқ табдил меёбанд. Тугмаи офтоб/моҳ реҷаи равшан ва шабонаро иваз мекунад."}, {"q": "Дар бахши «Кабинети шахсӣ — Ба зудӣ» чӣ хоҳад буд?", "a": "Ба зудӣ дар ин ҷо таърихи фармоишҳо, пайгирии ҳолати омодашавии видео, дастрасии зуд ба курсҳои харидашуда ва бонусҳо фаъол мешаванд."}, {"q": "Оё маълумоти ман амн аст ва барои кӯмак ба кӣ нависам?", "a": "Маълумоти шумо ба шахсони сеюм дода намешавад. Барои ҳама гуна саволҳо дар Telegram ба <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> муроҷиат кунед."}],
+            profile_faqs: [{"q": "Маълумоти профили ман аз куҷо гирифта мешавад?", "a": "Ному насаб ва рақами телефони шумо ҳангоми бақайдгирӣ дар барнома худкор захира мешавад. Ҳар вақт метавонед тавассути «Таҳрири маълумот» нав кунед."}, {"q": "Забон, асъор ва реҷаи шабонаро чӣ тавр иваз кунам?", "a": "Аз тугмаи забон дар кунҷи болои рост яке аз 7 забонро интихоб кунед — нархҳо низ ба асъори мувофиқ табдил меёбанд. Тугмаи офтоб/моҳ реҷаи равшан ва шабонаро иваз мекунад."}, {"q": "Дар бахши «Кабинети шахсӣ — Ба зудӣ» чӣ хоҳад буд?", "a": "Ба зудӣ дар ин ҷо таърихи фармоишҳо, пайгирии ҳолати омодашавии видео, дастрасии зуд ба курсҳои харидашуда ва бонусҳо фаъол мешаванд."}, {"q": "Оё маълумоти ман амн аст ва барои кӯмак ба кӣ нависам?", "a": "Маълумоти шумо ба шахсони сеюм дода намешавад. Барои ҳама гуна саволҳо дар Telegram ба <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> муроҷиат кунед."}],
 
             step_1_badge: 'Қадами 1', step_1_title: 'Кадом намуди видео мехоҳед?', step_1_desc: 'Самти мувофиқи видеоро интихоб кунед:',
             step_2_badge: 'Қадами 2', step_2_title: 'Видео чанд сония бошад?', step_2_desc: 'Давомнокиро интихоб кунед — нарх худкор ҳисоб мешавад:',
@@ -4206,8 +4304,8 @@
             missing_type: 'навъи видео', missing_duration: 'давомнокии видео', missing_voice: 'овоздиҳӣ',
             missing_deadline: 'муҳлати омодашавӣ', missing_consent: 'розигӣ ба шарти задаток',
             modal_title: 'Фармоиш тайёр аст!',
-            modal_desc: 'Агар Telegram худкор кушода нашавад, тугмаи поёнро пахш кунед ё матнро нусхабардорӣ карда ба @aiuzbadmin фиристед:',
-            modal_open_tg: 'Кушодан дар Telegram (@aiuzbadmin)', modal_copy: 'Нусхабардории матн', modal_close: 'Пӯшидан',
+            modal_desc: 'Агар Telegram худкор кушода нашавад, тугмаи поёнро пахш кунед ё матнро нусхабардорӣ карда ба @aiuzbxadmin фиристед:',
+            modal_open_tg: 'Кушодан дар Telegram (@aiuzbxadmin)', modal_copy: 'Нусхабардории матн', modal_close: 'Пӯшидан',
             copied_toast: 'Матни фармоиш нусхабардорӣ шуд!',
             msg_intro: 'Ассалому алайкум! Ман тариқи AIUZBX ин хизматрасонии видеоро интихоб кардам:',
             msg_footer: 'Лутфан рақами кортро барои пардохти задаток фиристед.'
@@ -4235,7 +4333,7 @@
             why_3_t: 'No full upfront payment',
             why_3_d: 'Start with a small deposit included in the total price; pay the rest only when your video is ready.',
             why_4_t: 'Direct admin support',
-            why_4_d: 'Coordinate every detail directly with @aiuzbadmin so the final video matches your vision.',
+            why_4_d: 'Coordinate every detail directly with @aiuzbxadmin so the final video matches your vision.',
 
             // Course Tab (EN)
             cap_lessons: '20+ practical lessons',
@@ -4255,7 +4353,7 @@
             course_deadline_label: 'Until Dec 5',
             course_lifetime_badge: '∞ Lifetime access • Free updates',
             course_buy_btn: 'Buy Course',
-            course_admin_btn: 'Contact @aiuzbadmin',
+            course_admin_btn: 'Contact @aiuzbxadmin',
             course_lessons_badge: '🎓 20+ Practical Lessons',
             course_lessons_title: 'Course Curriculum',
             course_lessons_sub: 'Every lesson is concise, clear, and 100% hands-on — from zero to real results.',
@@ -4268,21 +4366,27 @@
             course_faq_title: 'Frequently Asked Questions',
             course_contact_title: 'Questions & Support',
             course_contact_sub: 'Message our admin for any additional details about the course:',
-            course_contact_btn: 'Message @aiuzbadmin',
+            course_contact_btn: 'Message @aiuzbxadmin',
             course_footer_copy: '© 2026 AIUZBX. All rights reserved.',
             reg_title: 'Course Registration',
-            reg_sub: 'Enter your full name and phone number — then continue to our Telegram bot.',
+            reg_sub: 'Enter your full name and phone number — then the official payment window opens.',
             reg_name_label: 'Full Name',
             reg_name_placeholder: 'Full Name',
             reg_phone_label: 'Phone Number',
             reg_privacy: 'We never share your data with anyone. Your privacy and security matter to us!',
-            reg_submit_btn: 'Continue to Telegram Bot',
+            reg_submit_btn: 'Continue to Payment',
             reg_saving_btn: 'Saving...',
             reg_err_name: 'Please enter your full name (at least 3 characters).',
             reg_err_phone: 'Please enter a valid phone number.',
             reg_success_title: 'Details Saved!',
-            reg_success_sub: 'Redirecting you to our Telegram bot now. If it does not open automatically, tap below:',
-            reg_open_bot: 'Open Telegram Bot',
+            reg_success_sub: 'The payment screen is open. Message @aiuzbxadmin if you have any questions:',
+            reg_open_admin: 'Message @aiuzbxadmin',
+            auth_title: 'Registration',
+            auth_sub: 'Enter your full name and phone number to enter the app — your details will be saved automatically.',
+            auth_submit_btn: 'Register & Continue',
+            auth_saved_toast: 'Registration completed successfully!',
+            profile_phone: 'Phone Number',
+            profile_edit_btn: 'Edit Details',
             course_lessons: [
               'Introduction to Google & Gemini tutorials',
               'Working professionally with ChatGPT & Claude AI',
@@ -4313,10 +4417,10 @@
               { title: 'Private Community & Updates', desc: 'Every new lesson added to the course is free for you forever.' }
             ],
             course_faqs: [
-              { q: 'How do I register and pay for the course?', a: 'Tap "Buy Course", enter your name and phone number, and you will be redirected to our Telegram bot (@aiuzbx_bot) to send your receipt and receive instant course access.' },
+              { q: 'How do I register and pay for the course?', a: 'Tap "Buy Course", confirm your name and phone number, and the payment screen will open. Send your receipt directly to <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> to receive your course access link.' },
               { q: 'Do I need a computer to take the course?', a: 'No, you can follow and apply every lesson right from your smartphone. Having a computer is a nice bonus, not a requirement.' },
               { q: 'How long will I have access to the lessons?', a: 'You pay once and get lifetime access — plus all future course updates and new lessons are included for free.' },
-              { q: 'Who can I contact if I have more questions?', a: 'Feel free to message <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> directly on Telegram.' }
+              { q: 'Who can I contact if I have more questions?', a: 'Feel free to message <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> directly on Telegram.' }
             ],
 
             profile_soon: 'Coming Soon',
@@ -4350,12 +4454,12 @@
             tools_count_100: '100',
             tools_count_50: '50',
             tools_count_25: '25',
-            contact_admin: 'Contact Admin (@aiuzbadmin)',
+            contact_admin: 'Contact Admin (@aiuzbxadmin)',
             profile_lang: 'Language & Currency', profile_theme: 'Appearance', profile_status: 'Personal Area',
             theme_light: 'Light Mode', theme_dark: 'Dark Mode', guest_name: 'AIUZBX Guest',
             profile_faq_badge: "❓ Profile FAQ",
             profile_faq_title: "Questions About Your Profile",
-            profile_faqs: [{"q": "Where does my profile information come from?", "a": "Your name, username, and profile photo are loaded automatically from your Telegram account. No separate sign-up or password is needed."}, {"q": "How do I change the language, currency, or theme?", "a": "Tap the language button in the top-right corner to switch between 7 languages — all prices automatically convert to the matching currency. Use the sun/moon button to toggle Light or Dark mode; your choice is saved automatically."}, {"q": "What is coming to “Personal Area — Coming Soon”?", "a": "Soon you will be able to view your order history, track video production status, access purchased courses quickly, and unlock member bonuses right here."}, {"q": "Is my data safe and who can I contact for help?", "a": "Your information is never shared with third parties. For any questions about your profile or orders, message <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> on Telegram."}],
+            profile_faqs: [{"q": "Where does my profile information come from?", "a": "Your full name and phone number are saved automatically when you register upon opening the app. You can update them anytime using Edit Details."}, {"q": "How do I change the language, currency, or theme?", "a": "Tap the language button in the top-right corner to switch between 7 languages — all prices automatically convert to the matching currency. Use the sun/moon button to toggle Light or Dark mode; your choice is saved automatically."}, {"q": "What is coming to “Personal Area — Coming Soon”?", "a": "Soon you will be able to view your order history, track video production status, access purchased courses quickly, and unlock member bonuses right here."}, {"q": "Is my data safe and who can I contact for help?", "a": "Your information is never shared with third parties. For any questions about your profile or orders, message <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> on Telegram."}],
 
             step_1_badge: 'Step 1', step_1_title: 'What type of video do you want?', step_1_desc: 'Choose the video style that fits your idea:',
             step_2_badge: 'Step 2', step_2_title: 'Select video duration', step_2_desc: 'Pick the length you need — pricing updates automatically:',
@@ -4395,8 +4499,8 @@
             missing_type: 'video type', missing_duration: 'video duration', missing_voice: 'voiceover option',
             missing_deadline: 'turnaround time', missing_consent: 'deposit agreement',
             modal_title: 'Order Ready!',
-            modal_desc: 'If Telegram did not open automatically, tap below or copy the message to send to @aiuzbadmin:',
-            modal_open_tg: 'Open in Telegram (@aiuzbadmin)', modal_copy: 'Copy Message', modal_close: 'Close',
+            modal_desc: 'If Telegram did not open automatically, tap below or copy the message to send to @aiuzbxadmin:',
+            modal_open_tg: 'Open in Telegram (@aiuzbxadmin)', modal_copy: 'Copy Message', modal_close: 'Close',
             copied_toast: 'Order message copied!',
             msg_intro: 'Hello! I selected the following video service via AIUZBX:',
             msg_footer: 'Please send me your card number for the deposit payment.'
@@ -4424,7 +4528,7 @@
             why_3_t: 'Толук алдын ала төлөм жок',
             why_3_d: 'Жалпы баанын ичине кирген задаток менен баштайсыз, калганын даяр болгондо төлөйсүз.',
             why_4_t: 'Админ менен түз байланыш',
-            why_4_d: 'Ар бир деталды @aiuzbadmin менен түз макулдашасыз.',
+            why_4_d: 'Ар бир деталды @aiuzbxadmin менен түз макулдашасыз.',
 
             // Course Tab (KY)
             cap_lessons: '20+ практикалык сабак',
@@ -4444,7 +4548,7 @@
             course_deadline_label: '5-декабрга чейин',
             course_lifetime_badge: '∞ Өмүр бою жеткиликтүү • Жаңылануулар акысыз',
             course_buy_btn: 'Курсту сатып алуу',
-            course_admin_btn: '@aiuzbadmin менен байланышуу',
+            course_admin_btn: '@aiuzbxadmin менен байланышуу',
             course_lessons_badge: '🎓 20+ Практикалык сабак',
             course_lessons_title: 'Курс сабактарынын тизмеси',
             course_lessons_sub: 'Ар бир сабак кыска, түшүнүктүү жана толук практикага негизделген — 0дөн жыйынтыкка чейин.',
@@ -4457,21 +4561,27 @@
             course_faq_title: 'Көп берилүүчү суроолор',
             course_contact_title: 'Суроолор жана кайрылуулар үчүн',
             course_contact_sub: 'Курс боюнча кошумча маалымат алуу үчүн админге жазыңыз:',
-            course_contact_btn: '@aiuzbadmin ге жазуу',
+            course_contact_btn: '@aiuzbxadmin ге жазуу',
             course_footer_copy: '© 2026 AIUZBX. Бардык укуктар корголгон.',
             reg_title: 'Курска катталуу',
-            reg_sub: 'Аты-жөнүңүздү жана телефон номериңизди киргизиңиз — андан соң Telegram ботко өтөсүз.',
+            reg_sub: 'Аты-жөнүңүздү жана телефон номериңизди киргизиңиз — андан соң расмий төлөм терезеси ачылат.',
             reg_name_label: 'Аты-жөнү',
             reg_name_placeholder: 'Аты-жөнү',
             reg_phone_label: 'Телефон номериңиз',
             reg_privacy: 'Биз сиздин маалыматтарыңызды эч кимге ачыктабайбыз. Сиздин коопсуздугуңуз биз үчүн маанилүү!',
-            reg_submit_btn: 'Telegram ботко өтүү',
+            reg_submit_btn: 'Төлөм терезесине өтүү',
             reg_saving_btn: 'Сакталууда...',
             reg_err_name: 'Аты-жөнүңүздү толук киргизиңиз.',
             reg_err_phone: 'Телефон номериңизди толук киргизиңиз.',
             reg_success_title: 'Маалыматтар сакталды!',
-            reg_success_sub: 'Азыр автоматтык түрдө Telegram ботубузга өтөсүз. Эгер өтпөсө, баскычты басыңыз:',
-            reg_open_bot: 'Telegram ботту ачуу',
+            reg_success_sub: 'Төлөм терезеси ачылды. Суроолоруңуз болсо @aiuzbxadmin ге жазыңыз:',
+            reg_open_admin: '@aiuzbxadmin ге жазуу',
+            auth_title: 'Катталуу',
+            auth_sub: 'Тиркемеге кирүү үчүн аты-жөнүңүздү жана телефон номериңизди киргизиңиз — маалыматтарыңыз автоматтык сакталат.',
+            auth_submit_btn: 'Катталуу жана кирүү',
+            auth_saved_toast: 'Катталуу ийгиликтүү аяктады!',
+            profile_phone: 'Телефон номери',
+            profile_edit_btn: 'Маалыматты түзөтүү',
             course_lessons: [
               'Google жана Gemini сабактары менен таанышуу',
               'ChatGPT жана Claude AI менен кесипкөй иштөө',
@@ -4502,10 +4612,10 @@
               { title: 'Жабык коомчулук жана жаңылануулар', desc: 'Курска кошулуучу бардык жаңы сабактар сиз үчүн акысыз.' }
             ],
             course_faqs: [
-              { q: 'Курска кантип катталып, төлөм жүргүзөм?', a: '«Курсту сатып алуу» баскычын басып, аты-жөнүңүздү жана телефон номериңизди киргизиңиз. Андан соң Telegram ботубузга (@aiuzbx_bot) өтүп, чекти жөнөтүп, курска кирүү шилтемесин аласыз.' },
+              { q: 'Курска кантип катталып, төлөм жүргүзөм?', a: '«Курсту сатып алуу» баскычын басып, аты-жөнүңүздү жана телефон номериңизди ырастаңыз. Төлөм терезеси ачылат — чекти <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> ге жөнөтүп, курска кирүү шилтемесин аласыз.' },
               { q: 'Окуу үчүн компьютер шартпы?', a: 'Жок, бардык сабактарды жөнөкөй смартфон аркылуу да үйрөнүп, колдоно аласыз. Компьютериңиз болсо, андан да ыңгайлуу.' },
               { q: 'Сабактар качанга чейин ачык турат?', a: 'Бир жолу төлөйсүз — курска өмүр бою кирүү укугуна ээ болосуз жана келечектеги бардык жаңы сабактар акысыз болот.' },
-              { q: 'Кошумча суроолорум болсо кимге кайрылам?', a: 'Бардык суроолор боюнча Telegram аркылуу <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> аккаунтуна жазсаңыз болот.' }
+              { q: 'Кошумча суроолорум болсо кимге кайрылам?', a: 'Бардык суроолор боюнча Telegram аркылуу <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> аккаунтуна жазсаңыз болот.' }
             ],
 
             profile_soon: 'Жакында',
@@ -4539,12 +4649,12 @@
             tools_count_100: '100 даана',
             tools_count_50: '50 даана',
             tools_count_25: '25 даана',
-            contact_admin: 'Админ менен байланышуу (@aiuzbadmin)',
+            contact_admin: 'Админ менен байланышуу (@aiuzbxadmin)',
             profile_lang: 'Тил жана валюта', profile_theme: 'Көрүнүш режими', profile_status: 'Жеке кабинет',
             theme_light: 'Жарык режим', theme_dark: 'Караңгы режим', guest_name: 'AIUZBX Конок',
             profile_faq_badge: "❓ Профиль боюнча FAQ",
             profile_faq_title: "Профиль тууралуу суроолор",
-            profile_faqs: [{"q": "Профиль маалыматтарым кайдан алынат?", "a": "Атыңыз, username жана профиль сүрөтүңүз түздөн-түз Telegram аккаунтуңуздан автоматтык алынат. Кошумча каттоо же сырсөз талап кылынбайт."}, {"q": "Тилди, валютаны жана караңгы режимди кантип өзгөртөм?", "a": "Жогорку оң бурчтагы тил баскычы аркылуу 7 тилдин бирин тандасаңыз, баалар да тиешелүү валютага өтөт. Күн/ай баскычы аркылуу жарык же караңгы режимди алмаштыра аласыз."}, {"q": "«Жеке кабинет — Жакында» бөлүмүндө эмнелер болот?", "a": "Жакында бул жерде буйрутмалар тарыхы, видеонун даярдалуу абалын көзөмөлдөө, сатып алынган курстарга тез кирүү жана атайын бонустар ишке кирет."}, {"q": "Маалыматтарым коопсузбу жана жардам үчүн кимге жазам?", "a": "Маалыматтарыңыз үчүнчү жактарга берилбейт. Бардык суроолор боюнча Telegram аркылуу <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> аккаунтуна жаза аласыз."}],
+            profile_faqs: [{"q": "Профиль маалыматтарым кайдан алынат?", "a": "Аты-жөнүңүз жана телефон номериңиз тиркемеге катталганда автоматтык сакталат. Каалаган убакта «Маалыматты түзөтүү» аркылуу жаңырта аласыз."}, {"q": "Тилди, валютаны жана караңгы режимди кантип өзгөртөм?", "a": "Жогорку оң бурчтагы тил баскычы аркылуу 7 тилдин бирин тандасаңыз, баалар да тиешелүү валютага өтөт. Күн/ай баскычы аркылуу жарык же караңгы режимди алмаштыра аласыз."}, {"q": "«Жеке кабинет — Жакында» бөлүмүндө эмнелер болот?", "a": "Жакында бул жерде буйрутмалар тарыхы, видеонун даярдалуу абалын көзөмөлдөө, сатып алынган курстарга тез кирүү жана атайын бонустар ишке кирет."}, {"q": "Маалыматтарым коопсузбу жана жардам үчүн кимге жазам?", "a": "Маалыматтарыңыз үчүнчү жактарга берилбейт. Бардык суроолор боюнча Telegram аркылуу <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> аккаунтуна жаза аласыз."}],
 
             step_1_badge: '1-кадам', step_1_title: 'Кандай видео жасаткыңыз келет?', step_1_desc: 'Өзүңүзгө ылайыктуу видео түрүн тандаңыз:',
             step_2_badge: '2-кадам', step_2_title: 'Видеонун узактыгы канча болсун?', step_2_desc: 'Керектүү убакытты тандаңыз — баалар автоматтык эсептелет:',
@@ -4584,8 +4694,8 @@
             missing_type: 'видео түрү', missing_duration: 'видео узактыгы', missing_voice: 'үн коштоо',
             missing_deadline: 'даярдоо мөөнөтү', missing_consent: 'задаток шартына макулдук',
             modal_title: 'Буйрутма даяр!',
-            modal_desc: 'Telegram автоматтык ачылбаса, төмөнкү баскычты басыңыз же текстти көчүрүп @aiuzbadmin’ге жөнөтүңүз:',
-            modal_open_tg: 'Telegram’да ачуу (@aiuzbadmin)', modal_copy: 'Текстти көчүрүү', modal_close: 'Жабуу',
+            modal_desc: 'Telegram автоматтык ачылбаса, төмөнкү баскычты басыңыз же текстти көчүрүп @aiuzbxadmin’ге жөнөтүңүз:',
+            modal_open_tg: 'Telegram’да ачуу (@aiuzbxadmin)', modal_copy: 'Текстти көчүрүү', modal_close: 'Жабуу',
             copied_toast: 'Буйрутма тексти көчүрүлдү!',
             msg_intro: 'Саламатсызбы! Мен AIUZBX аркылуу төмөнкү видео кызматын тандадым:',
             msg_footer: 'Задаток төлөө үчүн карта номерин бериңизчи.'
@@ -4613,7 +4723,7 @@
             why_3_t: 'Doly öňünden töleg ýok',
             why_3_d: 'Diňe umumy baha girýän zaklad bilen başlaýarsyňyz, galanyny wideo taýýar bolanda töleýärsiňiz.',
             why_4_t: 'Admin bilen göni aragatnaşyk',
-            why_4_d: 'Her bir jikme-jikligi @aiuzbadmin bilen şahsy ylalaşýarsyňyz.',
+            why_4_d: 'Her bir jikme-jikligi @aiuzbxadmin bilen şahsy ylalaşýarsyňyz.',
 
             // Course Tab (TK)
             cap_lessons: '20+ amaly sapak',
@@ -4633,7 +4743,7 @@
             course_deadline_label: '5-nji dekabra çenli',
             course_lifetime_badge: '∞ Ömürlik giriş • Täzelikler mugt',
             course_buy_btn: 'Kursy satyn almak',
-            course_admin_btn: '@aiuzbadmin bilen habarlaşmak',
+            course_admin_btn: '@aiuzbxadmin bilen habarlaşmak',
             course_lessons_badge: '🎓 20+ Amaly sapaklar',
             course_lessons_title: 'Kurs sapaklarynyň sanawy',
             course_lessons_sub: 'Her bir sapak gysga, düşnükli we doly amalyýete esaslanandyr — 0-dan netijä çenli.',
@@ -4646,21 +4756,27 @@
             course_faq_title: 'Köp berilýän soraglar',
             course_contact_title: 'Soraglar we ýüz tutmak üçin',
             course_contact_sub: 'Kurs boýunça goşmaça maglumat almak üçin admine ýazyň:',
-            course_contact_btn: '@aiuzbadmin ýazmak',
+            course_contact_btn: '@aiuzbxadmin ýazmak',
             course_footer_copy: '© 2026 AIUZBX. Ähli hukuklar goralan.',
             reg_title: 'Kursa ýazylmak',
-            reg_sub: 'Adyňyzy we telefon belgiňizi giriziň — soňra Telegram bota geçersiňiz.',
+            reg_sub: 'Adyňyzy we telefon belgiňizi giriziň — soňra resmi töleg penjiresi açylar.',
             reg_name_label: 'Ady we familiýasy',
             reg_name_placeholder: 'Ady we familiýasy',
             reg_phone_label: 'Telefon belgiňiz',
             reg_privacy: 'Biz siziň maglumatlaryňyzy hiç kime aýan etmeýäris. Siziň howpsuzlygyňyz biziň üçin möhüm!',
-            reg_submit_btn: 'Telegram bota geçmek',
+            reg_submit_btn: 'Töleg penjiresine geçmek',
             reg_saving_btn: 'Ýatda saklanýar...',
             reg_err_name: 'Adyňyzy we familiýaňyzy doly giriziň.',
             reg_err_phone: 'Telefon belgiňizi doly giriziň.',
             reg_success_title: 'Maglumatlar ýatda saklandy!',
-            reg_success_sub: 'Häzir awtomatik Telegram botumyza geçersiňiz. Geçmese, düwmä basyň:',
-            reg_open_bot: 'Telegram boty açmak',
+            reg_success_sub: 'Töleg penjiresi açyldy. Soraglaryňyz bolsa @aiuzbxadmin ýazyň:',
+            reg_open_admin: '@aiuzbxadmin ýazmak',
+            auth_title: 'Hasaba alynmak',
+            auth_sub: 'Goşunda girmek üçin adyňyzy we telefon belgiňizi giriziň — maglumatlaryňyz awtomatik ýatda saklanar.',
+            auth_submit_btn: 'Hasaba alynmak we girmek',
+            auth_saved_toast: 'Hasaba alyş üstünlikli tamamlandy!',
+            profile_phone: 'Telefon belgisi',
+            profile_edit_btn: 'Maglumatlary üýtgetmek',
             course_lessons: [
               'Google we Gemini sapaklary bilen tanyşlyk',
               'ChatGPT we Claude AI bilen hünärmen işlemek',
@@ -4691,10 +4807,10 @@
               { title: 'Ýapyk jemgyýet we täzelikler', desc: 'Kursa goşulýan ähli täze sapaklar siziň üçin mugt.' }
             ],
             course_faqs: [
-              { q: 'Kursa nähili ýazylmaly we töleg etmeli?', a: '«Kursy satyn almak» düwmesine basyp, adyňyzy we telefon belgiňizi giriziň. Soňra Telegram botumyza (@aiuzbx_bot) geçip, töleg çekini iberip, kursa giriş baglanyşygyny alarsyňyz.' },
+              { q: 'Kursa nähili ýazylmaly we töleg etmeli?', a: '«Kursy satyn almak» düwmesine basyp, adyňyzy we telefon belgiňizi tassyklaň. Töleg penjiresi açylar — çeki <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> hasabyna iberip, kursa giriş baglanyşygyny alarsyňyz.' },
               { q: 'Okamak üçin kompýuter hökmanmy?', a: 'Ýok, ähli sapaklary ýönekeý smartfon arkaly hem öwrenip, amalda ulanyp bilersiňiz. Kompýuteriňiz bolsa, has amatly bolar.' },
               { q: 'Sapaklar haçana çenli açyk durar?', a: 'Bir gezek töleýärsiňiz — kursa ömürlik giriş hukugyny alýarsyňyz we geljekdäki ähli täze sapaklar siziň üçin mugt bolar.' },
-              { q: 'Goşmaça soraglarym bolsa kime ýüz tutmaly?', a: 'Islendik soraglar boýunça Telegram arkaly <a href="https://t.me/aiuzbadmin" target="_blank" rel="noopener noreferrer">@aiuzbadmin</a> hasabyna ýazyp bilersiňiz.' }
+              { q: 'Goşmaça soraglarym bolsa kime ýüz tutmaly?', a: 'Islendik soraglar boýunça Telegram arkaly <a href="https://t.me/aiuzbxadmin" target="_blank" rel="noopener noreferrer">@aiuzbxadmin</a> hasabyna ýazyp bilersiňiz.' }
             ],
 
             profile_soon: 'Ýakynda',
@@ -4728,12 +4844,12 @@
             tools_count_100: '100 sany',
             tools_count_50: '50 sany',
             tools_count_25: '25 sany',
-            contact_admin: 'Admin bilen habarlaşmak (@aiuzbadmin)',
+            contact_admin: 'Admin bilen habarlaşmak (@aiuzbxadmin)',
             profile_lang: 'Dil we walýuta', profile_theme: 'Görnüş düzgüni', profile_status: 'Şahsy kabinet',
             theme_light: 'Ýagty düzgün', theme_dark: 'Garaňky düzgün', guest_name: 'AIUZBX Myhman',
             profile_faq_badge: "❓ Profil barada FAQ",
             profile_faq_title: "Profil boýunça soraglar",
-            profile_faqs: [{"q": "Profil maglumatlarym nireden alynýar?", "a": "Adyňyz, username we profil suratyňyz göni Telegram hasabyňyzdan awtomatik alynýar. Goşmaça hasaba alyş ýa-da parol gerek däl."}, {"q": "Dili, walýutany we garaňky düzgüni nähili üýtgedip bilerin?", "a": "Ýokarky sag burçdaky dil düwmesi arkaly 7 dilden birini saýlasaňyz, bahalar hem degişli walýuta geçýär. Gün/aý düwmesi bilen ýagty ýa-da garaňky düzgüni saýlap bilersiňiz."}, {"q": "«Şahsy kabinet — Ýakynda» bölüminde nämeler bolar?", "a": "Ýakynda bu ýerde sargytlaryň taryhy, wideonyň taýýarlyk ýagdaýyny yzarlamak, satyn alnan kurslara çalt girmek we ýörite bonuslar açylar."}, {"q": "Maglumatlarym howpsuzmy we kömek üçin kime ýazmaly?", "a": "Maglumatlaryňyz üçünji taraplara berilmeýär. Islendik sorag boýunça Telegram arkaly <a href=\"https://t.me/aiuzbadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbadmin</a> hasabyna ýazyp bilersiňiz."}],
+            profile_faqs: [{"q": "Profil maglumatlarym nireden alynýar?", "a": "Adyňyz we telefon belgiňiz goşunda hasaba alnanyňyzda awtomatik ýatda saklanýar. Islendik wagt «Maglumatlary üýtgetmek» arkaly täzeläp bilersiňiz."}, {"q": "Dili, walýutany we garaňky düzgüni nähili üýtgedip bilerin?", "a": "Ýokarky sag burçdaky dil düwmesi arkaly 7 dilden birini saýlasaňyz, bahalar hem degişli walýuta geçýär. Gün/aý düwmesi bilen ýagty ýa-da garaňky düzgüni saýlap bilersiňiz."}, {"q": "«Şahsy kabinet — Ýakynda» bölüminde nämeler bolar?", "a": "Ýakynda bu ýerde sargytlaryň taryhy, wideonyň taýýarlyk ýagdaýyny yzarlamak, satyn alnan kurslara çalt girmek we ýörite bonuslar açylar."}, {"q": "Maglumatlarym howpsuzmy we kömek üçin kime ýazmaly?", "a": "Maglumatlaryňyz üçünji taraplara berilmeýär. Islendik sorag boýunça Telegram arkaly <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> hasabyna ýazyp bilersiňiz."}],
 
             step_1_badge: '1-nji ädim', step_1_title: 'Nähili wideo ýasatmak isleýärsiňiz?', step_1_desc: 'Özüňize laýyk wideo görnüşini saýlaň:',
             step_2_badge: '2-nji ädim', step_2_title: 'Wideonyň dowamlylygy näçe bolsun?', step_2_desc: 'Gerekli wagty saýlaň — bahalar awtomatik hasaplanýar:',
@@ -4773,8 +4889,8 @@
             missing_type: 'wideo görnüşi', missing_duration: 'wideo dowamlylygy', missing_voice: 'seslendirme',
             missing_deadline: 'taýýarlamak möhleti', missing_consent: 'zaklad şertine razylyk',
             modal_title: 'Sargyt taýýar!',
-            modal_desc: 'Telegram awtomatik açylmasa, aşakdaky düwmä basyň ýa-da ýazgyny göçürip @aiuzbadmin-e iberiň:',
-            modal_open_tg: 'Telegramda açmak (@aiuzbadmin)', modal_copy: 'Ýazgyny göçürmek', modal_close: 'Ýapmak',
+            modal_desc: 'Telegram awtomatik açylmasa, aşakdaky düwmä basyň ýa-da ýazgyny göçürip @aiuzbxadmin-e iberiň:',
+            modal_open_tg: 'Telegramda açmak (@aiuzbxadmin)', modal_copy: 'Ýazgyny göçürmek', modal_close: 'Ýapmak',
             copied_toast: 'Sargyt ýazgysy göçürildi!',
             msg_intro: 'Salam! Men AIUZBX arkaly aşakdaky wideo hyzmatyny saýladym:',
             msg_footer: 'Zaklad tölemek üçin kart belgiňizi iberäýiň.'
@@ -5000,6 +5116,7 @@
           closeLangDropdown();
           closeOrderModal();
           closeCourseRegisterModal();
+          if (getSavedUserProfile()) closeAuthModal();
         }
       });
 
@@ -5011,6 +5128,149 @@
       /* ========================================================================
          6. TAB 1 — KURSLAR (FULL AIUZBX MINI KURS LOGIC & RENDERER)
          ======================================================================== */
+      const USER_PROFILE_KEY = 'aiuzbx_user_profile';
+
+      function getSavedUserProfile() {
+        try {
+          const raw = storage.get(USER_PROFILE_KEY, '');
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.name && parsed.phone) return parsed;
+          return null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveUserProfile(name, phone) {
+        const profile = { name, phone, registeredAt: new Date().toISOString() };
+        storage.set(USER_PROFILE_KEY, JSON.stringify(profile));
+        return profile;
+      }
+
+      function formatPhoneInputValue(raw) {
+        if (state.lang === 'uz' || raw.startsWith('+998') || raw.startsWith('998')) {
+          let digits = raw.replace(/\D/g, '');
+          if (digits.startsWith('998')) digits = digits.slice(3);
+          digits = digits.slice(0, 9);
+          let formatted = '+998';
+          if (digits.length > 0) formatted += ' ' + digits.slice(0, 2);
+          if (digits.length > 2) formatted += ' ' + digits.slice(2, 5);
+          if (digits.length > 5) formatted += ' ' + digits.slice(5, 7);
+          if (digits.length > 7) formatted += ' ' + digits.slice(7, 9);
+          if (digits.length === 0) formatted = '+998 ';
+          return formatted;
+        }
+        return raw.replace(/[^+0-9\s()-]/g, '').slice(0, 22);
+      }
+
+      function validateNameAndPhone(nameRaw, phoneRaw) {
+        const t = LANGUAGES[state.lang].t;
+        const name = nameRaw.trim();
+        const digitsOnly = phoneRaw.replace(/\D/g, '');
+        const uzLocalDigits = digitsOnly.startsWith('998') ? digitsOnly.slice(3) : digitsOnly;
+        if (name.length < 3) return { ok: false, field: 'name', error: t.reg_err_name };
+        const isPhoneValid = (state.lang === 'uz' || digitsOnly.startsWith('998'))
+          ? uzLocalDigits.length === 9
+          : digitsOnly.length >= 9;
+        if (!isPhoneValid) return { ok: false, field: 'phone', error: t.reg_err_phone };
+        return {
+          ok: true,
+          cleanName: name.replace(/[<>]/g, '').slice(0, 120),
+          cleanPhone: phoneRaw.trim().replace(/[^+0-9\s()-]/g, '').slice(0, 25)
+        };
+      }
+
+      async function sendToGoogleSheets(cleanName, cleanPhone) {
+        if (!GOOGLE_SHEETS_URL || !GOOGLE_SHEETS_URL.startsWith('https://script.google.com/')) return;
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 7000);
+        try {
+          await fetch(GOOGLE_SHEETS_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            signal: controller.signal,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              name: cleanName,
+              phone: cleanPhone,
+              date: new Date().toLocaleString('uz-UZ')
+            })
+          });
+        } catch (_) {
+          // Continue gracefully even if offline/blocked
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      }
+
+      /* App-Entry Registration Modal Logic */
+      const authModal = document.getElementById('app-auth-modal');
+      const authForm = document.getElementById('app-auth-form');
+      const authFullName = document.getElementById('auth-fullname');
+      const authPhone = document.getElementById('auth-phone');
+      const authError = document.getElementById('auth-error');
+      const authSubmitBtn = document.getElementById('auth-submit-btn');
+      const authSubmitText = document.getElementById('auth-submit-text');
+      const authCloseBtn = document.getElementById('auth-close-btn');
+
+      function openAuthModal(allowClose = false) {
+        const existing = getSavedUserProfile();
+        authFullName.value = existing ? existing.name : '';
+        authPhone.value = existing ? existing.phone : '+998 ';
+        authError.classList.remove('show');
+        authCloseBtn.style.display = allowClose ? 'flex' : 'none';
+        authModal.classList.add('open');
+        authModal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => { try { authFullName.focus(); } catch (_) {} }, 180);
+      }
+
+      function closeAuthModal() {
+        authModal.classList.remove('open');
+        authModal.setAttribute('aria-hidden', 'true');
+      }
+
+      authCloseBtn.addEventListener('click', () => {
+        if (getSavedUserProfile()) closeAuthModal();
+      });
+      authModal.addEventListener('click', (e) => {
+        if (e.target === authModal && getSavedUserProfile()) closeAuthModal();
+      });
+
+      authPhone.addEventListener('input', (e) => {
+        e.target.value = formatPhoneInputValue(e.target.value);
+      });
+
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const t = LANGUAGES[state.lang].t;
+        const check = validateNameAndPhone(authFullName.value, authPhone.value);
+        if (!check.ok) {
+          authError.textContent = check.error;
+          authError.classList.add('show');
+          haptic('error');
+          if (check.field === 'name') authFullName.focus();
+          else authPhone.focus();
+          return;
+        }
+
+        authError.classList.remove('show');
+        authSubmitBtn.disabled = true;
+        authSubmitText.textContent = t.reg_saving_btn;
+
+        await sendToGoogleSheets(check.cleanName, check.cleanPhone);
+        saveUserProfile(check.cleanName, check.cleanPhone);
+
+        authSubmitBtn.disabled = false;
+        authSubmitText.textContent = t.auth_submit_btn;
+        haptic('success');
+        initProfile();
+        updateProfileMeta();
+        closeAuthModal();
+        showToast(t.auth_saved_toast || 'Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi!', 'success');
+      });
+
+      /* Course Registration Modal Logic */
       const regModal = document.getElementById('course-register-modal');
       const regFormView = document.getElementById('reg-form-view');
       const regSuccessView = document.getElementById('reg-success-view');
@@ -5020,9 +5280,14 @@
       const regError = document.getElementById('reg-error');
       const regSubmitBtn = document.getElementById('reg-submit-btn');
       const regSubmitText = document.getElementById('reg-submit-text');
-      const regBotLink = document.getElementById('reg-bot-link');
+      const regAdminLink = document.getElementById('reg-admin-link');
 
       function openCourseRegisterModal() {
+        const saved = getSavedUserProfile();
+        if (saved) {
+          if (!regFullName.value.trim()) regFullName.value = saved.name;
+          if (!regPhone.value.trim() || regPhone.value.trim() === '+998') regPhone.value = saved.phone;
+        }
         regFormView.style.display = 'block';
         regSuccessView.classList.remove('show');
         regError.classList.remove('show');
@@ -5044,47 +5309,19 @@
       });
 
       regPhone.addEventListener('input', (e) => {
-        const raw = e.target.value;
-        if (state.lang === 'uz' || raw.startsWith('+998') || raw.startsWith('998')) {
-          let digits = raw.replace(/\D/g, '');
-          if (digits.startsWith('998')) digits = digits.slice(3);
-          digits = digits.slice(0, 9);
-          let formatted = '+998';
-          if (digits.length > 0) formatted += ' ' + digits.slice(0, 2);
-          if (digits.length > 2) formatted += ' ' + digits.slice(2, 5);
-          if (digits.length > 5) formatted += ' ' + digits.slice(5, 7);
-          if (digits.length > 7) formatted += ' ' + digits.slice(7, 9);
-          if (digits.length === 0) formatted = '+998 ';
-          e.target.value = formatted;
-        } else {
-          e.target.value = raw.replace(/[^+0-9\s()-]/g, '').slice(0, 22);
-        }
+        e.target.value = formatPhoneInputValue(e.target.value);
       });
 
       regForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const t = LANGUAGES[state.lang].t;
-        const name = regFullName.value.trim();
-        const digitsOnly = regPhone.value.replace(/\D/g, '');
-        const uzLocalDigits = digitsOnly.startsWith('998') ? digitsOnly.slice(3) : digitsOnly;
-
-        if (name.length < 3) {
-          regError.textContent = t.reg_err_name;
+        const check = validateNameAndPhone(regFullName.value, regPhone.value);
+        if (!check.ok) {
+          regError.textContent = check.error;
           regError.classList.add('show');
           haptic('error');
-          regFullName.focus();
-          return;
-        }
-
-        const isPhoneValid = (state.lang === 'uz' || digitsOnly.startsWith('998'))
-          ? uzLocalDigits.length === 9
-          : digitsOnly.length >= 9;
-
-        if (!isPhoneValid) {
-          regError.textContent = t.reg_err_phone;
-          regError.classList.add('show');
-          haptic('error');
-          regPhone.focus();
+          if (check.field === 'name') regFullName.focus();
+          else regPhone.focus();
           return;
         }
 
@@ -5092,30 +5329,9 @@
         regSubmitBtn.disabled = true;
         regSubmitText.textContent = t.reg_saving_btn;
 
-        const cleanName = name.replace(/[<>]/g, '').slice(0, 120);
-        const cleanPhone = regPhone.value.trim().replace(/[^+0-9\s()-]/g, '').slice(0, 25);
-
-        if (GOOGLE_SHEETS_URL && GOOGLE_SHEETS_URL.startsWith('https://script.google.com/')) {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 7000);
-          try {
-            await fetch(GOOGLE_SHEETS_URL, {
-              method: 'POST',
-              mode: 'no-cors',
-              signal: controller.signal,
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                name: cleanName,
-                phone: cleanPhone,
-                date: new Date().toLocaleString('uz-UZ')
-              })
-            });
-          } catch (_) {
-            // Continue gracefully to Telegram bot
-          } finally {
-            clearTimeout(timeoutId);
-          }
-        }
+        await sendToGoogleSheets(check.cleanName, check.cleanPhone);
+        saveUserProfile(check.cleanName, check.cleanPhone);
+        initProfile();
 
         regSubmitBtn.disabled = false;
         regSubmitText.textContent = t.reg_submit_btn;
@@ -5125,10 +5341,10 @@
         showToast(t.reg_success_title || 'Ma’lumotlar saqlandi!', 'success');
       });
 
-      regBotLink.addEventListener('click', (e) => {
+      regAdminLink.addEventListener('click', (e) => {
         if (isInsideTelegram() && typeof tg.openTelegramLink === 'function') {
           e.preventDefault();
-          openTelegramLink(regBotLink.href);
+          openTelegramLink(regAdminLink.href);
         }
       });
 
@@ -5213,7 +5429,16 @@
 
       document.getElementById('pay-send-receipt-btn').addEventListener('click', () => {
         haptic('medium');
-        openTelegramLink(`https://t.me/${COURSE_BOT_USERNAME}?start=minikurs`);
+        const saved = getSavedUserProfile();
+        const lines = [
+          'Assalomu alaykum! AIUZBX MINI KURS uchun to‘lov qildim, chekni yuboryapman.'
+        ];
+        if (saved) {
+          lines.push(`Ism-familiya: ${saved.name}`);
+          lines.push(`Telefon: ${saved.phone}`);
+        }
+        const msg = lines.join('\n');
+        openTelegramLink(`https://t.me/${ADMIN_USERNAME}?text=${encodeURIComponent(msg)}`);
       });
 
       document.getElementById('pay-admin-support-btn').addEventListener('click', () => {
@@ -5263,6 +5488,7 @@
         document.getElementById('reg-old-price').textContent = formattedOldPrice;
         document.getElementById('reg-new-price').textContent = formattedPrice;
         regFullName.placeholder = t.reg_name_placeholder;
+        authFullName.placeholder = t.reg_name_placeholder;
 
         // 4. Special Offer 4 Feature Pills
         const offerPillsEl = document.getElementById('course-offer-pills');
@@ -5622,7 +5848,8 @@
           ? `${t.voice_yes} (+${formatPrice(VOICE_EXTRA_UZS)})`
           : t.voice_no;
 
-        return [
+        const saved = getSavedUserProfile();
+        const lines = [
           t.msg_intro,
           '',
           `• ${t.sum_type} ${t.types[state.order.typeIdx]}`,
@@ -5631,10 +5858,14 @@
           `• ${t.sum_deadline} ${t.deadlines[state.order.deadlineIdx]}`,
           `• ${t.sum_total} ${totalStr}`,
           `• ${t.sum_deposit} ${depStr}`,
-          `• ${t.sum_remaining} ${remStr}`,
-          '',
-          t.msg_footer
-        ].join('\n');
+          `• ${t.sum_remaining} ${remStr}`
+        ];
+        if (saved) {
+          lines.push(`• ${t.reg_name_label}: ${saved.name}`);
+          lines.push(`• ${t.profile_phone || 'Telefon'}: ${saved.phone}`);
+        }
+        lines.push('', t.msg_footer);
+        return lines.join('\n');
       }
 
       const orderModal = document.getElementById('order-modal');
@@ -6020,29 +6251,28 @@
         });
       }
 
+      document.getElementById('profile-edit-btn').addEventListener('click', () => {
+        haptic('light');
+        openAuthModal(true);
+      });
+
       function initProfile() {
-        const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
+        const saved = getSavedUserProfile();
         const nameEl = document.getElementById('profile-name');
         const handleEl = document.getElementById('profile-handle');
         const avatarEl = document.getElementById('profile-avatar');
+        const phoneValEl = document.getElementById('profile-phone-val');
 
-        if (user) {
-          const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ') || 'Telegram User';
-          nameEl.textContent = fullName;
-          handleEl.textContent = user.username ? `@${user.username} • ID ${user.id}` : `ID: ${user.id}`;
-          if (user.photo_url) {
-            const img = document.createElement('img');
-            img.src = user.photo_url;
-            img.alt = fullName;
-            img.onerror = () => { avatarEl.textContent = fullName.charAt(0).toUpperCase(); };
-            avatarEl.innerHTML = '';
-            avatarEl.appendChild(img);
-          } else {
-            avatarEl.textContent = fullName.charAt(0).toUpperCase();
-          }
+        if (saved) {
+          nameEl.textContent = saved.name;
+          handleEl.textContent = saved.phone;
+          avatarEl.textContent = saved.name.trim().charAt(0).toUpperCase() || '👤';
+          if (phoneValEl) phoneValEl.textContent = saved.phone;
         } else {
           nameEl.textContent = LANGUAGES[state.lang].t.guest_name;
-          handleEl.textContent = '@aiuzbadmin';
+          handleEl.textContent = '@aiuzbxadmin';
+          avatarEl.textContent = '👤';
+          if (phoneValEl) phoneValEl.textContent = '—';
         }
       }
 
@@ -6051,8 +6281,8 @@
         document.getElementById('profile-lang-val').textContent = `${cfg.flag} ${cfg.name} (${cfg.currency})`;
         document.getElementById('profile-theme-val').textContent =
           state.theme === 'dark' ? cfg.t.theme_dark : cfg.t.theme_light;
-        const user = tg && tg.initDataUnsafe ? tg.initDataUnsafe.user : null;
-        if (!user) {
+        const saved = getSavedUserProfile();
+        if (!saved) {
           document.getElementById('profile-name').textContent = cfg.t.guest_name;
         }
       }
@@ -6214,6 +6444,9 @@
       initProfile();
       applyLanguage();
       requestAnimationFrame(() => positionPill(state.activeTab, false));
+      if (!getSavedUserProfile()) {
+        openAuthModal(false);
+      }
     })();
   </script>
 </body>
