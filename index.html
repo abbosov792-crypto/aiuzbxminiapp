@@ -148,6 +148,17 @@
       pointer-events: none;
     }
 
+    /* Lightweight background snowfall & flying Santa with 8 reindeer */
+    #bg-snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
+    }
+
     .ambient-blob {
       position: absolute;
       border-radius: 50%;
@@ -1727,6 +1738,45 @@
       box-shadow: 0 0 0 3px rgba(10, 122, 255, 0.22);
     }
 
+    .phone-input-row {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .phone-country-select {
+      flex-shrink: 0;
+      width: 72px;
+      padding: 12px 6px;
+      border-radius: 15px;
+      border: 1.2px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-align: center;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .phone-country-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(10, 122, 255, 0.22);
+    }
+
+    .phone-country-select option {
+      background: var(--bg-base);
+      color: var(--text-primary);
+    }
+
+    .phone-input-row .reg-input {
+      flex: 1;
+      min-width: 0;
+    }
+
     .reg-privacy {
       display: flex;
       align-items: flex-start;
@@ -2807,6 +2857,9 @@
     <div class="ambient-blob blob-3"></div>
   </div>
 
+  <!-- Background Tiny Snowfall & Flying Santa with 8 Reindeer -->
+  <canvas id="bg-snow-canvas" aria-hidden="true"></canvas>
+
   <!-- Sticky Top Liquid Glass Header -->
   <div class="top-header-wrap">
     <header class="top-header">
@@ -3460,7 +3513,10 @@
 
           <div class="reg-field">
             <label for="reg-phone" class="reg-label" data-i18n="reg_phone_label">Telefon raqamingiz</label>
-            <input type="tel" id="reg-phone" class="reg-input" autocomplete="tel" inputmode="tel" required value="+998 " placeholder="+998 __ ___ __ __" />
+            <div class="phone-input-row">
+              <select id="reg-country" class="phone-country-select" aria-label="Country code"></select>
+              <input type="tel" id="reg-phone" class="reg-input" autocomplete="tel" inputmode="tel" required value="+998 " placeholder="+998 __ ___ __ __" />
+            </div>
             <div class="reg-privacy">
               <span>🔒</span>
               <span data-i18n="reg_privacy">Biz sizning ma’lumotlaringizni hech kimga oshkor qilmaymiz. Sizning xavfsizligingiz biz uchun muhim!</span>
@@ -3510,7 +3566,10 @@
       <form id="app-auth-form" novalidate>
         <div class="reg-field">
           <label for="auth-phone" class="reg-label" data-i18n="reg_phone_label">Telefon raqamingiz</label>
-          <input type="tel" id="auth-phone" class="reg-input" autocomplete="tel" inputmode="tel" required value="+998 " placeholder="+998 __ ___ __ __" />
+          <div class="phone-input-row">
+            <select id="auth-country" class="phone-country-select" aria-label="Country code"></select>
+            <input type="tel" id="auth-phone" class="reg-input" autocomplete="tel" inputmode="tel" required value="+998 " placeholder="+998 __ ___ __ __" />
+          </div>
         </div>
 
         <div class="auth-status-pill" id="auth-status-pill"></div>
@@ -5271,37 +5330,110 @@
         return profile;
       }
 
-      function formatPhoneInputValue(raw) {
-        if (state.lang === 'uz' || raw.startsWith('+998') || raw.startsWith('998')) {
-          let digits = raw.replace(/\D/g, '');
-          if (digits.startsWith('998')) digits = digits.slice(3);
-          digits = digits.slice(0, 9);
-          let formatted = '+998';
-          if (digits.length > 0) formatted += ' ' + digits.slice(0, 2);
-          if (digits.length > 2) formatted += ' ' + digits.slice(2, 5);
-          if (digits.length > 5) formatted += ' ' + digits.slice(5, 7);
-          if (digits.length > 7) formatted += ' ' + digits.slice(7, 9);
-          if (digits.length === 0) formatted = '+998 ';
-          return formatted;
-        }
-        return raw.replace(/[^+0-9\s()-]/g, '').slice(0, 22);
+      const PHONE_CONFIGS = {
+        uz: { flag: '🇺🇿', country: 'UZ', dial: '+998', code: '998', localLen: 9,  groups: [2, 3, 2, 2], placeholder: '+998 __ ___ __ __' },
+        ru: { flag: '🇷🇺', country: 'RU', dial: '+7',   code: '7',   localLen: 10, groups: [3, 3, 2, 2], placeholder: '+7 ___ ___ __ __' },
+        kk: { flag: '🇰🇿', country: 'KZ', dial: '+7',   code: '7',   localLen: 10, groups: [3, 3, 2, 2], placeholder: '+7 ___ ___ __ __' },
+        tg: { flag: '🇹🇯', country: 'TJ', dial: '+992', code: '992', localLen: 9,  groups: [2, 3, 2, 2], placeholder: '+992 __ ___ __ __' },
+        en: { flag: '🇺🇸', country: 'US', dial: '+1',   code: '1',   localLen: 10, groups: [3, 3, 4],    placeholder: '+1 ___ ___ ____' },
+        ky: { flag: '🇰🇬', country: 'KG', dial: '+996', code: '996', localLen: 9,  groups: [3, 3, 3],    placeholder: '+996 ___ ___ ___' },
+        tk: { flag: '🇹🇲', country: 'TM', dial: '+993', code: '993', localLen: 8,  groups: [2, 2, 2, 2], placeholder: '+993 __ __ __ __' }
+      };
+
+      function getPhoneConfig(langKey) {
+        return PHONE_CONFIGS[langKey] || PHONE_CONFIGS[state.lang] || PHONE_CONFIGS.uz;
       }
 
-      function validateNameAndPhone(nameRaw, phoneRaw) {
+      function detectPhoneLang(phoneRaw, fallbackLang) {
+        const digits = String(phoneRaw || '').replace(/\D/g, '');
+        if (!digits) return PHONE_CONFIGS[fallbackLang] ? fallbackLang : state.lang;
+        // Check longer country codes first (3-digit before 1-digit)
+        const order = ['uz', 'tg', 'ky', 'tk', 'kk', 'ru', 'en'];
+        for (let i = 0; i < order.length; i++) {
+          const k = order[i];
+          if (digits.startsWith(PHONE_CONFIGS[k].code)) {
+            // Disambiguate +7 between kk and ru using fallback/current app language
+            if (PHONE_CONFIGS[k].code === '7') {
+              if (fallbackLang === 'kk' || fallbackLang === 'ru') return fallbackLang;
+              if (state.lang === 'kk' || state.lang === 'ru') return state.lang;
+              return 'ru';
+            }
+            return k;
+          }
+        }
+        return PHONE_CONFIGS[fallbackLang] ? fallbackLang : state.lang;
+      }
+
+      function extractLocalDigits(phoneRaw, langKey) {
+        const cfg = getPhoneConfig(langKey);
+        let digits = String(phoneRaw || '').replace(/\D/g, '');
+        if (digits.startsWith(cfg.code)) {
+          digits = digits.slice(cfg.code.length);
+        }
+        return digits.slice(0, cfg.localLen);
+      }
+
+      function isOnlyDialPrefix(phoneRaw) {
+        const trimmed = String(phoneRaw || '').trim();
+        if (!trimmed) return true;
+        return Object.keys(PHONE_CONFIGS).some((k) => trimmed === PHONE_CONFIGS[k].dial);
+      }
+
+      function formatPhoneInputValue(raw, langKey) {
+        const cfg = getPhoneConfig(langKey);
+        const local = extractLocalDigits(raw, langKey);
+        if (local.length === 0) return cfg.dial + ' ';
+        let formatted = cfg.dial;
+        let offset = 0;
+        for (let i = 0; i < cfg.groups.length; i++) {
+          const len = cfg.groups[i];
+          if (offset >= local.length) break;
+          formatted += ' ' + local.slice(offset, offset + len);
+          offset += len;
+        }
+        return formatted;
+      }
+
+      function isPhoneComplete(phoneRaw, langKey) {
+        const cfg = getPhoneConfig(langKey);
+        const local = extractLocalDigits(phoneRaw, langKey);
+        return local.length === cfg.localLen;
+      }
+
+      function validateNameAndPhone(nameRaw, phoneRaw, langKey) {
         const t = LANGUAGES[state.lang].t;
         const name = nameRaw.trim();
-        const digitsOnly = phoneRaw.replace(/\D/g, '');
-        const uzLocalDigits = digitsOnly.startsWith('998') ? digitsOnly.slice(3) : digitsOnly;
         if (name.length < 3) return { ok: false, field: 'name', error: t.reg_err_name };
-        const isPhoneValid = (state.lang === 'uz' || digitsOnly.startsWith('998'))
-          ? uzLocalDigits.length === 9
-          : digitsOnly.length >= 9;
-        if (!isPhoneValid) return { ok: false, field: 'phone', error: t.reg_err_phone };
+        if (!isPhoneComplete(phoneRaw, langKey)) return { ok: false, field: 'phone', error: t.reg_err_phone };
         return {
           ok: true,
           cleanName: name.replace(/[<>]/g, '').slice(0, 120),
           cleanPhone: phoneRaw.trim().replace(/[^+0-9\s()-]/g, '').slice(0, 25)
         };
+      }
+
+      function populateCountrySelect(selectEl) {
+        if (!selectEl) return;
+        const prev = selectEl.value;
+        selectEl.innerHTML = Object.keys(LANGUAGES).map((key) => {
+          const p = PHONE_CONFIGS[key];
+          return `<option value="${key}">${p.country}</option>`;
+        }).join('');
+        selectEl.value = PHONE_CONFIGS[prev] ? prev : state.lang;
+      }
+
+      function syncPhoneFieldWithLang(selectEl, inputEl, langKey, preserveLocal = true) {
+        const cfg = getPhoneConfig(langKey);
+        if (selectEl) selectEl.value = PHONE_CONFIGS[langKey] ? langKey : state.lang;
+        if (!inputEl) return;
+        inputEl.placeholder = cfg.placeholder;
+        if (preserveLocal && !isOnlyDialPrefix(inputEl.value)) {
+          const prevLang = detectPhoneLang(inputEl.value, state.lang);
+          const local = extractLocalDigits(inputEl.value, prevLang);
+          inputEl.value = formatPhoneInputValue(cfg.code + local, langKey);
+        } else {
+          inputEl.value = cfg.dial + ' ';
+        }
       }
 
       async function sendToGoogleSheets(cleanName, cleanPhone) {
@@ -5356,7 +5488,9 @@
       const authForm = document.getElementById('app-auth-form');
       const authFullName = document.getElementById('auth-fullname');
       const authNameWrap = document.getElementById('auth-name-wrap');
+      const authCountry = document.getElementById('auth-country');
       const authPhone = document.getElementById('auth-phone');
+      populateCountrySelect(authCountry);
       const authStatusPill = document.getElementById('auth-status-pill');
       const authError = document.getElementById('auth-error');
       const authSubmitBtn = document.getElementById('auth-submit-btn');
@@ -5390,6 +5524,8 @@
       }
 
       function completeAutoLogin(name, phone) {
+        const activeLang = authCountry ? authCountry.value : detectPhoneLang(phone, state.lang);
+        setAppLanguageFromCountry(activeLang);
         const t = LANGUAGES[state.lang].t;
         saveUserProfile(name, phone);
         initProfile();
@@ -5407,7 +5543,11 @@
       function openAuthModal(allowClose = false) {
         const existing = getSavedUserProfile();
         authFullName.value = existing ? existing.name : '';
-        authPhone.value = existing ? existing.phone : '+998 ';
+        const targetLang = existing ? detectPhoneLang(existing.phone, state.lang) : state.lang;
+        const cfg = getPhoneConfig(targetLang);
+        if (authCountry) authCountry.value = targetLang;
+        authPhone.placeholder = cfg.placeholder;
+        authPhone.value = existing ? formatPhoneInputValue(existing.phone, targetLang) : (cfg.dial + ' ');
         authError.classList.remove('show');
         setAuthStatus('');
         authCloseBtn.style.display = allowClose ? 'flex' : 'none';
@@ -5431,25 +5571,38 @@
         if (e.target === authModal && getSavedUserProfile()) closeAuthModal();
       });
 
-      function isPhoneComplete(phoneRaw) {
-        const digitsOnly = phoneRaw.replace(/\D/g, '');
-        const uzLocalDigits = digitsOnly.startsWith('998') ? digitsOnly.slice(3) : digitsOnly;
-        return (state.lang === 'uz' || digitsOnly.startsWith('998'))
-          ? uzLocalDigits.length === 9
-          : digitsOnly.length >= 9;
+      function setAppLanguageFromCountry(langKey) {
+        if (!LANGUAGES[langKey] || state.lang === langKey) return;
+        state.lang = langKey;
+        storage.set('aiuzbx_lang', langKey);
+        applyLanguage();
+        setAuthStep(authMode);
+      }
+
+      if (authCountry) {
+        authCountry.addEventListener('change', () => {
+          const chosen = authCountry.value;
+          authError.classList.remove('show');
+          syncPhoneFieldWithLang(authCountry, authPhone, chosen, false);
+          authLookupSeq++;
+          setAuthStatus('');
+          if (authMode === 'register') setAuthStep('phone');
+          setAppLanguageFromCountry(chosen);
+          haptic('selection');
+          try { authPhone.focus(); } catch (_) {}
+        });
       }
 
       authPhone.addEventListener('input', async (e) => {
-        e.target.value = formatPhoneInputValue(e.target.value);
+        const activeLang = authCountry ? authCountry.value : state.lang;
+        e.target.value = formatPhoneInputValue(e.target.value, activeLang);
         authError.classList.remove('show');
 
         if (authMode === 'edit') return;
 
-        // Auto-recognize as soon as a full 9-digit +998 phone number is entered!
+        // Auto-recognize as soon as a full phone number for the selected country is entered!
         const val = e.target.value;
-        const digitsOnly = val.replace(/\D/g, '');
-        const uzLocalDigits = digitsOnly.startsWith('998') ? digitsOnly.slice(3) : digitsOnly;
-        if ((state.lang === 'uz' || digitsOnly.startsWith('998')) && uzLocalDigits.length === 9) {
+        if (isPhoneComplete(val, activeLang)) {
           const mySeq = ++authLookupSeq;
           const t = LANGUAGES[state.lang].t;
           setAuthStatus('⏳ ' + (t.auth_checking || 'Tekshirilmoqda...'), false);
@@ -5473,7 +5626,8 @@
         e.preventDefault();
         const t = LANGUAGES[state.lang].t;
 
-        if (!isPhoneComplete(authPhone.value)) {
+        const activeLang = authCountry ? authCountry.value : state.lang;
+        if (!isPhoneComplete(authPhone.value, activeLang)) {
           authError.textContent = t.reg_err_phone;
           authError.classList.add('show');
           haptic('error');
@@ -5503,7 +5657,7 @@
         }
 
         // Step 2: New user registration OR Profile edit -> validate name + phone & save to Google Sheets
-        const check = validateNameAndPhone(authFullName.value, authPhone.value);
+        const check = validateNameAndPhone(authFullName.value, authPhone.value, activeLang);
         if (!check.ok) {
           authError.textContent = check.error;
           authError.classList.add('show');
@@ -5519,15 +5673,17 @@
 
         await sendToGoogleSheets(check.cleanName, check.cleanPhone);
         saveUserProfile(check.cleanName, check.cleanPhone);
+        setAppLanguageFromCountry(activeLang);
 
+        const tNow = LANGUAGES[state.lang].t;
         authSubmitBtn.disabled = false;
-        authSubmitText.textContent = t.auth_submit_btn;
+        authSubmitText.textContent = tNow.auth_submit_btn;
         haptic('success');
         initProfile();
         updateProfileMeta();
         closeAuthModal();
         setAuthStatus('');
-        showToast(t.auth_saved_toast || 'Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi!', 'success');
+        showToast(tNow.auth_saved_toast || 'Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi!', 'success');
       });
 
       /* Course Registration Modal Logic */
@@ -5536,7 +5692,9 @@
       const regSuccessView = document.getElementById('reg-success-view');
       const regForm = document.getElementById('course-reg-form');
       const regFullName = document.getElementById('reg-fullname');
+      const regCountry = document.getElementById('reg-country');
       const regPhone = document.getElementById('reg-phone');
+      populateCountrySelect(regCountry);
       const regError = document.getElementById('reg-error');
       const regSubmitBtn = document.getElementById('reg-submit-btn');
       const regSubmitText = document.getElementById('reg-submit-text');
@@ -5546,7 +5704,14 @@
         const saved = getSavedUserProfile();
         if (saved) {
           if (!regFullName.value.trim()) regFullName.value = saved.name;
-          if (!regPhone.value.trim() || regPhone.value.trim() === '+998') regPhone.value = saved.phone;
+          if (isOnlyDialPrefix(regPhone.value)) {
+            const savedLang = detectPhoneLang(saved.phone, state.lang);
+            if (regCountry) regCountry.value = savedLang;
+            regPhone.placeholder = getPhoneConfig(savedLang).placeholder;
+            regPhone.value = formatPhoneInputValue(saved.phone, savedLang);
+          }
+        } else if (isOnlyDialPrefix(regPhone.value)) {
+          syncPhoneFieldWithLang(regCountry, regPhone, state.lang, false);
         }
         regFormView.style.display = 'block';
         regSuccessView.classList.remove('show');
@@ -5568,14 +5733,27 @@
         if (e.target === regModal) closeCourseRegisterModal();
       });
 
+      if (regCountry) {
+        regCountry.addEventListener('change', () => {
+          const chosen = regCountry.value;
+          regError.classList.remove('show');
+          syncPhoneFieldWithLang(regCountry, regPhone, chosen, false);
+          setAppLanguageFromCountry(chosen);
+          haptic('selection');
+          try { regPhone.focus(); } catch (_) {}
+        });
+      }
+
       regPhone.addEventListener('input', (e) => {
-        e.target.value = formatPhoneInputValue(e.target.value);
+        const activeLang = regCountry ? regCountry.value : state.lang;
+        e.target.value = formatPhoneInputValue(e.target.value, activeLang);
       });
 
       regForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const t = LANGUAGES[state.lang].t;
-        const check = validateNameAndPhone(regFullName.value, regPhone.value);
+        const activeLang = regCountry ? regCountry.value : state.lang;
+        const check = validateNameAndPhone(regFullName.value, regPhone.value, activeLang);
         if (!check.ok) {
           regError.textContent = check.error;
           regError.classList.add('show');
@@ -5591,6 +5769,7 @@
 
         await sendToGoogleSheets(check.cleanName, check.cleanPhone);
         saveUserProfile(check.cleanName, check.cleanPhone);
+        setAppLanguageFromCountry(activeLang);
         initProfile();
 
         regSubmitBtn.disabled = false;
@@ -5847,6 +6026,10 @@
         });
 
         renderLangDropdown();
+        if (typeof syncPhoneFieldWithLang === 'function') {
+          if (isOnlyDialPrefix(authPhone.value)) syncPhoneFieldWithLang(authCountry, authPhone, state.lang, false);
+          if (isOnlyDialPrefix(regPhone.value)) syncPhoneFieldWithLang(regCountry, regPhone, state.lang, false);
+        }
         renderCourseSection();
         renderOrderOptions();
         updateOrderSummary();
@@ -6709,6 +6892,387 @@
       if (!getSavedUserProfile()) {
         openAuthModal(false);
       }
+
+      /* ========================================================================
+         12. LIGHTWEIGHT BACKGROUND SNOW & FLYING SANTA WITH 8 REINDEER (60FPS)
+         ======================================================================== */
+      (function initWinterSky() {
+        const canvas = document.getElementById('bg-snow-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d', { alpha: true });
+        if (!ctx) return;
+
+        let vw = window.innerWidth;
+        let vh = window.innerHeight;
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        function resize() {
+          vw = window.innerWidth;
+          vh = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(vw * dpr);
+          canvas.height = Math.round(vh * dpr);
+          canvas.style.width = vw + 'px';
+          canvas.style.height = vh + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resize();
+        window.addEventListener('resize', resize, { passive: true });
+
+        // Small, gentle background snowflakes (no shadowBlur -> zero mobile lag)
+        const FLAKE_COUNT = Math.max(40, Math.min(72, Math.floor((vw * vh) / 14000)));
+        const flakes = [];
+        function makeFlake(randomY) {
+          const r = 0.9 + Math.random() * 1.5;
+          return {
+            x: Math.random() * vw,
+            y: randomY ? Math.random() * vh : -8 - Math.random() * 20,
+            r: r,
+            vy: 15 + r * 13 + Math.random() * 9,
+            vx: (Math.random() - 0.5) * 7,
+            swayAmp: 6 + Math.random() * 12,
+            swayFreq: 0.55 + Math.random() * 0.95,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.38 + Math.random() * 0.48
+          };
+        }
+        for (let i = 0; i < FLAKE_COUNT; i++) {
+          flakes.push(makeFlake(true));
+        }
+
+        // Santa sleigh + 8 little reindeer state
+        const SANTA_TOTAL_W = 240; // Sleigh + 8 reindeer span
+        const santa = {
+          active: false,
+          x: -SANTA_TOTAL_W,
+          baseY: 110,
+          speed: 72,
+          phase: 0,
+          cooldown: 2.5 // First fly-by starts 2.5s after load, then every 42s
+        };
+
+        // Soft sparkle trail behind Santa's sleigh
+        const sparkles = [];
+        let sparkleTimer = 0;
+
+        function launchSanta() {
+          santa.active = true;
+          santa.x = -SANTA_TOTAL_W - 20;
+          santa.baseY = Math.max(88, Math.min(vh * 0.24, 190));
+          santa.speed = Math.max(58, Math.min(92, vw * 0.14));
+          santa.phase = 0;
+        }
+
+        function drawMiniReindeer(x, y, gallopPhase, isLead, isDark) {
+          ctx.save();
+          ctx.translate(x, y);
+          const legSwing = Math.sin(gallopPhase) * 3.2;
+          const bodyBob = Math.cos(gallopPhase) * 1.1;
+          ctx.translate(0, bodyBob);
+
+          const fur = isDark ? '#c08457' : '#8b5a2b';
+          const darkFur = isDark ? '#9a633c' : '#6b4220';
+
+          // Tiny legs (galloping)
+          ctx.strokeStyle = darkFur;
+          ctx.lineWidth = 1.35;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          // Back legs
+          ctx.moveTo(-4, 2);
+          ctx.lineTo(-6 - legSwing * 0.7, 7.5);
+          ctx.moveTo(-2.5, 2);
+          ctx.lineTo(-3.5 + legSwing * 0.6, 7.2);
+          // Front legs
+          ctx.moveTo(3.5, 2);
+          ctx.lineTo(6 + legSwing * 0.8, 7.2);
+          ctx.moveTo(2, 2);
+          ctx.lineTo(3.5 - legSwing * 0.7, 7.5);
+          ctx.stroke();
+
+          // Body
+          ctx.fillStyle = fur;
+          ctx.beginPath();
+          ctx.ellipse(0, 0.5, 6.2, 2.8, -0.06, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tiny white tail
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(-6.4, -0.4, 1.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Neck & head
+          ctx.fillStyle = fur;
+          ctx.beginPath();
+          ctx.moveTo(3.8, -0.5);
+          ctx.lineTo(7.4, -4.6);
+          ctx.lineTo(9.4, -3.5);
+          ctx.lineTo(6.2, 1.2);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.ellipse(8.8, -4.4, 3.0, 1.9, 0.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Little antlers
+          ctx.strokeStyle = isDark ? '#fde68a' : '#5c3a1e';
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.moveTo(7.4, -6.0);
+          ctx.lineTo(6.4, -9.8);
+          ctx.moveTo(6.9, -8.2);
+          ctx.lineTo(8.6, -9.4);
+          ctx.moveTo(8.3, -5.8);
+          ctx.lineTo(9.6, -9.2);
+          ctx.stroke();
+
+          // Lead reindeer glowing red nose (Rudolph)
+          if (isLead) {
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(11.8, -4.3, 1.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Festive red harness collar
+          ctx.strokeStyle = '#ef4444';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(3.6, -1.6);
+          ctx.lineTo(5.2, 1.8);
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        function drawSantaAndSleigh(baseX, baseY, phase, isDark) {
+          // Gentle vertical wave in flight
+          const y = baseY + Math.sin(phase * 1.6) * 9;
+          const tilt = Math.cos(phase * 1.6) * 0.045;
+
+          ctx.save();
+          ctx.translate(baseX, y);
+          ctx.rotate(tilt);
+
+          // Scale gently for narrow phones
+          const scale = vw < 420 ? 0.78 : 0.92;
+          ctx.scale(scale, scale);
+
+          // 8 Little Reindeer arranged in 4 staggered pairs in front of the sleigh
+          const reindeerPositions = [
+            // Pair 1 (closest to sleigh)
+            { x: 64,  y: 4,  off: 0.0, lead: false },
+            { x: 74,  y: -5, off: 1.4, lead: false },
+            // Pair 2
+            { x: 96,  y: 5,  off: 0.7, lead: false },
+            { x: 106, y: -4, off: 2.1, lead: false },
+            // Pair 3
+            { x: 128, y: 4,  off: 1.3, lead: false },
+            { x: 138, y: -5, off: 2.7, lead: false },
+            // Pair 4 (front lead pair)
+            { x: 160, y: 3,  off: 0.4, lead: false },
+            { x: 171, y: -6, off: 1.9, lead: true  }
+          ];
+
+          // Golden reins connecting sleigh to the 8 reindeer
+          ctx.strokeStyle = isDark ? 'rgba(253, 224, 71, 0.72)' : 'rgba(217, 119, 6, 0.65)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(30, -2);
+          ctx.quadraticCurveTo(100, 6, 173, -6);
+          ctx.moveTo(30, 1);
+          ctx.quadraticCurveTo(96, 11, 162, 3);
+          ctx.stroke();
+
+          // Draw all 8 little reindeer
+          for (let i = 0; i < reindeerPositions.length; i++) {
+            const rp = reindeerPositions[i];
+            drawMiniReindeer(rp.x, rp.y, phase * 8.5 + rp.off, rp.lead, isDark);
+          }
+
+          // --- SANTA'S SLEIGH ---
+          // Golden sleigh runners
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-26, 12);
+          ctx.lineTo(26, 12);
+          ctx.quadraticCurveTo(35, 12, 37, 4);
+          ctx.stroke();
+
+          // Runner struts
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-14, 12);
+          ctx.lineTo(-12, 5);
+          ctx.moveTo(14, 12);
+          ctx.lineTo(16, 5);
+          ctx.stroke();
+
+          // Gift sack in back of sleigh
+          ctx.fillStyle = '#15803d';
+          ctx.beginPath();
+          ctx.ellipse(-15, -4, 9, 7.5, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(-19, -10, 5, 5);
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(-13, -11, 4.5, 4.5);
+
+          // Santa Claus sitting inside sleigh
+          // Red coat torso
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath();
+          ctx.ellipse(4, -5, 7.2, 7.8, 0.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Santa head
+          ctx.fillStyle = '#fde2c8';
+          ctx.beginPath();
+          ctx.arc(6, -15, 4.4, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Fluffy white beard
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(8.2, -13.2, 3.4, 0, Math.PI);
+          ctx.fill();
+
+          // Red Santa hat + white brim + pom-pom
+          ctx.fillStyle = '#dc2626';
+          ctx.beginPath();
+          ctx.moveTo(1.5, -17.5);
+          ctx.quadraticCurveTo(5, -24.5, 10.5, -17.5);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(3.5, -21.2);
+          ctx.quadraticCurveTo(-1.5, -21.5, -2.2, -17.8);
+          ctx.lineTo(2.2, -18.6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(1.2, -18.6, 9.6, 2.2);
+          ctx.beginPath();
+          ctx.arc(-2.5, -17.6, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Sleigh crimson body
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath();
+          ctx.moveTo(-26, -6);
+          ctx.quadraticCurveTo(-24, 7, -10, 7);
+          ctx.lineTo(22, 7);
+          ctx.quadraticCurveTo(32, 7, 32, -3);
+          ctx.quadraticCurveTo(22, -2, 16, 1);
+          ctx.lineTo(-10, 1);
+          ctx.quadraticCurveTo(-18, 1, -26, -6);
+          ctx.closePath();
+          ctx.fill();
+
+          // Golden sleigh trim
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        let lastTs = performance.now();
+
+        function animate(now) {
+          requestAnimationFrame(animate);
+          if (document.visibilityState === 'hidden') {
+            lastTs = now;
+            return;
+          }
+
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+          lastTs = now;
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+          ctx.clearRect(0, 0, vw, vh);
+
+          // 1) Draw lightweight tiny background snowflakes
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.phase += f.swayFreq * dt;
+            f.y += f.vy * dt;
+            f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
+
+            if (f.y > vh + 10) {
+              flakes[i] = makeFlake(false);
+              continue;
+            }
+            if (f.x < -10) f.x = vw + 8;
+            else if (f.x > vw + 10) f.x = -8;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark
+              ? `rgba(235, 246, 255, ${f.alpha.toFixed(2)})`
+              : `rgba(255, 255, 255, ${Math.min(0.92, f.alpha + 0.16).toFixed(2)})`;
+            ctx.fill();
+          }
+
+          // 2) Update & draw flying Santa sleigh with 8 little reindeer
+          if (!santa.active) {
+            santa.cooldown -= dt;
+            if (santa.cooldown <= 0) {
+              launchSanta();
+            }
+          } else {
+            santa.phase += dt;
+            santa.x += santa.speed * dt;
+
+            // Spawn soft magic stardust behind the sleigh
+            sparkleTimer += dt;
+            if (sparkleTimer >= 0.06) {
+              sparkleTimer = 0;
+              const sy = santa.baseY + Math.sin(santa.phase * 1.6) * 9 + 6;
+              sparkles.push({
+                x: santa.x - 20 + (Math.random() - 0.5) * 8,
+                y: sy + (Math.random() - 0.5) * 8,
+                vx: -14 - Math.random() * 14,
+                vy: (Math.random() - 0.5) * 12,
+                r: 1.0 + Math.random() * 1.4,
+                life: 0.7 + Math.random() * 0.4
+              });
+            }
+
+            drawSantaAndSleigh(santa.x, santa.baseY, santa.phase, isDark);
+
+            if (santa.x > vw + 80) {
+              santa.active = false;
+              santa.cooldown = 42; // Flies across again every ~42 seconds
+            }
+          }
+
+          // 3) Update & draw magic stardust sparkles
+          for (let i = sparkles.length - 1; i >= 0; i--) {
+            const sp = sparkles[i];
+            sp.life -= dt;
+            if (sp.life <= 0) {
+              sparkles.splice(i, 1);
+              continue;
+            }
+            sp.x += sp.vx * dt;
+            sp.y += sp.vy * dt;
+            const a = Math.max(0, Math.min(1, sp.life * 1.2));
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark
+              ? `rgba(253, 224, 71, ${(a * 0.85).toFixed(2)})`
+              : `rgba(245, 158, 11, ${(a * 0.78).toFixed(2)})`;
+            ctx.fill();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      })();
     })();
   </script>
 </body>
