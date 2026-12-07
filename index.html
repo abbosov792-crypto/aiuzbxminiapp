@@ -3596,7 +3596,7 @@
             </div>
           </div>
 
-          <!-- Profile Interactive Sections: Buyurtmalar tarixi & Saqlangan promptlar -->
+          <!-- Profile Interactive Sections: Buyurtmalar tarixi, Saqlangan promptlar, Sozlamalar, Ilovani ulashish -->
           <div class="profile-menu-list">
             <button type="button" class="tools-folder-card" id="profile-open-orders-btn">
               <span class="tools-folder-left">
@@ -3625,50 +3625,31 @@
                 <span class="tools-chevron">›</span>
               </span>
             </button>
-          </div>
 
-          <!-- Tezkor sozlamalar -->
-          <div class="card glass">
-            <div class="step-badge" data-i18n="prof_settings_badge">⚙️ Sozlamalar</div>
-            <h3 class="card-title" style="margin-bottom:12px;" data-i18n="prof_settings_title">Tezkor sozlamalar</h3>
-
-            <div class="settings-list">
-              <div class="setting-row">
-                <span class="setting-label-wrap">
-                  <span class="setting-icon">❄️</span>
-                  <span class="setting-title" data-i18n="prof_set_snow">Qor va Qorbobo effekti</span>
+            <button type="button" class="tools-folder-card" id="profile-open-settings-btn">
+              <span class="tools-folder-left">
+                <span class="tools-folder-icon">⚙️</span>
+                <span>
+                  <div class="tools-folder-title" data-i18n="prof_settings_title">Sozlamalar</div>
+                  <div class="tools-folder-sub" data-i18n="prof_settings_sub">Qor effekti, tungi rejim, til va avatar</div>
                 </span>
-                <button type="button" class="ios-switch on" id="setting-snow-toggle" role="switch" aria-checked="true" aria-label="Snow effect"></button>
-              </div>
+              </span>
+              <span class="tools-folder-right">
+                <span class="tools-chevron">›</span>
+              </span>
+            </button>
 
-              <div class="setting-row">
-                <span class="setting-label-wrap">
-                  <span class="setting-icon">🌙</span>
-                  <span class="setting-title" data-i18n="prof_set_dark">Tungi rejim</span>
+            <button type="button" class="tools-folder-card" id="profile-share-btn">
+              <span class="tools-folder-left">
+                <span class="tools-folder-icon emerald">📤</span>
+                <span>
+                  <div class="tools-folder-title" data-i18n="prof_share_title">Ilovani ulashish</div>
+                  <div class="tools-folder-sub" data-i18n="prof_share_sub">Do‘stlaringizga AIUZBX havolasini yuboring</div>
                 </span>
-                <button type="button" class="ios-switch" id="setting-theme-toggle" role="switch" aria-checked="false" aria-label="Dark mode"></button>
-              </div>
-
-              <div class="setting-row">
-                <span class="setting-label-wrap">
-                  <span class="setting-icon">🌐</span>
-                  <span class="setting-title" data-i18n="prof_set_lang">Til va valyuta</span>
-                </span>
-                <select id="setting-lang-select" class="setting-lang-select" aria-label="Language"></select>
-              </div>
-
-              <div class="setting-row">
-                <span class="setting-label-wrap">
-                  <span class="setting-icon">🎨</span>
-                  <span class="setting-title" data-i18n="prof_set_avatar">Avatar rangi</span>
-                </span>
-                <div class="avatar-swatches" id="avatar-swatches"></div>
-              </div>
-            </div>
-
-            <button type="button" class="danger-soft-btn" id="profile-logout-btn">
-              <span>🚪</span>
-              <span data-i18n="prof_logout_btn">Akkauntdan chiqish</span>
+              </span>
+              <span class="tools-folder-right">
+                <span class="tools-chevron">›</span>
+              </span>
             </button>
           </div>
 
@@ -3875,6 +3856,49 @@
     </div>
   </div>
 
+  <!-- Logout Confirmation Modal ("Aminmisiz?") -->
+  <div class="modal-overlay" id="logout-confirm-modal" aria-hidden="true" style="align-items:center;z-index:210;">
+    <div class="modal-sheet" style="max-width:420px;text-align:center;">
+      <div style="font-size:34px;margin-bottom:8px;">🚪</div>
+      <h3 class="card-title" data-i18n="prof_logout_confirm_title">Aminmisiz?</h3>
+      <p class="card-desc" data-i18n="prof_logout_confirm_desc">Akkauntdan chiqmoqchimisiz? Qayta kirish uchun telefon raqamingizni kiritishingiz kerak bo‘ladi.</p>
+      <div class="modal-actions">
+        <button type="button" class="danger-soft-btn" id="logout-confirm-yes-btn" style="margin-top:0;padding:14px 16px;font-size:15px;">
+          <span data-i18n="prof_logout_confirm_yes">Ha, chiqish</span>
+        </button>
+        <button type="button" class="secondary-btn" id="logout-confirm-no-btn">
+          <span data-i18n="prof_logout_confirm_no">Bekor qilish</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share App Modal -->
+  <div class="modal-overlay" id="share-app-modal" aria-hidden="true" style="align-items:center;z-index:190;">
+    <div class="modal-sheet" style="max-width:440px;">
+      <div class="reg-modal-header" style="margin-bottom:8px;">
+        <div>
+          <div class="step-badge" style="margin-bottom:5px;">AIUZBX</div>
+          <h3 class="card-title" style="margin-bottom:0;" data-i18n="prof_share_title">Ilovani ulashish</h3>
+        </div>
+        <button type="button" class="reg-close-btn" id="share-close-btn" aria-label="Close">✕</button>
+      </div>
+      <p class="card-desc" data-i18n="prof_share_modal_desc">Do‘stlaringizga AIUZBX veb-ilovasi havolasini yuboring:</p>
+      <div class="prompt-text-box" id="share-link-box" style="margin-bottom:14px;font-weight:700;text-align:center;color:var(--accent);">https://aiuzbxminiapp.vercel.app</div>
+      <div class="modal-actions">
+        <a class="primary-btn" id="share-tg-btn" href="https://t.me/share/url?url=https%3A%2F%2Faiuzbxminiapp.vercel.app" target="_blank" rel="noopener noreferrer">
+          <span>✈️</span>
+          <span data-i18n="prof_share_tg_btn">Telegramda ulashish</span>
+        </a>
+        <button type="button" class="secondary-btn" id="share-copy-btn">
+          <span>📋</span>
+          <span id="share-copy-label" data-i18n="prof_share_copy_btn">Havolani nusxalash</span>
+        </button>
+        <button type="button" class="secondary-btn" id="share-done-btn" data-i18n="modal_close">Yopish</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -3883,6 +3907,7 @@
          1. CORE CONSTANTS & INLINE AI UZB LOGO SVG BUILDER
          ======================================================================== */
       const ADMIN_USERNAME = 'aiuzbxadmin';
+      const APP_SHARE_URL = 'https://aiuzbxminiapp.vercel.app';
       const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwv7GD5Rqtk6hH_5-NTDodWKtK9NKxhMRjYR8UUVxN8Jwhmo2yJr_thgMyf1jfEtA5X/exec';
       const COURSE_PRICE_UZS = 99000;
       const COURSE_OLD_PRICE_UZS = 999000;
@@ -4121,7 +4146,7 @@
             theme_light: 'Yorug‘ rejim', theme_dark: 'Tungi rejim', guest_name: 'AIUZBX Mehmon',
             profile_faq_badge: "❓ Profil haqida FAQ",
             profile_faq_title: "Profil bo‘yicha savollar",
-            profile_faqs: [{"q": "Profil ma’lumotlarim qayerdan olinadi?", "a": "Ism-familiyangiz va telefon raqamingiz ilovaga kirishda ro‘yxatdan o‘tganingizda avtomatik saqlanadi. Istalgan vaqtda «Ma’lumotlarni tahrirlash» tugmasi orqali yangilashingiz mumkin."}, {"q": "Til, valyuta va tungi rejimni qanday o‘zgartiraman?", "a": "Yuqori o‘ng burchakdagi til tugmasi orqali 7 ta tildan birini tanlasangiz, barcha narxlar ham mos valyutaga o‘tadi. Quyosh/oy tugmasi orqali yorug‘ yoki tungi rejimni almashtirishingiz mumkin — tanlovingiz avtomatik saqlanadi."}, {"q": "«Shaxsiy kabinet — Tez kunda» bo‘limida nimalar bo‘ladi?", "a": "Tez orada bu yerda buyurtmalar tarixi, video tayyorlanish holatini kuzatish, sotib olingan kurslarga tezkor kirish va maxsus bonuslar ishga tushiriladi."}, {"q": "Ma’lumotlarim xavfsizmi va yordam uchun kimga yozaman?", "a": "Ma’lumotlaringiz uchinchi shaxslarga berilmaydi. Profil, buyurtma yoki kurslar bo‘yicha istalgan savol uchun Telegram orqali <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> ga yozishingiz mumkin."}],
+            profile_faqs: [{"q": "Profil ma’lumotlarim qayerdan olinadi?", "a": "Ism-familiyangiz va telefon raqamingiz ilovaga kirishda ro‘yxatdan o‘tganingizda avtomatik saqlanadi. Istalgan vaqtda «Ma’lumotlarni tahrirlash» tugmasi orqali yangilashingiz mumkin."}, {"q": "Til, valyuta va tungi rejimni qanday o‘zgartiraman?", "a": "Yuqori o‘ng burchakdagi til tugmasi orqali 7 ta tildan birini tanlasangiz, barcha narxlar ham mos valyutaga o‘tadi. Quyosh/oy tugmasi orqali yorug‘ yoki tungi rejimni almashtirishingiz mumkin — tanlovingiz avtomatik saqlanadi."}, {"q": "Ma’lumotlarim xavfsizmi va yordam uchun kimga yozaman?", "a": "Ma’lumotlaringiz uchinchi shaxslarga berilmaydi. Profil, buyurtma yoki kurslar bo‘yicha istalgan savol uchun Telegram orqali <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> ga yozishingiz mumkin."}],
 
             step_1_badge: '1-bosqich', step_1_title: 'Qanday video yasatmoqchisiz?', step_1_desc: 'O‘zingizga mos video yo‘nalishini tanlang:',
             step_2_badge: '2-bosqich', step_2_title: 'Nechchi soniyalik video kerak?', step_2_desc: 'Kerakli davomiylikni tanlang — narxlar avtomatik hisoblanadi:',
@@ -4320,7 +4345,7 @@
             theme_light: 'Светлая тема', theme_dark: 'Тёмная тема', guest_name: 'Гость AIUZBX',
             profile_faq_badge: "❓ FAQ о профиле",
             profile_faq_title: "Вопросы о профиле",
-            profile_faqs: [{"q": "Откуда берутся данные моего профиля?", "a": "Ваши имя, фамилия и номер телефона сохраняются автоматически при регистрации в приложении. Вы можете обновить их в любой момент кнопкой «Редактировать данные»."}, {"q": "Как изменить язык, валюту и тему оформления?", "a": "Нажмите кнопку языка в правом верхнем углу, чтобы выбрать один из 7 языков — цены автоматически пересчитаются в нужную валюту. Кнопка солнца/луны переключает светлую и тёмную тему, а настройки сохраняются автоматически."}, {"q": "Что появится в разделе «Личный кабинет — Скоро»?", "a": "Скоро здесь будут доступны история заказов, отслеживание статуса видео, быстрый доступ к купленным курсам и персональные бонусы."}, {"q": "Безопасны ли мои данные и куда писать за помощью?", "a": "Ваши данные не передаются третьим лицам. По любым вопросам о профиле или заказах пишите напрямую в Telegram на <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a>."}],
+            profile_faqs: [{"q": "Откуда берутся данные моего профиля?", "a": "Ваши имя, фамилия и номер телефона сохраняются автоматически при регистрации в приложении. Вы можете обновить их в любой момент кнопкой «Редактировать данные»."}, {"q": "Как изменить язык, валюту и тему оформления?", "a": "Нажмите кнопку языка в правом верхнем углу, чтобы выбрать один из 7 языков — цены автоматически пересчитаются в нужную валюту. Кнопка солнца/луны переключает светлую и тёмную тему, а настройки сохраняются автоматически."}, {"q": "Безопасны ли мои данные и куда писать за помощью?", "a": "Ваши данные не передаются третьим лицам. По любым вопросам о профиле или заказах пишите напрямую в Telegram на <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a>."}],
 
             step_1_badge: 'Шаг 1', step_1_title: 'Какое видео вы хотите заказать?', step_1_desc: 'Выберите подходящее направление ролика:',
             step_2_badge: 'Шаг 2', step_2_title: 'Сколько секунд должно длиться видео?', step_2_desc: 'Выберите длительность — цена рассчитается автоматически:',
@@ -4519,7 +4544,7 @@
             theme_light: 'Жарық режим', theme_dark: 'Қараңғы режим', guest_name: 'AIUZBX Қонақ',
             profile_faq_badge: "❓ Профиль туралы FAQ",
             profile_faq_title: "Профиль бойынша сұрақтар",
-            profile_faqs: [{"q": "Профиль деректерім қайдан алынады?", "a": "Аты-жөніңіз бен телефон нөміріңіз қосымшаға тіркелген кезде автоматты сақталады. Кез келген уақытта «Деректерді өзгерту» арқылы жаңарта аласыз."}, {"q": "Тілді, валютаны және түнгі режимді қалай өзгертемін?", "a": "Жоғарғы оң бұрыштағы тіл батырмасы арқылы 7 тілдің бірін таңдасаңыз, бағалар да сәйкес валютаға ауысады. Күн/ай батырмасы арқылы жарық немесе қараңғы режимді ауыстыра аласыз."}, {"q": "«Жеке кабинет — Жақында» бөлімінде не болады?", "a": "Жақында мұнда тапсырыстар тарихы, бейненің дайын болу күйін бақылау, сатып алынған курстарға жылдам кіру және арнайы бонустар іске қосылады."}, {"q": "Деректерім қауіпсіз бе және көмек үшін кімге жазамын?", "a": "Деректеріңіз үшінші тұлғаларға берілмейді. Кез келген сұрақ бойынша Telegram арқылы <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> аккаунтына жаза аласыз."}],
+            profile_faqs: [{"q": "Профиль деректерім қайдан алынады?", "a": "Аты-жөніңіз бен телефон нөміріңіз қосымшаға тіркелген кезде автоматты сақталады. Кез келген уақытта «Деректерді өзгерту» арқылы жаңарта аласыз."}, {"q": "Тілді, валютаны және түнгі режимді қалай өзгертемін?", "a": "Жоғарғы оң бұрыштағы тіл батырмасы арқылы 7 тілдің бірін таңдасаңыз, бағалар да сәйкес валютаға ауысады. Күн/ай батырмасы арқылы жарық немесе қараңғы режимді ауыстыра аласыз."}, {"q": "Деректерім қауіпсіз бе және көмек үшін кімге жазамын?", "a": "Деректеріңіз үшінші тұлғаларға берілмейді. Кез келген сұрақ бойынша Telegram арқылы <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> аккаунтына жаза аласыз."}],
 
             step_1_badge: '1-кезең', step_1_title: 'Қандай бейне жасатқыңыз келеді?', step_1_desc: 'Өзіңізге сай бейне бағытын таңдаңыз:',
             step_2_badge: '2-кезең', step_2_title: 'Неше секундтық бейне керек?', step_2_desc: 'Қажетті ұзақтықты таңдаңыз — баға автоматты есептеледі:',
@@ -4718,7 +4743,7 @@
             theme_light: 'Реҷаи равшан', theme_dark: 'Реҷаи шабона', guest_name: 'Меҳмони AIUZBX',
             profile_faq_badge: "❓ FAQ дар бораи профил",
             profile_faq_title: "Саволҳо оид ба профил",
-            profile_faqs: [{"q": "Маълумоти профили ман аз куҷо гирифта мешавад?", "a": "Ному насаб ва рақами телефони шумо ҳангоми бақайдгирӣ дар барнома худкор захира мешавад. Ҳар вақт метавонед тавассути «Таҳрири маълумот» нав кунед."}, {"q": "Забон, асъор ва реҷаи шабонаро чӣ тавр иваз кунам?", "a": "Аз тугмаи забон дар кунҷи болои рост яке аз 7 забонро интихоб кунед — нархҳо низ ба асъори мувофиқ табдил меёбанд. Тугмаи офтоб/моҳ реҷаи равшан ва шабонаро иваз мекунад."}, {"q": "Дар бахши «Кабинети шахсӣ — Ба зудӣ» чӣ хоҳад буд?", "a": "Ба зудӣ дар ин ҷо таърихи фармоишҳо, пайгирии ҳолати омодашавии видео, дастрасии зуд ба курсҳои харидашуда ва бонусҳо фаъол мешаванд."}, {"q": "Оё маълумоти ман амн аст ва барои кӯмак ба кӣ нависам?", "a": "Маълумоти шумо ба шахсони сеюм дода намешавад. Барои ҳама гуна саволҳо дар Telegram ба <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> муроҷиат кунед."}],
+            profile_faqs: [{"q": "Маълумоти профили ман аз куҷо гирифта мешавад?", "a": "Ному насаб ва рақами телефони шумо ҳангоми бақайдгирӣ дар барнома худкор захира мешавад. Ҳар вақт метавонед тавассути «Таҳрири маълумот» нав кунед."}, {"q": "Забон, асъор ва реҷаи шабонаро чӣ тавр иваз кунам?", "a": "Аз тугмаи забон дар кунҷи болои рост яке аз 7 забонро интихоб кунед — нархҳо низ ба асъори мувофиқ табдил меёбанд. Тугмаи офтоб/моҳ реҷаи равшан ва шабонаро иваз мекунад."}, {"q": "Оё маълумоти ман амн аст ва барои кӯмак ба кӣ нависам?", "a": "Маълумоти шумо ба шахсони сеюм дода намешавад. Барои ҳама гуна саволҳо дар Telegram ба <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> муроҷиат кунед."}],
 
             step_1_badge: 'Қадами 1', step_1_title: 'Кадом намуди видео мехоҳед?', step_1_desc: 'Самти мувофиқи видеоро интихоб кунед:',
             step_2_badge: 'Қадами 2', step_2_title: 'Видео чанд сония бошад?', step_2_desc: 'Давомнокиро интихоб кунед — нарх худкор ҳисоб мешавад:',
@@ -4917,7 +4942,7 @@
             theme_light: 'Light Mode', theme_dark: 'Dark Mode', guest_name: 'AIUZBX Guest',
             profile_faq_badge: "❓ Profile FAQ",
             profile_faq_title: "Questions About Your Profile",
-            profile_faqs: [{"q": "Where does my profile information come from?", "a": "Your full name and phone number are saved automatically when you register upon opening the app. You can update them anytime using Edit Details."}, {"q": "How do I change the language, currency, or theme?", "a": "Tap the language button in the top-right corner to switch between 7 languages — all prices automatically convert to the matching currency. Use the sun/moon button to toggle Light or Dark mode; your choice is saved automatically."}, {"q": "What is coming to “Personal Area — Coming Soon”?", "a": "Soon you will be able to view your order history, track video production status, access purchased courses quickly, and unlock member bonuses right here."}, {"q": "Is my data safe and who can I contact for help?", "a": "Your information is never shared with third parties. For any questions about your profile or orders, message <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> on Telegram."}],
+            profile_faqs: [{"q": "Where does my profile information come from?", "a": "Your full name and phone number are saved automatically when you register upon opening the app. You can update them anytime using Edit Details."}, {"q": "How do I change the language, currency, or theme?", "a": "Tap the language button in the top-right corner to switch between 7 languages — all prices automatically convert to the matching currency. Use the sun/moon button to toggle Light or Dark mode; your choice is saved automatically."}, {"q": "Is my data safe and who can I contact for help?", "a": "Your information is never shared with third parties. For any questions about your profile or orders, message <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> on Telegram."}],
 
             step_1_badge: 'Step 1', step_1_title: 'What type of video do you want?', step_1_desc: 'Choose the video style that fits your idea:',
             step_2_badge: 'Step 2', step_2_title: 'Select video duration', step_2_desc: 'Pick the length you need — pricing updates automatically:',
@@ -5116,7 +5141,7 @@
             theme_light: 'Жарык режим', theme_dark: 'Караңгы режим', guest_name: 'AIUZBX Конок',
             profile_faq_badge: "❓ Профиль боюнча FAQ",
             profile_faq_title: "Профиль тууралуу суроолор",
-            profile_faqs: [{"q": "Профиль маалыматтарым кайдан алынат?", "a": "Аты-жөнүңүз жана телефон номериңиз тиркемеге катталганда автоматтык сакталат. Каалаган убакта «Маалыматты түзөтүү» аркылуу жаңырта аласыз."}, {"q": "Тилди, валютаны жана караңгы режимди кантип өзгөртөм?", "a": "Жогорку оң бурчтагы тил баскычы аркылуу 7 тилдин бирин тандасаңыз, баалар да тиешелүү валютага өтөт. Күн/ай баскычы аркылуу жарык же караңгы режимди алмаштыра аласыз."}, {"q": "«Жеке кабинет — Жакында» бөлүмүндө эмнелер болот?", "a": "Жакында бул жерде буйрутмалар тарыхы, видеонун даярдалуу абалын көзөмөлдөө, сатып алынган курстарга тез кирүү жана атайын бонустар ишке кирет."}, {"q": "Маалыматтарым коопсузбу жана жардам үчүн кимге жазам?", "a": "Маалыматтарыңыз үчүнчү жактарга берилбейт. Бардык суроолор боюнча Telegram аркылуу <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> аккаунтуна жаза аласыз."}],
+            profile_faqs: [{"q": "Профиль маалыматтарым кайдан алынат?", "a": "Аты-жөнүңүз жана телефон номериңиз тиркемеге катталганда автоматтык сакталат. Каалаган убакта «Маалыматты түзөтүү» аркылуу жаңырта аласыз."}, {"q": "Тилди, валютаны жана караңгы режимди кантип өзгөртөм?", "a": "Жогорку оң бурчтагы тил баскычы аркылуу 7 тилдин бирин тандасаңыз, баалар да тиешелүү валютага өтөт. Күн/ай баскычы аркылуу жарык же караңгы режимди алмаштыра аласыз."}, {"q": "Маалыматтарым коопсузбу жана жардам үчүн кимге жазам?", "a": "Маалыматтарыңыз үчүнчү жактарга берилбейт. Бардык суроолор боюнча Telegram аркылуу <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> аккаунтуна жаза аласыз."}],
 
             step_1_badge: '1-кадам', step_1_title: 'Кандай видео жасаткыңыз келет?', step_1_desc: 'Өзүңүзгө ылайыктуу видео түрүн тандаңыз:',
             step_2_badge: '2-кадам', step_2_title: 'Видеонун узактыгы канча болсун?', step_2_desc: 'Керектүү убакытты тандаңыз — баалар автоматтык эсептелет:',
@@ -5315,7 +5340,7 @@
             theme_light: 'Ýagty düzgün', theme_dark: 'Garaňky düzgün', guest_name: 'AIUZBX Myhman',
             profile_faq_badge: "❓ Profil barada FAQ",
             profile_faq_title: "Profil boýunça soraglar",
-            profile_faqs: [{"q": "Profil maglumatlarym nireden alynýar?", "a": "Adyňyz we telefon belgiňiz goşunda hasaba alnanyňyzda awtomatik ýatda saklanýar. Islendik wagt «Maglumatlary üýtgetmek» arkaly täzeläp bilersiňiz."}, {"q": "Dili, walýutany we garaňky düzgüni nähili üýtgedip bilerin?", "a": "Ýokarky sag burçdaky dil düwmesi arkaly 7 dilden birini saýlasaňyz, bahalar hem degişli walýuta geçýär. Gün/aý düwmesi bilen ýagty ýa-da garaňky düzgüni saýlap bilersiňiz."}, {"q": "«Şahsy kabinet — Ýakynda» bölüminde nämeler bolar?", "a": "Ýakynda bu ýerde sargytlaryň taryhy, wideonyň taýýarlyk ýagdaýyny yzarlamak, satyn alnan kurslara çalt girmek we ýörite bonuslar açylar."}, {"q": "Maglumatlarym howpsuzmy we kömek üçin kime ýazmaly?", "a": "Maglumatlaryňyz üçünji taraplara berilmeýär. Islendik sorag boýunça Telegram arkaly <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> hasabyna ýazyp bilersiňiz."}],
+            profile_faqs: [{"q": "Profil maglumatlarym nireden alynýar?", "a": "Adyňyz we telefon belgiňiz goşunda hasaba alnanyňyzda awtomatik ýatda saklanýar. Islendik wagt «Maglumatlary üýtgetmek» arkaly täzeläp bilersiňiz."}, {"q": "Dili, walýutany we garaňky düzgüni nähili üýtgedip bilerin?", "a": "Ýokarky sag burçdaky dil düwmesi arkaly 7 dilden birini saýlasaňyz, bahalar hem degişli walýuta geçýär. Gün/aý düwmesi bilen ýagty ýa-da garaňky düzgüni saýlap bilersiňiz."}, {"q": "Maglumatlarym howpsuzmy we kömek üçin kime ýazmaly?", "a": "Maglumatlaryňyz üçünji taraplara berilmeýär. Islendik sorag boýunça Telegram arkaly <a href=\"https://t.me/aiuzbxadmin\" target=\"_blank\" rel=\"noopener noreferrer\">@aiuzbxadmin</a> hasabyna ýazyp bilersiňiz."}],
 
             step_1_badge: '1-nji ädim', step_1_title: 'Nähili wideo ýasatmak isleýärsiňiz?', step_1_desc: 'Özüňize laýyk wideo görnüşini saýlaň:',
             step_2_badge: '2-nji ädim', step_2_title: 'Wideonyň dowamlylygy näçe bolsun?', step_2_desc: 'Gerekli wagty saýlaň — bahalar awtomatik hasaplanýar:',
@@ -5499,8 +5524,117 @@
           prof_logout_toast: 'Hasapdan çykyldy'
         }
       };
+      const PROFILE_MORE_I18N = {
+        uz: {
+          prof_settings_title: 'Sozlamalar',
+          prof_settings_sub: 'Qor effekti, tungi rejim, til va avatar',
+          prof_logout_confirm_title: 'Aminmisiz?',
+          prof_logout_confirm_desc: 'Akkauntdan chiqmoqchimisiz? Qayta kirish uchun telefon raqamingizni kiritishingiz kerak bo‘ladi.',
+          prof_logout_confirm_yes: 'Ha, chiqish',
+          prof_logout_confirm_no: 'Bekor qilish',
+          prof_share_title: 'Ilovani ulashish',
+          prof_share_sub: 'Do‘stlaringizga AIUZBX havolasini yuboring',
+          prof_share_modal_desc: 'Do‘stlaringizga AIUZBX veb-ilovasi havolasini yuboring:',
+          prof_share_tg_btn: 'Telegramda ulashish',
+          prof_share_copy_btn: 'Havolani nusxalash',
+          prof_share_copied: 'Havola nusxalandi!',
+          prof_share_text: 'AIUZBX veb-ilovasi — AI video buyurtma, amaliy kurslar va 100 ta tayyor prompt bir joyda:'
+        },
+        ru: {
+          prof_settings_title: 'Настройки',
+          prof_settings_sub: 'Эффект снега, тёмная тема, язык и аватар',
+          prof_logout_confirm_title: 'Вы уверены?',
+          prof_logout_confirm_desc: 'Хотите выйти из аккаунта? Для повторного входа нужно будет ввести номер телефона.',
+          prof_logout_confirm_yes: 'Да, выйти',
+          prof_logout_confirm_no: 'Отмена',
+          prof_share_title: 'Поделиться приложением',
+          prof_share_sub: 'Отправьте друзьям ссылку на AIUZBX',
+          prof_share_modal_desc: 'Поделитесь ссылкой на веб-приложение AIUZBX с друзьями:',
+          prof_share_tg_btn: 'Поделиться в Telegram',
+          prof_share_copy_btn: 'Скопировать ссылку',
+          prof_share_copied: 'Ссылка скопирована!',
+          prof_share_text: 'Веб-приложение AIUZBX — AI-видео, курсы и 100 готовых промптов в одном месте:'
+        },
+        kk: {
+          prof_settings_title: 'Баптаулар',
+          prof_settings_sub: 'Қар эффекті, қараңғы режим, тіл және аватар',
+          prof_logout_confirm_title: 'Сенімдісіз бе?',
+          prof_logout_confirm_desc: 'Аккаунттан шыққыңыз келе ме? Қайта кіру үшін телефон нөміріңізді енгізу қажет болады.',
+          prof_logout_confirm_yes: 'Иә, шығу',
+          prof_logout_confirm_no: 'Болдырмау',
+          prof_share_title: 'Қосымшамен бөлісу',
+          prof_share_sub: 'Достарыңызға AIUZBX сілтемесін жіберіңіз',
+          prof_share_modal_desc: 'Достарыңызға AIUZBX веб-қосымшасының сілтемесін жіберіңіз:',
+          prof_share_tg_btn: 'Telegram-да бөлісу',
+          prof_share_copy_btn: 'Сілтемені көшіру',
+          prof_share_copied: 'Сілтеме көшірілді!',
+          prof_share_text: 'AIUZBX веб-қосымшасы — AI бейне тапсырысы, курстар және 100 дайын промпт бір жерде:'
+        },
+        tg: {
+          prof_settings_title: 'Танзимот',
+          prof_settings_sub: 'Эффекти барф, реҷаи шабона, забон ва аватар',
+          prof_logout_confirm_title: 'Боварӣ доред?',
+          prof_logout_confirm_desc: 'Мехоҳед аз аккаунт бароед? Барои воридшавии дубора рақами телефонатон лозим мешавад.',
+          prof_logout_confirm_yes: 'Бале, баромадан',
+          prof_logout_confirm_no: 'Бекор кардан',
+          prof_share_title: 'Мубодилаи барнома',
+          prof_share_sub: 'Пайванди AIUZBX-ро ба дӯстон фиристед',
+          prof_share_modal_desc: 'Пайванди веб-барномаи AIUZBX-ро бо дӯстон мубодила кунед:',
+          prof_share_tg_btn: 'Мубодила дар Telegram',
+          prof_share_copy_btn: 'Нусхабардории пайванд',
+          prof_share_copied: 'Пайванд нусхабардорӣ шуд!',
+          prof_share_text: 'Веб-барномаи AIUZBX — фармоиши видеои AI, курсҳо ва 100 промпти тайёр дар як ҷо:'
+        },
+        en: {
+          prof_settings_title: 'Settings',
+          prof_settings_sub: 'Snow effect, dark mode, language & avatar',
+          prof_logout_confirm_title: 'Are you sure?',
+          prof_logout_confirm_desc: 'Do you want to log out? You will need to enter your phone number to sign back in.',
+          prof_logout_confirm_yes: 'Yes, log out',
+          prof_logout_confirm_no: 'Cancel',
+          prof_share_title: 'Share App',
+          prof_share_sub: 'Send the AIUZBX web app link to friends',
+          prof_share_modal_desc: 'Share the AIUZBX web app link with your friends:',
+          prof_share_tg_btn: 'Share on Telegram',
+          prof_share_copy_btn: 'Copy Link',
+          prof_share_copied: 'Link copied!',
+          prof_share_text: 'AIUZBX Web App — AI video orders, practical courses & 100 ready prompts in one place:'
+        },
+        ky: {
+          prof_settings_title: 'Жөндөөлөр',
+          prof_settings_sub: 'Кар эффекти, караңгы режим, тил жана аватар',
+          prof_logout_confirm_title: 'Ишенесизби?',
+          prof_logout_confirm_desc: 'Аккаунттан чыккыңыз келеби? Кайра кирүү үчүн телефон номериңизди киргизишиңиз керек болот.',
+          prof_logout_confirm_yes: 'Ооба, чыгуу',
+          prof_logout_confirm_no: 'Жокко чыгаруу',
+          prof_share_title: 'Тиркемени бөлүшүү',
+          prof_share_sub: 'Досторуңузга AIUZBX шилтемесин жөнөтүңүз',
+          prof_share_modal_desc: 'Досторуңузга AIUZBX веб-тиркемесинин шилтемесин жөнөтүңүз:',
+          prof_share_tg_btn: 'Telegram’да бөлүшүү',
+          prof_share_copy_btn: 'Шилтемени көчүрүү',
+          prof_share_copied: 'Шилтеме көчүрүлдү!',
+          prof_share_text: 'AIUZBX веб-тиркемеси — AI видео буйрутма, курстар жана 100 даяр промпт бир жерде:'
+        },
+        tk: {
+          prof_settings_title: 'Sazlamalar',
+          prof_settings_sub: 'Gar effekti, garaňky düzgün, dil we awatar',
+          prof_logout_confirm_title: 'Ynamlymysyňyz?',
+          prof_logout_confirm_desc: 'Hasapdan çykmak isleýärsiňizmi? Gaýtadan girmek üçin telefon belgiňizi girizmeli bolarsyňyz.',
+          prof_logout_confirm_yes: 'Hawa, çykmak',
+          prof_logout_confirm_no: 'Ýatyrmak',
+          prof_share_title: 'Goşundyny paýlaşmak',
+          prof_share_sub: 'Dostlaryňyza AIUZBX baglanyşygyny iberiň',
+          prof_share_modal_desc: 'Dostlaryňyza AIUZBX web-goşundysynyň baglanyşygyny paýlaşyň:',
+          prof_share_tg_btn: 'Telegramda paýlaşmak',
+          prof_share_copy_btn: 'Baglanyşygy göçürmek',
+          prof_share_copied: 'Baglanyşyk göçürildi!',
+          prof_share_text: 'AIUZBX web-goşundysy — AI wideo sargyt, kurslar we 100 taýýar prompt bir ýerde:'
+        }
+      };
       Object.keys(PROFILE_EXTRA_I18N).forEach((k) => {
-        if (LANGUAGES[k] && LANGUAGES[k].t) Object.assign(LANGUAGES[k].t, PROFILE_EXTRA_I18N[k]);
+        if (LANGUAGES[k] && LANGUAGES[k].t) {
+          Object.assign(LANGUAGES[k].t, PROFILE_EXTRA_I18N[k], PROFILE_MORE_I18N[k] || {});
+        }
       });
 
       const TYPE_EMOJIS = ['💑', '🧚', '🛍️', '⏳', '🌟', '🎬'];
@@ -5725,6 +5859,8 @@
           closeLangDropdown();
           closeOrderModal();
           closeCourseRegisterModal();
+          closeLogoutModal();
+          closeShareModal();
           if (getSavedUserProfile()) closeAuthModal();
         }
       });
@@ -7479,41 +7615,194 @@
               showToast(t.prof_unliked_toast || 'Olib tashlandi');
             });
           });
+          return;
+        }
+
+        // SUB-VIEW 4: Sozlamalar (Settings drill-down)
+        if (level === 'settings') {
+          const isDark = state.theme === 'dark';
+          const langOptions = Object.keys(LANGUAGES).map((key) => {
+            const cfg = LANGUAGES[key];
+            return `<option value="${key}"${key === state.lang ? ' selected' : ''}>${cfg.flag} ${cfg.name}</option>`;
+          }).join('');
+          const swatchHtml = AVATAR_GRADIENTS.map((grad, idx) =>
+            `<button type="button" class="avatar-swatch${idx === state.profile.avatarGradIdx ? ' active' : ''}" data-grad-idx="${idx}" style="background:${grad};" aria-label="Avatar color ${idx + 1}"></button>`
+          ).join('');
+
+          subEl.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="prof-sub-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-prof-crumb="root">${escapeHtml(t.nav_profile || 'Profil')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(t.prof_settings_title || 'Sozlamalar')}</span>
+                </div>
+              </div>
+
+              <div class="card glass">
+                <h3 class="card-title" style="margin-bottom:12px;">${escapeHtml(t.prof_settings_title || 'Sozlamalar')}</h3>
+
+                <div class="settings-list">
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">❄️</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_snow || 'Qor va Qorbobo effekti')}</span>
+                    </span>
+                    <button type="button" class="ios-switch${state.profile.snowEnabled ? ' on' : ''}" id="setting-snow-toggle" role="switch" aria-checked="${state.profile.snowEnabled}" aria-label="Snow effect"></button>
+                  </div>
+
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">🌙</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_dark || 'Tungi rejim')}</span>
+                    </span>
+                    <button type="button" class="ios-switch${isDark ? ' on' : ''}" id="setting-theme-toggle" role="switch" aria-checked="${isDark}" aria-label="Dark mode"></button>
+                  </div>
+
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">🌐</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_lang || 'Til va valyuta')}</span>
+                    </span>
+                    <select id="setting-lang-select" class="setting-lang-select" aria-label="Language">${langOptions}</select>
+                  </div>
+
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">🎨</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_avatar || 'Avatar rangi')}</span>
+                    </span>
+                    <div class="avatar-swatches" id="avatar-swatches">${swatchHtml}</div>
+                  </div>
+                </div>
+
+                <button type="button" class="danger-soft-btn" id="profile-logout-btn">
+                  <span>🚪</span>
+                  <span>${escapeHtml(t.prof_logout_btn || 'Akkauntdan chiqish')}</span>
+                </button>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('root'));
+          subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
+
+          document.getElementById('setting-snow-toggle').addEventListener('click', () => {
+            state.profile.snowEnabled = !state.profile.snowEnabled;
+            storage.set('aiuzbx_snow_enabled', state.profile.snowEnabled ? '1' : '0');
+            applySnowVisibility();
+            haptic('selection');
+          });
+
+          document.getElementById('setting-theme-toggle').addEventListener('click', () => {
+            haptic('selection');
+            applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+          });
+
+          document.getElementById('setting-lang-select').addEventListener('change', (e) => {
+            const chosen = e.target.value;
+            if (!LANGUAGES[chosen]) return;
+            state.lang = chosen;
+            storage.set('aiuzbx_lang', chosen);
+            haptic('selection');
+            applyLanguage();
+          });
+
+          subEl.querySelectorAll('.avatar-swatch').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.profile.avatarGradIdx = Number(btn.getAttribute('data-grad-idx')) || 0;
+              storage.set('aiuzbx_avatar_grad', String(state.profile.avatarGradIdx));
+              applyAvatarGradient();
+              haptic('selection');
+            });
+          });
+
+          document.getElementById('profile-logout-btn').addEventListener('click', () => {
+            haptic('light');
+            openLogoutModal();
+          });
         }
       }
 
-      document.getElementById('profile-open-orders-btn').addEventListener('click', () => goProfileLevel('orders'));
-      document.getElementById('profile-open-saved-btn').addEventListener('click', () => goProfileLevel('saved'));
-
-      document.getElementById('setting-snow-toggle').addEventListener('click', () => {
-        state.profile.snowEnabled = !state.profile.snowEnabled;
-        storage.set('aiuzbx_snow_enabled', state.profile.snowEnabled ? '1' : '0');
-        applySnowVisibility();
-        haptic('selection');
+      const logoutModal = document.getElementById('logout-confirm-modal');
+      function openLogoutModal() {
+        if (!logoutModal) return;
+        logoutModal.classList.add('open');
+        logoutModal.setAttribute('aria-hidden', 'false');
+      }
+      function closeLogoutModal() {
+        if (!logoutModal) return;
+        logoutModal.classList.remove('open');
+        logoutModal.setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('logout-confirm-no-btn').addEventListener('click', () => {
+        haptic('light');
+        closeLogoutModal();
       });
-
-      document.getElementById('setting-theme-toggle').addEventListener('click', () => {
-        haptic('selection');
-        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      logoutModal.addEventListener('click', (e) => {
+        if (e.target === logoutModal) closeLogoutModal();
       });
-
-      document.getElementById('setting-lang-select').addEventListener('change', (e) => {
-        const chosen = e.target.value;
-        if (!LANGUAGES[chosen]) return;
-        state.lang = chosen;
-        storage.set('aiuzbx_lang', chosen);
-        haptic('selection');
-        applyLanguage();
-      });
-
-      document.getElementById('profile-logout-btn').addEventListener('click', () => {
+      document.getElementById('logout-confirm-yes-btn').addEventListener('click', () => {
+        closeLogoutModal();
         storage.remove(USER_PROFILE_KEY);
+        state.profile.level = 'root';
+        renderProfileSubStage(false);
         initProfile();
         updateProfileMeta();
         haptic('medium');
         showToast(LANGUAGES[state.lang].t.prof_logout_toast || 'Akkauntdan chiqildi');
         openAuthModal(false);
       });
+
+      const shareModal = document.getElementById('share-app-modal');
+      const shareTgBtn = document.getElementById('share-tg-btn');
+      const shareCopyBtn = document.getElementById('share-copy-btn');
+      const shareCopyLabel = document.getElementById('share-copy-label');
+
+      function openShareModal() {
+        if (!shareModal) return;
+        const t = LANGUAGES[state.lang].t;
+        const shareText = t.prof_share_text || 'AIUZBX:';
+        const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(APP_SHARE_URL)}&text=${encodeURIComponent(shareText)}`;
+        if (shareTgBtn) shareTgBtn.href = shareUrl;
+        const linkBox = document.getElementById('share-link-box');
+        if (linkBox) linkBox.textContent = APP_SHARE_URL;
+        shareModal.classList.add('open');
+        shareModal.setAttribute('aria-hidden', 'false');
+        haptic('light');
+      }
+      function closeShareModal() {
+        if (!shareModal) return;
+        shareModal.classList.remove('open');
+        shareModal.setAttribute('aria-hidden', 'true');
+      }
+      document.getElementById('share-close-btn').addEventListener('click', closeShareModal);
+      document.getElementById('share-done-btn').addEventListener('click', closeShareModal);
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) closeShareModal();
+      });
+      shareTgBtn.addEventListener('click', (e) => {
+        if (isInsideTelegram() && typeof tg.openTelegramLink === 'function') {
+          e.preventDefault();
+          openTelegramLink(shareTgBtn.href);
+        }
+      });
+      shareCopyBtn.addEventListener('click', () => {
+        const t = LANGUAGES[state.lang].t;
+        copyToClipboard(APP_SHARE_URL);
+        haptic('success');
+        if (shareCopyLabel) shareCopyLabel.textContent = '✓ ' + (t.prof_share_copied || 'Havola nusxalandi!');
+        showToast(t.prof_share_copied || 'Havola nusxalandi!', 'success');
+        setTimeout(() => {
+          if (shareCopyLabel) shareCopyLabel.textContent = t.prof_share_copy_btn || 'Havolani nusxalash';
+        }, 1800);
+      });
+
+      document.getElementById('profile-open-orders-btn').addEventListener('click', () => goProfileLevel('orders'));
+      document.getElementById('profile-open-saved-btn').addEventListener('click', () => goProfileLevel('saved'));
+      document.getElementById('profile-open-settings-btn').addEventListener('click', () => goProfileLevel('settings'));
+      document.getElementById('profile-share-btn').addEventListener('click', openShareModal);
       document.getElementById('profile-admin-btn').addEventListener('click', () => {
         haptic('light');
         openTelegramLink(`https://t.me/${ADMIN_USERNAME}`);
