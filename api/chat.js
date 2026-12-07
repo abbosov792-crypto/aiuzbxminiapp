@@ -1,5 +1,5 @@
 // Vercel Serverless Function: api/chat.js
-// Powers AIUZBX Agent (all-purpose AI assistant) using process.env.GEMINI_API_KEY
+// Powers AIUZBX Agent using process.env.GEMINI_API_KEY
 
 const LANG_NAMES = {
   uz: 'Uzbek (Latin script)',
@@ -13,11 +13,20 @@ const LANG_NAMES = {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
+  }
+
+  // Quick browser check: open https://aiuzbxminiapp.vercel.app/api/chat
+  if (req.method === 'GET') {
+    return res.status(200).json({
+      ok: true,
+      service: 'AIUZBX Agent',
+      hasKey: Boolean(process.env.GEMINI_API_KEY)
+    });
   }
 
   if (req.method !== 'POST') {
@@ -26,7 +35,7 @@ module.exports = async function handler(req, res) {
 
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'GEMINI_API_KEY is not configured in Vercel' });
+    return res.status(500).json({ error: 'GEMINI_API_KEY is missing in Vercel Environment Variables' });
   }
 
   try {
@@ -40,16 +49,15 @@ module.exports = async function handler(req, res) {
     }
 
     const systemPrompt = [
-      'You are AIUZBX Agent, an intelligent, friendly, all-purpose AI assistant inside the AIUZBX web app.',
-      'Never introduce yourself as Gemini or mention Google/Gemini unless the user specifically asks about Google Gemini.',
-      `Always reply naturally, clearly, and helpfully in ${LANG_NAMES[lang]} (or match the language the user writes in).`,
-      'You can help with ANYTHING: answering general questions, giving advice, writing texts/scripts/Reels ideas, translating, studying, coding, business ideas, and creating image or video prompts.',
-      'Return ONLY valid JSON with this exact schema:',
-      '{',
-      '  "reply": "Your clear, helpful response in the user language (use line breaks for readability).",',
-      '  "prompt": "Optional: ONLY if the user asked to create/generate an image or video (or asked for a prompt), put a rich, ready-to-copy English prompt (25-55 words) here. Otherwise return an empty string \\"\\".",',
-      '  "cat": "video" if the optional prompt is for video, otherwise "image"',
-      '}'
+      'You are AIUZBX Agent, a smart, friendly, all-purpose AI assistant inside the AIUZBX web app.',
+      'Never introduce yourself as Gemini or mention Google/Gemini unless the user asks.',
+      `Reply naturally, concisely, and helpfully in ${LANG_NAMES[lang]} (or match the language the user wrote in).`,
+      'You can help with anything: general questions, advice, scripts, study, business, coding, translations, and image/video prompts.',
+      'ONLY if the user asks to create/generate an image or video (or asks for a prompt), append a ready-to-copy English prompt at the very end wrapped strictly like this:',
+      '[PROMPT_IMAGE]your detailed English prompt here[/PROMPT_IMAGE]',
+      'or for video:',
+      '[PROMPT_VIDEO]your detailed English video prompt here[/PROMPT_VIDEO]',
+      'Otherwise, do not include any [PROMPT_...] tag.'
     ].join('\n');
 
     const contents = [];
@@ -66,18 +74,17 @@ module.exports = async function handler(req, res) {
     });
 
     const payload = {
-      system_instruction: {
+      systemInstruction: {
         parts: [{ text: systemPrompt }]
       },
       contents,
       generationConfig: {
         temperature: 0.7,
-        maxOutputTokens: 1024,
-        responseMimeType: 'application/json'
+        maxOutputTokens: 2048
       }
     };
 
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
     let lastError = 'AI request failed';
 
     for (const model of models) {
@@ -89,31 +96,38 @@ module.exports = async function handler(req, res) {
       });
 
       if (!response.ok) {
-        lastError = `HTTP ${response.status}`;
+        const errTxt = await response.text().catch(() => '');
+        lastError = `${model} HTTP ${response.status}: ${errTxt.slice(0, 160)}`;
         continue;
       }
 
       const data = await response.json();
-      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-      if (!rawText) continue;
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const fullText = parts.map((p) => p.text || '').join('').trim();
+      if (!fullText) continue;
 
-      const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
-      let parsed;
-      try {
-        parsed = JSON.parse(cleaned);
-      } catch (_) {
-        parsed = { reply: rawText.trim(), prompt: '', cat: 'image' };
+      let reply = fullText;
+      let prompt = '';
+      let cat = 'image';
+
+      const vidMatch = fullText.match(/\[PROMPT_VIDEO\]([\s\S]*?)\[\/PROMPT_VIDEO\]/i);
+      const imgMatch = fullText.match(/\[PROMPT_IMAGE\]([\s\S]*?)\[\/PROMPT_IMAGE\]/i);
+
+      if (vidMatch) {
+        prompt = vidMatch[1].trim();
+        cat = 'video';
+        reply = fullText.replace(vidMatch[0], '').trim();
+      } else if (imgMatch) {
+        prompt = imgMatch[1].trim();
+        cat = 'image';
+        reply = fullText.replace(imgMatch[0], '').trim();
       }
 
-      return res.status(200).json({
-        reply: String(parsed.reply || rawText || '').trim(),
-        prompt: String(parsed.prompt || '').trim(),
-        cat: parsed.cat === 'video' ? 'video' : 'image'
-      });
+      return res.status(200).json({ reply, prompt, cat, model });
     }
 
     return res.status(502).json({ error: lastError });
   } catch (err) {
-    return res.status(500).json({ error: 'Server error' });
+    return res.status(500).json({ error: String(err && err.message ? err.message : 'Server error') });
   }
 };
