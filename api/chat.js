@@ -1,6 +1,5 @@
 // Vercel Serverless Function: api/chat.js
 // Powers AIUZBX Agent using process.env.GEMINI_API_KEY
-
 const LANG_NAMES = {
   uz: 'Uzbek (Latin script)',
   ru: 'Russian',
