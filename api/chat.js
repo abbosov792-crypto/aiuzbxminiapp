@@ -1,5 +1,6 @@
 // Vercel Serverless Function: api/chat.js
-// Powers AIUZBX Agent using process.env.GEMINI_API_KEY
+// Fast, Vercel-timeout-safe AIUZBX Agent powered by GEMINI_API_KEY
+
 const LANG_NAMES = {
   uz: 'Uzbek (Latin script)',
   ru: 'Russian',
@@ -19,12 +20,13 @@ module.exports = async function handler(req, res) {
     return res.status(200).end();
   }
 
-  // Quick browser check: open https://aiuzbxminiapp.vercel.app/api/chat
+  const apiKey = String(process.env.GEMINI_API_KEY || '').trim();
+
   if (req.method === 'GET') {
     return res.status(200).json({
       ok: true,
       service: 'AIUZBX Agent',
-      hasKey: Boolean(process.env.GEMINI_API_KEY)
+      hasKey: Boolean(apiKey)
     });
   }
 
@@ -32,9 +34,8 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
-    return res.status(500).json({ error: 'GEMINI_API_KEY is missing in Vercel Environment Variables' });
+    return res.status(500).json({ error: 'GEMINI_API_KEY topilmadi (Vercel Environment Variables ni tekshiring)' });
   }
 
   try {
@@ -72,57 +73,73 @@ module.exports = async function handler(req, res) {
       parts: [{ text: message }]
     });
 
-    const payload = {
-      systemInstruction: {
-        parts: [{ text: systemPrompt }]
-      },
-      contents,
-      generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 2048
-      }
-    };
-
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
     let lastError = 'AI request failed';
 
     for (const model of models) {
+      const generationConfig = {
+        temperature: 0.7,
+        maxOutputTokens: 1024
+      };
+      // Disable slow thinking on 2.5-flash so Vercel responds in ~1 second
+      if (model.startsWith('gemini-2.5')) {
+        generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
+
+      const payload = {
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        },
+        contents,
+        generationConfig
+      };
+
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      const controller = new AbortController();
+      const tid = setTimeout(() => controller.abort(), 7500);
 
-      if (!response.ok) {
-        const errTxt = await response.text().catch(() => '');
-        lastError = `${model} HTTP ${response.status}: ${errTxt.slice(0, 160)}`;
-        continue;
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify(payload)
+        });
+        clearTimeout(tid);
+
+        if (!response.ok) {
+          const errTxt = await response.text().catch(() => '');
+          lastError = `${model} HTTP ${response.status}: ${errTxt.slice(0, 140)}`;
+          continue;
+        }
+
+        const data = await response.json();
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const fullText = parts.map((p) => p.text || '').join('').trim();
+        if (!fullText) continue;
+
+        let reply = fullText;
+        let prompt = '';
+        let cat = 'image';
+
+        const vidMatch = fullText.match(/\[PROMPT_VIDEO\]([\s\S]*?)\[\/PROMPT_VIDEO\]/i);
+        const imgMatch = fullText.match(/\[PROMPT_IMAGE\]([\s\S]*?)\[\/PROMPT_IMAGE\]/i);
+
+        if (vidMatch) {
+          prompt = vidMatch[1].trim();
+          cat = 'video';
+          reply = fullText.replace(vidMatch[0], '').trim();
+        } else if (imgMatch) {
+          prompt = imgMatch[1].trim();
+          cat = 'image';
+          reply = fullText.replace(imgMatch[0], '').trim();
+        }
+
+        return res.status(200).json({ reply, prompt, cat, model });
+      } catch (e) {
+        clearTimeout(tid);
+        lastError = `${model}: ${e && e.message ? e.message : 'timeout'}`;
       }
-
-      const data = await response.json();
-      const parts = data?.candidates?.[0]?.content?.parts || [];
-      const fullText = parts.map((p) => p.text || '').join('').trim();
-      if (!fullText) continue;
-
-      let reply = fullText;
-      let prompt = '';
-      let cat = 'image';
-
-      const vidMatch = fullText.match(/\[PROMPT_VIDEO\]([\s\S]*?)\[\/PROMPT_VIDEO\]/i);
-      const imgMatch = fullText.match(/\[PROMPT_IMAGE\]([\s\S]*?)\[\/PROMPT_IMAGE\]/i);
-
-      if (vidMatch) {
-        prompt = vidMatch[1].trim();
-        cat = 'video';
-        reply = fullText.replace(vidMatch[0], '').trim();
-      } else if (imgMatch) {
-        prompt = imgMatch[1].trim();
-        cat = 'image';
-        reply = fullText.replace(imgMatch[0], '').trim();
-      }
-
-      return res.status(200).json({ reply, prompt, cat, model });
     }
 
     return res.status(502).json({ error: lastError });
