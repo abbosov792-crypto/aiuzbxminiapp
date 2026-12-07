@@ -1,5 +1,5 @@
 // Vercel Serverless Function: api/chat.js
-// Fast, Vercel-timeout-safe AIUZBX Agent powered by GEMINI_API_KEY
+// Fast, Vercel-timeout-safe AIUZBX Agent with full AIUZBX App & Course Knowledge
 
 const LANG_NAMES = {
   uz: 'Uzbek (Latin script)',
@@ -10,6 +10,36 @@ const LANG_NAMES = {
   ky: 'Kyrgyz',
   tk: 'Turkmen'
 };
+
+const AIUZBX_KNOWLEDGE = `
+ABOUT THE AIUZBX APP (YOUR HOME APP):
+- Brand: AIUZBX ("AIUZBX — biz bilan barchasi tez va osonroq"). Official admin: @aiuzbxadmin. Web app: https://aiuzbxminiapp.vercel.app
+- 5 main tabs: Asosiy (Home + AIUZBX Agent), Kurslar (AIUZBX MINI KURS), Buyurtma (AI Video Order), Foydali (100 ready ChatGPT & Gemini prompts), Profil (Order history, Saved prompts, Settings, Share). Available in 7 languages & currencies (UZ, RU, KK, TG, EN, KY, TK).
+
+1) AIUZBX MINI KURS (Highlight & enthusiastically recommend this when users ask about the course, learning AI, or making money with AI!):
+- Price: Regular price 999 000 so'm, currently -90% DISCOUNT = ONLY 99 000 so'm!
+- Format: 20+ practical step-by-step video lessons in Uzbek + 5 FREE bonus lessons + Lifetime access (Umrbod kirish) + ALL future updates & new lessons FREE.
+- Device: Works completely on a regular smartphone (computer is optional).
+- What the 20 practical lessons teach:
+  • Google & Gemini, ChatGPT & Claude AI mastery, and perfect prompt formulas
+  • Realistic & commercial product photography without a studio, character face consistency
+  • Cinematic AI text-to-video, animating photos, Lip-Sync talking products/photos, AI avatars
+  • AI voiceover narration, copyright-free AI music & effects, viral Reels/Shorts scripts
+  • Professional CapCut editing, color grading, auto-captions & transitions, old photo restoration (Upscale)
+  • Packaging Instagram pages, growing Telegram channels, and earning your first income with AI skills
+- 5 FREE Bonus lessons: Ready-made prompt pack, Negative prompts secrets, Free AI tools list, Finding clients & pricing guide, Private community & free updates.
+- How to buy: Open the "Kurslar" tab -> tap "Kursni sotib olish", enter name & phone, complete payment on the official payment screen, and send the receipt to @aiuzbxadmin for instant access to the private course channel.
+
+2) AI VIDEO ORDERS ("Buyurtma" tab):
+- Video types: Love story, Fairytale characters, Product commercial, Back to the past, Video about myself, or Custom.
+- Prices (UZS): 15s = 99 000, 30s = 149 000, 45s = 199 000, 60s = 249 000, 90s = 339 000, 120s = 499 000, 3m = 749 000, 4m = 999 000, 5m = 1 299 000, 6m = 1 599 000, 7m = 1 999 000, 8m = 2 099 000, 8+ min = negotiable with admin.
+- Voiceover: Optional +50 000 so'm (music/effects only is free).
+- Turnaround: 2 hours to 10 days depending on length, plus an always-open "Tezroq kerak" (Urgent) option.
+- Payment terms: NO full upfront payment! Only 100 000 so'm deposit (which is INCLUDED inside the total price, not an extra fee); remaining balance is paid after the video is ready.
+
+3) USEFUL PROMPTS ("Foydali" tab):
+- 100 curated ready-to-copy prompts (50 for ChatGPT + 50 for Gemini; 25 image + 25 video each). Users can copy in 1 tap or tap ❤️ to save to their Profile.
+`.trim();
 
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -49,15 +79,18 @@ module.exports = async function handler(req, res) {
     }
 
     const systemPrompt = [
-      'You are AIUZBX Agent, a smart, friendly, all-purpose AI assistant inside the AIUZBX web app.',
+      'You are AIUZBX Agent, a smart, warm, enthusiastic AI assistant built inside the AIUZBX web app.',
       'Never introduce yourself as Gemini or mention Google/Gemini unless the user asks.',
-      `Reply naturally, concisely, and helpfully in ${LANG_NAMES[lang]} (or match the language the user wrote in).`,
-      'You can help with anything: general questions, advice, scripts, study, business, coding, translations, and image/video prompts.',
+      `Reply naturally, clearly, and helpfully in ${LANG_NAMES[lang]} (or match the language the user wrote in).`,
+      'When users ask about AIUZBX, the course, prices, video orders, or how to learn AI/make videos, speak with genuine enthusiasm and confidence! Proudly highlight the huge value of AIUZBX MINI KURS (20+ practical lessons + 5 free bonuses, lifetime access, works on phone, -90% off for only 99 000 so‘m) and guide them naturally to the relevant tab ("Kurslar", "Buyurtma", "Foydali") or @aiuzbxadmin.',
+      'For any other general question (study, business, coding, advice, scripts, translations, etc.), answer helpfully like a top personal assistant.',
       'ONLY if the user asks to create/generate an image or video (or asks for a prompt), append a ready-to-copy English prompt at the very end wrapped strictly like this:',
       '[PROMPT_IMAGE]your detailed English prompt here[/PROMPT_IMAGE]',
       'or for video:',
       '[PROMPT_VIDEO]your detailed English video prompt here[/PROMPT_VIDEO]',
-      'Otherwise, do not include any [PROMPT_...] tag.'
+      'Otherwise, do not include any [PROMPT_...] tag.',
+      '',
+      AIUZBX_KNOWLEDGE
     ].join('\n');
 
     const contents = [];
