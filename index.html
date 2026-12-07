@@ -29,7 +29,7 @@
       --radius-md: 16px;
       --radius-sm: 12px;
       --header-h: 72px;
-      --nav-h: 76px;
+      --nav-h: 68px;
       --spring: cubic-bezier(0.22, 1.18, 0.36, 1);
       --smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -136,7 +136,7 @@
       overflow-x: hidden;
       transition: background 0.35s ease, color 0.25s ease;
       position: relative;
-      padding-bottom: calc(var(--nav-h) + 34px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(var(--nav-h) + 22px + env(safe-area-inset-bottom, 0px) * 0.5);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -162,58 +162,42 @@
     .ambient-blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(64px);
-      will-change: transform;
-      opacity: 0.95;
+      opacity: 0.92;
+      pointer-events: none;
     }
 
     .blob-1 {
-      width: 340px;
-      height: 340px;
-      top: -90px;
-      left: -80px;
-      background: radial-gradient(circle, var(--blob-1), transparent 70%);
-      animation: floatBlob1 16s ease-in-out infinite alternate;
+      width: 440px;
+      height: 440px;
+      top: -130px;
+      left: -110px;
+      background: radial-gradient(circle, var(--blob-1) 0%, transparent 68%);
     }
 
     .blob-2 {
-      width: 360px;
-      height: 360px;
-      top: 32%;
-      right: -110px;
-      background: radial-gradient(circle, var(--blob-2), transparent 70%);
-      animation: floatBlob2 20s ease-in-out infinite alternate;
+      width: 460px;
+      height: 460px;
+      top: 28%;
+      right: -140px;
+      background: radial-gradient(circle, var(--blob-2) 0%, transparent 68%);
     }
 
     .blob-3 {
-      width: 380px;
-      height: 380px;
-      bottom: -80px;
-      left: 10%;
-      background: radial-gradient(circle, var(--blob-3), transparent 70%);
-      animation: floatBlob3 18s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatBlob1 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(50px, 60px, 0) scale(1.14); }
-    }
-    @keyframes floatBlob2 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-55px, -45px, 0) scale(1.12); }
-    }
-    @keyframes floatBlob3 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(40px, -50px, 0) scale(1.15); }
+      width: 480px;
+      height: 480px;
+      bottom: -120px;
+      left: 6%;
+      background: radial-gradient(circle, var(--blob-3) 0%, transparent 68%);
     }
 
     .glass {
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
       border: 1px solid var(--glass-border);
       border-bottom-color: var(--glass-border-bottom);
       box-shadow: var(--glass-shadow);
+      contain: layout style;
     }
 
     /* ==========================================================================
@@ -239,8 +223,8 @@
       gap: 10px;
       pointer-events: auto;
       background: var(--nav-glass-bg);
-      backdrop-filter: blur(28px) saturate(195%);
-      -webkit-backdrop-filter: blur(28px) saturate(195%);
+      backdrop-filter: blur(18px) saturate(175%);
+      -webkit-backdrop-filter: blur(18px) saturate(175%);
       border: 1px solid var(--nav-glass-border);
       box-shadow: var(--nav-glass-shadow);
       position: relative;
@@ -421,7 +405,9 @@
       display: none;
       opacity: 0;
       transform: translate3d(0, 0, 0);
-      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout style;
     }
 
     .tab-view.active {
@@ -431,22 +417,24 @@
 
     .tab-view.enter-from-right {
       display: block;
-      animation: slideInRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+      animation: slideInRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .tab-view.enter-from-left {
       display: block;
-      animation: slideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+      animation: slideInLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes slideInRight {
-      0% { opacity: 0; transform: translate3d(22px, 6px, 0) scale(0.985); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      0% { opacity: 0; transform: translate3d(14px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     @keyframes slideInLeft {
-      0% { opacity: 0; transform: translate3d(-22px, 6px, 0) scale(0.985); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      0% { opacity: 0; transform: translate3d(-14px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     /* ==========================================================================
@@ -621,8 +609,8 @@
       font-family: inherit;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
       box-shadow: var(--glass-shadow);
       color: var(--text-primary);
       transition: transform 0.22s var(--spring), background 0.2s ease;
@@ -2189,8 +2177,8 @@
       padding: 16px 15px;
       border: 1.2px solid var(--glass-border);
       background: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(185%);
-      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
       box-shadow: var(--glass-shadow);
       color: var(--text-primary);
       font-family: inherit;
@@ -2730,8 +2718,8 @@
       margin-bottom: 14px;
       border: 1.3px solid rgba(10, 122, 255, 0.36);
       background: linear-gradient(135deg, var(--glass-bg-strong) 0%, rgba(10, 122, 255, 0.14) 55%, rgba(99, 102, 241, 0.14) 100%);
-      backdrop-filter: blur(26px) saturate(195%);
-      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      backdrop-filter: blur(14px) saturate(165%);
+      -webkit-backdrop-filter: blur(14px) saturate(165%);
       box-shadow: 0 12px 30px rgba(10, 122, 255, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
       color: var(--text-primary);
       font-family: inherit;
@@ -2840,11 +2828,12 @@
     .agent-messages {
       flex: 1;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       padding: 14px 13px;
       display: flex;
       flex-direction: column;
       gap: 11px;
-      scroll-behavior: smooth;
     }
 
     .agent-msg {
@@ -3074,7 +3063,7 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      bottom: max(6px, calc(env(safe-area-inset-bottom, 0px) - 16px));
       z-index: 80;
       padding: 0 12px;
       pointer-events: none;
@@ -3092,8 +3081,8 @@
       align-items: center;
       pointer-events: auto;
       background: var(--nav-glass-bg);
-      backdrop-filter: blur(32px) saturate(210%);
-      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
       border: 1px solid var(--nav-glass-border);
       box-shadow: var(--nav-glass-shadow);
       touch-action: none;
@@ -3114,19 +3103,19 @@
 
     .nav-liquid-pill {
       position: absolute;
-      top: 6px;
+      top: 5px;
       left: 0;
-      height: calc(100% - 12px);
-      border-radius: 32px;
+      height: calc(100% - 10px);
+      border-radius: 30px;
       background: var(--pill-bg);
       border: 1px solid var(--pill-border);
       box-shadow: var(--pill-shadow);
-      backdrop-filter: blur(14px) saturate(230%);
-      -webkit-backdrop-filter: blur(14px) saturate(230%);
       z-index: 1;
       pointer-events: none;
-      will-change: transform, width;
-      transition: transform 0.54s cubic-bezier(0.22, 1.32, 0.36, 1), width 0.38s cubic-bezier(0.22, 1.25, 0.36, 1), box-shadow 0.35s ease;
+      will-change: transform;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.36s cubic-bezier(0.22, 1.16, 0.36, 1);
     }
 
     .nav-liquid-pill.dragging {
@@ -8710,49 +8699,35 @@
       const navItems = Array.from(bottomNav.querySelectorAll('.nav-item'));
       const tabViews = Array.from(document.querySelectorAll('.tab-view'));
 
-      function getTabMetrics(idx) {
+      let cachedTabMetrics = null;
+      let tabAnimatingUntil = 0;
+
+      function measureNavTabs() {
         const navRect = bottomNav.getBoundingClientRect();
-        const itemRect = navItems[idx].getBoundingClientRect();
-        return {
-          left: itemRect.left - navRect.left,
-          width: itemRect.width
-        };
+        if (!navRect.width) return;
+        cachedTabMetrics = navItems.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { left: r.left - navRect.left, width: r.width };
+        });
+      }
+
+      function getTabMetrics(idx) {
+        if (!cachedTabMetrics || !cachedTabMetrics[idx]) measureNavTabs();
+        return (cachedTabMetrics && cachedTabMetrics[idx]) ? cachedTabMetrics[idx] : { left: 6, width: 64 };
       }
 
       function positionPill(idx, animate = true) {
         if (!navItems[idx]) return;
         const m = getTabMetrics(idx);
-        if (!animate) navPill.classList.add('dragging');
+        if (!animate) {
+          navPill.classList.add('dragging');
+          navPill.style.width = `${m.width}px`;
+          navPill.style.transform = `translate3d(${m.left}px, 0, 0)`;
+          requestAnimationFrame(() => navPill.classList.remove('dragging'));
+          return;
+        }
         navPill.style.width = `${m.width}px`;
         navPill.style.transform = `translate3d(${m.left}px, 0, 0)`;
-        if (!animate) {
-          void navPill.offsetWidth;
-          navPill.classList.remove('dragging');
-        }
-      }
-
-      function triggerTabBubble(idx) {
-        const targetBtn = navItems[idx];
-        if (!targetBtn) return;
-
-        // Pill luminous liquid-bubble pop
-        navPill.classList.remove('bubble-pop');
-        void navPill.offsetWidth;
-        navPill.classList.add('bubble-pop');
-
-        // Icon + label elastic bubble bounce
-        navItems.forEach((btn) => btn.classList.remove('bubble-bounce'));
-        void targetBtn.offsetWidth;
-        targetBtn.classList.add('bubble-bounce');
-
-        // Expanding glass bubble ripple behind the tapped tab
-        const oldRipple = targetBtn.querySelector('.nav-bubble-ripple');
-        if (oldRipple) oldRipple.remove();
-        const ripple = document.createElement('span');
-        ripple.className = 'nav-bubble-ripple';
-        ripple.setAttribute('aria-hidden', 'true');
-        targetBtn.appendChild(ripple);
-        setTimeout(() => { if (ripple.parentNode) ripple.remove(); }, 620);
       }
 
       function switchTab(newIdx, fromScrub = false) {
@@ -8760,9 +8735,9 @@
         newIdx = Math.max(0, Math.min(navItems.length - 1, Number(newIdx)));
         const oldIdx = state.activeTab;
 
+        tabAnimatingUntil = performance.now() + 260;
         navItems.forEach((btn, i) => btn.classList.toggle('active', i === newIdx));
         positionPill(newIdx, true);
-        triggerTabBubble(newIdx);
 
         if (newIdx === oldIdx && !fromScrub) {
           if (newIdx === 0 && state.home.level !== 'root') {
@@ -8880,13 +8855,15 @@
 
       if (typeof ResizeObserver !== 'undefined') {
         const ro = new ResizeObserver(() => {
+          cachedTabMetrics = null;
           if (!isScrubbing) requestAnimationFrame(() => positionPill(state.activeTab, false));
         });
         ro.observe(bottomNav);
       }
       window.addEventListener('resize', () => {
+        cachedTabMetrics = null;
         if (!isScrubbing) requestAnimationFrame(() => positionPill(state.activeTab, false));
-      });
+      }, { passive: true });
 
       /* ========================================================================
          11. INITIALIZE APP
@@ -8910,12 +8887,12 @@
 
         let vw = window.innerWidth;
         let vh = window.innerHeight;
-        let dpr = Math.min(window.devicePixelRatio || 1, 2);
+        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
         function resize() {
           vw = window.innerWidth;
           vh = window.innerHeight;
-          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
           canvas.width = Math.round(vw * dpr);
           canvas.height = Math.round(vh * dpr);
           canvas.style.width = vw + 'px';
@@ -8926,7 +8903,7 @@
         window.addEventListener('resize', resize, { passive: true });
 
         // Small, gentle background snowflakes (no shadowBlur -> zero mobile lag)
-        const FLAKE_COUNT = Math.max(40, Math.min(72, Math.floor((vw * vh) / 14000)));
+        const FLAKE_COUNT = Math.max(26, Math.min(44, Math.floor((vw * vh) / 22000)));
         const flakes = [];
         function makeFlake(randomY) {
           const r = 0.9 + Math.random() * 1.5;
@@ -9191,7 +9168,7 @@
 
         function animate(now) {
           requestAnimationFrame(animate);
-          if (document.visibilityState === 'hidden' || !state.profile.snowEnabled) {
+          if (document.visibilityState === 'hidden' || !state.profile.snowEnabled || now < tabAnimatingUntil) {
             lastTs = now;
             return;
           }
