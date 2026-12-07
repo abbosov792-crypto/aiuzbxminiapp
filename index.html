@@ -7477,6 +7477,7 @@
         renderAgentMessages();
 
         let replyObj = null;
+        let apiErrDetail = '';
 
         try {
           const controller = new AbortController();
@@ -7492,23 +7493,34 @@
             })
           });
           clearTimeout(tid);
-          if (res.ok) {
-            const data = await res.json();
-            if (data && (data.reply || data.prompt)) {
-              replyObj = {
-                idea: userText,
-                reply: String(data.reply || ''),
-                prompt: String(data.prompt || ''),
-                cat: data.cat === 'video' ? 'video' : 'image'
-              };
-            }
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data && (data.reply || data.prompt)) {
+            replyObj = {
+              idea: userText,
+              reply: String(data.reply || ''),
+              prompt: String(data.prompt || ''),
+              cat: data.cat === 'video' ? 'video' : 'image'
+            };
+          } else {
+            apiErrDetail = `HTTP ${res.status}${data && data.error ? ' — ' + data.error : ''}`;
           }
-        } catch (_) {
-          // Graceful fallback if offline or previewing locally
+        } catch (err) {
+          if (window.location && window.location.hostname && !window.location.hostname.includes('localhost')) {
+            apiErrDetail = err && err.name === 'AbortError' ? 'Timeout' : '';
+          }
         }
 
         if (!replyObj) {
-          replyObj = buildPreviewAgentReply(userText);
+          if (apiErrDetail) {
+            replyObj = {
+              idea: userText,
+              reply: `⚠️ Ulanishda xatolik (${apiErrDetail}). Birozdan so‘ng qayta urinib ko‘ring.`,
+              prompt: '',
+              cat: 'image'
+            };
+          } else {
+            replyObj = buildPreviewAgentReply(userText);
+          }
         }
 
         state.tools.agentTyping = false;
