@@ -2490,6 +2490,210 @@
       font-size: 13.5px;
     }
 
+    .prompt-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prompt-actions-row .prompt-copy-btn {
+      flex: 1;
+    }
+
+    .prompt-like-btn {
+      width: 44px;
+      height: 40px;
+      border-radius: 13px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      color: var(--text-secondary);
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--spring), background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .prompt-like-btn:active {
+      transform: scale(0.88);
+    }
+
+    .prompt-like-btn.liked {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.42);
+      color: #ef4444;
+    }
+
+    .profile-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+    }
+
+    .setting-label-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .setting-icon {
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .setting-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .ios-switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: rgba(120, 140, 170, 0.28);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.24s ease, border-color 0.24s ease;
+      padding: 0;
+    }
+
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      transition: transform 0.26s var(--spring);
+    }
+
+    .ios-switch.on {
+      background: linear-gradient(135deg, #1682ff, #0054db);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .ios-switch.on::after {
+      transform: translate3d(20px, 0, 0);
+    }
+
+    .setting-lang-select {
+      padding: 7px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .setting-lang-select option {
+      background: var(--bg-base);
+      color: var(--text-primary);
+    }
+
+    .avatar-swatches {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .avatar-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      transition: transform 0.18s var(--spring), box-shadow 0.2s ease;
+      padding: 0;
+    }
+
+    .avatar-swatch:active {
+      transform: scale(0.9);
+    }
+
+    .avatar-swatch.active {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 2.5px var(--accent);
+    }
+
+    .danger-soft-btn {
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 15px;
+      padding: 12px 14px;
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      background: rgba(239, 68, 68, 0.10);
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.18s var(--spring), background 0.2s ease;
+    }
+
+    .danger-soft-btn:active {
+      transform: scale(0.97);
+    }
+
+    .order-step-card {
+      border-radius: 18px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .order-step-val {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .order-step-sub {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.42;
+    }
+
     /* ==========================================================================
        10. FLOATING TELEGRAM iOS/iPadOS LIQUID GLASS 5-TAB BOTTOM BAR
        ========================================================================== */
@@ -3355,51 +3559,128 @@
            TAB 4: PROFIL (PROFILE)
            ==================================================================== -->
       <section class="tab-view" id="view-profile" data-tab="4">
-        <div class="card glass">
-          <div class="profile-head">
-            <div class="profile-avatar" id="profile-avatar">👤</div>
-            <div>
-              <h2 class="card-title" id="profile-name" style="margin-bottom:2px;">AIUZBX Mehmon</h2>
-              <div class="card-desc" id="profile-handle" style="margin-bottom:0;">Ro‘yxatdan o‘tilmagan</div>
+        <div id="profile-root-view">
+          <div class="card glass">
+            <div class="profile-head">
+              <div class="profile-avatar" id="profile-avatar">👤</div>
+              <div>
+                <h2 class="card-title" id="profile-name" style="margin-bottom:2px;">AIUZBX Mehmon</h2>
+                <div class="card-desc" id="profile-handle" style="margin-bottom:0;">Ro‘yxatdan o‘tilmagan</div>
+              </div>
+            </div>
+
+            <div class="profile-meta-list">
+              <div class="profile-meta-row">
+                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_phone">Telefon raqam</span>
+                <span style="font-weight:800;" id="profile-phone-val">—</span>
+              </div>
+              <div class="profile-meta-row">
+                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_lang">Til va valyuta</span>
+                <span style="font-weight:800;" id="profile-lang-val">O‘zbekcha (so‘m)</span>
+              </div>
+              <div class="profile-meta-row">
+                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_theme">Ko‘rinish rejimi</span>
+                <span style="font-weight:800;" id="profile-theme-val">Yorug‘ rejim</span>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <button class="primary-btn" id="profile-admin-btn" type="button">
+                <span>💬</span>
+                <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
+              </button>
+              <button class="secondary-btn" id="profile-edit-btn" type="button">
+                <span>✏️</span>
+                <span data-i18n="profile_edit_btn">Ma’lumotlarni tahrirlash</span>
+              </button>
             </div>
           </div>
 
-          <div class="profile-meta-list">
-            <div class="profile-meta-row">
-              <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_phone">Telefon raqam</span>
-              <span style="font-weight:800;" id="profile-phone-val">—</span>
-            </div>
-            <div class="profile-meta-row">
-              <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_lang">Til va valyuta</span>
-              <span style="font-weight:800;" id="profile-lang-val">O‘zbekcha (so‘m)</span>
-            </div>
-            <div class="profile-meta-row">
-              <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_theme">Ko‘rinish rejimi</span>
-              <span style="font-weight:800;" id="profile-theme-val">Yorug‘ rejim</span>
-            </div>
-            <div class="profile-meta-row">
-              <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_status">Shaxsiy kabinet</span>
-              <span style="font-weight:800;color:var(--accent);" data-i18n="profile_soon">Tez kunda</span>
-            </div>
+          <!-- Profile Interactive Sections: Buyurtmalar tarixi & Saqlangan promptlar -->
+          <div class="profile-menu-list">
+            <button type="button" class="tools-folder-card" id="profile-open-orders-btn">
+              <span class="tools-folder-left">
+                <span class="tools-folder-icon accent">🎬</span>
+                <span>
+                  <div class="tools-folder-title" data-i18n="prof_orders_title">Buyurtmalar tarixi</div>
+                  <div class="tools-folder-sub" data-i18n="prof_orders_sub">Berilgan video buyurtmalar va bosqichlar</div>
+                </span>
+              </span>
+              <span class="tools-folder-right">
+                <span class="tools-count-pill" id="profile-orders-count">0</span>
+                <span class="tools-chevron">›</span>
+              </span>
+            </button>
+
+            <button type="button" class="tools-folder-card" id="profile-open-saved-btn">
+              <span class="tools-folder-left">
+                <span class="tools-folder-icon purple">❤️</span>
+                <span>
+                  <div class="tools-folder-title" data-i18n="prof_saved_title">Saqlangan promptlar</div>
+                  <div class="tools-folder-sub" data-i18n="prof_saved_sub">Yoqtirilgan promptlar avtomatik shu yerda</div>
+                </span>
+              </span>
+              <span class="tools-folder-right">
+                <span class="tools-count-pill" id="profile-saved-count">0</span>
+                <span class="tools-chevron">›</span>
+              </span>
+            </button>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:9px;">
-            <button class="primary-btn" id="profile-admin-btn" type="button">
-              <span>💬</span>
-              <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
-            </button>
-            <button class="secondary-btn" id="profile-edit-btn" type="button">
-              <span>✏️</span>
-              <span data-i18n="profile_edit_btn">Ma’lumotlarni tahrirlash</span>
+          <!-- Tezkor sozlamalar -->
+          <div class="card glass">
+            <div class="step-badge" data-i18n="prof_settings_badge">⚙️ Sozlamalar</div>
+            <h3 class="card-title" style="margin-bottom:12px;" data-i18n="prof_settings_title">Tezkor sozlamalar</h3>
+
+            <div class="settings-list">
+              <div class="setting-row">
+                <span class="setting-label-wrap">
+                  <span class="setting-icon">❄️</span>
+                  <span class="setting-title" data-i18n="prof_set_snow">Qor va Qorbobo effekti</span>
+                </span>
+                <button type="button" class="ios-switch on" id="setting-snow-toggle" role="switch" aria-checked="true" aria-label="Snow effect"></button>
+              </div>
+
+              <div class="setting-row">
+                <span class="setting-label-wrap">
+                  <span class="setting-icon">🌙</span>
+                  <span class="setting-title" data-i18n="prof_set_dark">Tungi rejim</span>
+                </span>
+                <button type="button" class="ios-switch" id="setting-theme-toggle" role="switch" aria-checked="false" aria-label="Dark mode"></button>
+              </div>
+
+              <div class="setting-row">
+                <span class="setting-label-wrap">
+                  <span class="setting-icon">🌐</span>
+                  <span class="setting-title" data-i18n="prof_set_lang">Til va valyuta</span>
+                </span>
+                <select id="setting-lang-select" class="setting-lang-select" aria-label="Language"></select>
+              </div>
+
+              <div class="setting-row">
+                <span class="setting-label-wrap">
+                  <span class="setting-icon">🎨</span>
+                  <span class="setting-title" data-i18n="prof_set_avatar">Avatar rangi</span>
+                </span>
+                <div class="avatar-swatches" id="avatar-swatches"></div>
+              </div>
+            </div>
+
+            <button type="button" class="danger-soft-btn" id="profile-logout-btn">
+              <span>🚪</span>
+              <span data-i18n="prof_logout_btn">Akkauntdan chiqish</span>
             </button>
           </div>
+
+          <div class="course-section-head" style="margin-top:18px;">
+            <div class="step-badge" data-i18n="profile_faq_badge">❓ Profil haqida FAQ</div>
+            <h3 class="card-title" data-i18n="profile_faq_title">Profil bo‘yicha savollar</h3>
+          </div>
+          <div class="faq-list" id="profile-faq-list"></div>
         </div>
 
-        <div class="course-section-head" style="margin-top:18px;">
-          <div class="step-badge" data-i18n="profile_faq_badge">❓ Profil haqida FAQ</div>
-          <h3 class="card-title" data-i18n="profile_faq_title">Profil bo‘yicha savollar</h3>
-        </div>
-        <div class="faq-list" id="profile-faq-list"></div>
+        <!-- Profile Drill-Down Stage (Buyurtmalar tarixi / 5-bosqich detail / Saqlangan promptlar) -->
+        <div id="profile-sub-stage" style="display:none;"></div>
       </section>
 
     </div>
@@ -3658,6 +3939,9 @@
         },
         set(key, val) {
           try { window.localStorage.setItem(key, val); } catch (_) {}
+        },
+        remove(key) {
+          try { window.localStorage.removeItem(key); } catch (_) {}
         }
       };
 
@@ -5080,6 +5364,145 @@
         }
       };
 
+      const PROFILE_EXTRA_I18N = {
+        uz: {
+          prof_orders_title: 'Buyurtmalar tarixi',
+          prof_orders_sub: 'Berilgan video buyurtmalar va 5 ta bosqich',
+          prof_orders_empty: 'Hozircha buyurtma berilmagan. «Buyurtma» bo‘limidan video tanlasangiz, shu yerda ko‘rinadi.',
+          prof_order_num: '{n}-buyurtma',
+          prof_saved_title: 'Saqlangan promptlar',
+          prof_saved_sub: 'Yoqtirilgan promptlar avtomatik shu yerda',
+          prof_saved_empty: 'Hozircha saqlangan prompt yo‘q. «Foydali» bo‘limida yoqqan promptga ❤️ bosing.',
+          prof_liked_toast: 'Saqlangan promptlarga qo‘shildi ❤️',
+          prof_unliked_toast: 'Saqlanganlardan olib tashlandi',
+          prof_settings_badge: '⚙️ Sozlamalar',
+          prof_settings_title: 'Tezkor sozlamalar',
+          prof_set_snow: 'Qor va Qorbobo effekti',
+          prof_set_dark: 'Tungi rejim',
+          prof_set_lang: 'Til va valyuta',
+          prof_set_avatar: 'Avatar rangi',
+          prof_logout_btn: 'Akkauntdan chiqish',
+          prof_logout_toast: 'Akkauntdan chiqildi'
+        },
+        ru: {
+          prof_orders_title: 'История заказов',
+          prof_orders_sub: 'Ваши видеозаказы и все 5 шагов',
+          prof_orders_empty: 'Заказов пока нет. Оформите видео в разделе «Заказ», и оно появится здесь.',
+          prof_order_num: 'Заказ №{n}',
+          prof_saved_title: 'Сохранённые промпты',
+          prof_saved_sub: 'Понравившиеся промпты сохраняются сюда',
+          prof_saved_empty: 'Пока нет сохранённых промптов. Нажмите ❤️ на любом промпте в разделе «Полезное».',
+          prof_liked_toast: 'Добавлено в сохранённые ❤️',
+          prof_unliked_toast: 'Удалено из сохранённых',
+          prof_settings_badge: '⚙️ Настройки',
+          prof_settings_title: 'Быстрые настройки',
+          prof_set_snow: 'Эффект снега и Санты',
+          prof_set_dark: 'Тёмная тема',
+          prof_set_lang: 'Язык и валюта',
+          prof_set_avatar: 'Цвет аватара',
+          prof_logout_btn: 'Выйти из аккаунта',
+          prof_logout_toast: 'Вы вышли из аккаунта'
+        },
+        kk: {
+          prof_orders_title: 'Тапсырыстар тарихы',
+          prof_orders_sub: 'Берілген бейне тапсырыстар және 5 кезең',
+          prof_orders_empty: 'Әзірге тапсырыс жоқ. «Тапсырыс» бөлімінен бейне таңдасаңыз, осында көрінеді.',
+          prof_order_num: '{n}-тапсырыс',
+          prof_saved_title: 'Сақталған промпттар',
+          prof_saved_sub: 'Ұнаған промпттар автоматты түрде осында',
+          prof_saved_empty: 'Әзірге сақталған промпт жоқ. «Пайдалы» бөлімінде ұнаған промптқа ❤️ басыңыз.',
+          prof_liked_toast: 'Сақталғандарға қосылды ❤️',
+          prof_unliked_toast: 'Сақталғандардан өшірілді',
+          prof_settings_badge: '⚙️ Баптаулар',
+          prof_settings_title: 'Жылдам баптаулар',
+          prof_set_snow: 'Қар және Аяз ата эффекті',
+          prof_set_dark: 'Қараңғы режим',
+          prof_set_lang: 'Тіл және валюта',
+          prof_set_avatar: 'Аватар түсі',
+          prof_logout_btn: 'Аккаунттан шығу',
+          prof_logout_toast: 'Аккаунттан шықтыңыз'
+        },
+        tg: {
+          prof_orders_title: 'Таърихи фармоишҳо',
+          prof_orders_sub: 'Фармоишҳои видео ва ҳар 5 қадам',
+          prof_orders_empty: 'Ҳоло фармоиш нест. Аз бахши «Фармоиш» видео интихоб кунед, дар ин ҷо пайдо мешавад.',
+          prof_order_num: 'Фармоиши №{n}',
+          prof_saved_title: 'Промптҳои захирашуда',
+          prof_saved_sub: 'Промптҳои писандида худкор ин ҷо меоянд',
+          prof_saved_empty: 'Ҳоло промпти захирашуда нест. Дар бахши «Муфид» ба промпти писандида ❤️ пахш кунед.',
+          prof_liked_toast: 'Ба захирашудаҳо илова шуд ❤️',
+          prof_unliked_toast: 'Аз захирашудаҳо хориҷ шуд',
+          prof_settings_badge: '⚙️ Танзимот',
+          prof_settings_title: 'Танзимоти зуд',
+          prof_set_snow: 'Эффекти барф ва Бобои Барфӣ',
+          prof_set_dark: 'Реҷаи шабона',
+          prof_set_lang: 'Забон ва асъор',
+          prof_set_avatar: 'Ранги аватар',
+          prof_logout_btn: 'Баромадан аз аккаунт',
+          prof_logout_toast: 'Аз аккаунт баромадед'
+        },
+        en: {
+          prof_orders_title: 'Order History',
+          prof_orders_sub: 'Your video orders and all 5 steps',
+          prof_orders_empty: 'No orders yet. Once you place an order in the Order tab, it will appear here.',
+          prof_order_num: 'Order #{n}',
+          prof_saved_title: 'Saved Prompts',
+          prof_saved_sub: 'Liked prompts are saved here automatically',
+          prof_saved_empty: 'No saved prompts yet. Tap ❤️ on any prompt in the Useful tab to save it.',
+          prof_liked_toast: 'Saved to your prompts ❤️',
+          prof_unliked_toast: 'Removed from saved',
+          prof_settings_badge: '⚙️ Settings',
+          prof_settings_title: 'Quick Settings',
+          prof_set_snow: 'Snow & Santa Effect',
+          prof_set_dark: 'Dark Mode',
+          prof_set_lang: 'Language & Currency',
+          prof_set_avatar: 'Avatar Color',
+          prof_logout_btn: 'Log Out',
+          prof_logout_toast: 'Logged out'
+        },
+        ky: {
+          prof_orders_title: 'Буйрутмалар тарыхы',
+          prof_orders_sub: 'Берилген видео буйрутмалар жана 5 кадам',
+          prof_orders_empty: 'Азырынча буйрутма жок. «Буйрутма» бөлүмүнөн видео тандасаңыз, ушул жерде көрүнөт.',
+          prof_order_num: '{n}-буйрутма',
+          prof_saved_title: 'Сакталган промпттар',
+          prof_saved_sub: 'Жактырылган промпттар автоматтык бул жерде',
+          prof_saved_empty: 'Азырынча сакталган промпт жок. «Пайдалуу» бөлүмүндө жаккан промптка ❤️ басыңыз.',
+          prof_liked_toast: 'Сакталгандарга кошулду ❤️',
+          prof_unliked_toast: 'Сакталгандардан өчүрүлдү',
+          prof_settings_badge: '⚙️ Жөндөөлөр',
+          prof_settings_title: 'Тез жөндөөлөр',
+          prof_set_snow: 'Кар жана Аяз ата эффекти',
+          prof_set_dark: 'Караңгы режим',
+          prof_set_lang: 'Тил жана валюта',
+          prof_set_avatar: 'Аватар түсү',
+          prof_logout_btn: 'Аккаунттан чыгуу',
+          prof_logout_toast: 'Аккаунттан чыктыңыз'
+        },
+        tk: {
+          prof_orders_title: 'Sargytlaryň taryhy',
+          prof_orders_sub: 'Berlen wideo sargytlar we 5 ädim',
+          prof_orders_empty: 'Häzirlikçe sargyt ýok. «Sargyt» bölüminden wideo saýlasaňyz, şu ýerde görner.',
+          prof_order_num: '{n}-nji sargyt',
+          prof_saved_title: 'Ýatda saklanan promptlar',
+          prof_saved_sub: 'Halanan promptlar awtomatik şu ýerde',
+          prof_saved_empty: 'Häzirlikçe saklanan prompt ýok. «Peýdaly» bölüminde halan promptuňyza ❤️ basyň.',
+          prof_liked_toast: 'Saklananlara goşuldy ❤️',
+          prof_unliked_toast: 'Saklananlardan aýryldy',
+          prof_settings_badge: '⚙️ Sazlamalar',
+          prof_settings_title: 'Çalt sazlamalar',
+          prof_set_snow: 'Gar we Aýazbaba effekti',
+          prof_set_dark: 'Garaňky düzgün',
+          prof_set_lang: 'Dil we walýuta',
+          prof_set_avatar: 'Awatar reňki',
+          prof_logout_btn: 'Hasapdan çykmak',
+          prof_logout_toast: 'Hasapdan çykyldy'
+        }
+      };
+      Object.keys(PROFILE_EXTRA_I18N).forEach((k) => {
+        if (LANGUAGES[k] && LANGUAGES[k].t) Object.assign(LANGUAGES[k].t, PROFILE_EXTRA_I18N[k]);
+      });
+
       const TYPE_EMOJIS = ['💑', '🧚', '🛍️', '⏳', '🌟', '🎬'];
 
       // Exact durations & UZS prices + minimum allowed deadline index
@@ -5115,7 +5538,11 @@
           openFaqIdx: 0
         },
         profile: {
-          openFaqIdx: 0
+          openFaqIdx: 0,
+          level: 'root',
+          selectedOrderId: null,
+          snowEnabled: storage.get('aiuzbx_snow_enabled', '1') !== '0',
+          avatarGradIdx: Number(storage.get('aiuzbx_avatar_grad', '0')) || 0
         },
         tools: {
           level: 'root',
@@ -6347,6 +6774,8 @@
         state.lastOrderMsg = msg;
         state.lastTgUrl = url;
 
+        saveOrderToHistory();
+
         copyToClipboard(msg);
         haptic('success');
         openOrderModal(msg, url);
@@ -6415,13 +6844,32 @@
                 <span class="prompt-cat-badge${catClass}">${catLabel}</span>
               </div>
               <div class="prompt-text-box">${escapeHtml(item.text)}</div>
-              <button type="button" class="prompt-copy-btn" data-prompt-text="${escapeHtml(item.text)}">
-                <span>📋</span>
-                <span class="prompt-copy-label">${escapeHtml(t.prompt_copy_btn || 'Nusxalash')}</span>
-              </button>
+              <div class="prompt-actions-row">
+                <button type="button" class="prompt-copy-btn" data-prompt-text="${escapeHtml(item.text)}">
+                  <span>📋</span>
+                  <span class="prompt-copy-label">${escapeHtml(t.prompt_copy_btn || 'Nusxalash')}</span>
+                </button>
+                <button type="button" class="prompt-like-btn${isPromptSaved(platform, item.cat, item.title) ? ' liked' : ''}" data-like-platform="${escapeHtml(platform)}" data-like-cat="${escapeHtml(item.cat)}" data-like-title="${escapeHtml(item.title)}" aria-label="Save prompt">
+                  ${isPromptSaved(platform, item.cat, item.title) ? '❤️' : '🤍'}
+                </button>
+              </div>
             </div>
           `;
         }).join('');
+
+        listEl.querySelectorAll('.prompt-like-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const pf = btn.getAttribute('data-like-platform');
+            const ct = btn.getAttribute('data-like-cat');
+            const tl = btn.getAttribute('data-like-title');
+            const rawText = btn.closest('.prompt-card').querySelector('.prompt-text-box').textContent;
+            const nowLiked = toggleSavedPrompt({ platform: pf, cat: ct, title: tl, text: rawText });
+            btn.classList.toggle('liked', nowLiked);
+            btn.textContent = nowLiked ? '❤️' : '🤍';
+            haptic('selection');
+            showToast(nowLiked ? (t.prof_liked_toast || 'Saqlandi ❤️') : (t.prof_unliked_toast || 'Olib tashlandi'), nowLiked ? 'success' : '');
+          });
+        });
 
         listEl.querySelectorAll('.prompt-copy-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -6632,8 +7080,440 @@
       }
 
       /* ========================================================================
-         9. TAB 4 — PROFILE, ADMIN CONTACT & ZIP EXPORT
+         9. TAB 4 — PROFILE, ORDER HISTORY, SAVED PROMPTS & QUICK SETTINGS
          ======================================================================== */
+      const ORDER_HISTORY_KEY = 'aiuzbx_order_history';
+      const SAVED_PROMPTS_KEY = 'aiuzbx_saved_prompts';
+      const AVATAR_GRADIENTS = [
+        'linear-gradient(135deg, #1283ff, #38bdf8)',
+        'linear-gradient(135deg, #8b5cf6, #ec4899)',
+        'linear-gradient(135deg, #10b981, #06b6d4)',
+        'linear-gradient(135deg, #f59e0b, #ef4444)',
+        'linear-gradient(135deg, #0f172a, #3b82f6)',
+        'linear-gradient(135deg, #0ea5e9, #6366f1)'
+      ];
+
+      function getOrderHistory() {
+        try {
+          const raw = storage.get(ORDER_HISTORY_KEY, '[]');
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveOrderToHistory() {
+        const list = getOrderHistory();
+        const math = computeOrderMath();
+        const entry = {
+          id: 'ord_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          num: list.length + 1,
+          createdAt: new Date().toISOString(),
+          typeIdx: state.order.typeIdx,
+          durationIdx: state.order.durationIdx,
+          voice: state.order.voice,
+          deadlineIdx: state.order.deadlineIdx,
+          negotiable: math.negotiable,
+          totalUzs: math.totalUzs,
+          depositUzs: math.depositUzs,
+          remainingUzs: math.remainingUzs
+        };
+        list.unshift(entry);
+        storage.set(ORDER_HISTORY_KEY, JSON.stringify(list.slice(0, 50)));
+        updateProfileCounts();
+      }
+
+      function makePromptId(platform, cat, title) {
+        return `${platform}::${cat}::${title}`;
+      }
+
+      function getSavedPrompts() {
+        try {
+          const raw = storage.get(SAVED_PROMPTS_KEY, '[]');
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function isPromptSaved(platform, cat, title) {
+        const pid = makePromptId(platform, cat, title);
+        return getSavedPrompts().some((p) => p.id === pid);
+      }
+
+      function toggleSavedPrompt(item) {
+        const list = getSavedPrompts();
+        const pid = makePromptId(item.platform, item.cat, item.title);
+        const idx = list.findIndex((p) => p.id === pid);
+        let liked = false;
+        if (idx >= 0) {
+          list.splice(idx, 1);
+          liked = false;
+        } else {
+          list.unshift({
+            id: pid,
+            platform: item.platform,
+            cat: item.cat,
+            title: item.title,
+            text: item.text,
+            savedAt: new Date().toISOString()
+          });
+          liked = true;
+        }
+        storage.set(SAVED_PROMPTS_KEY, JSON.stringify(list));
+        updateProfileCounts();
+        if (state.profile.level === 'saved') renderProfileSubStage(false);
+        return liked;
+      }
+
+      function updateProfileCounts() {
+        const ordEl = document.getElementById('profile-orders-count');
+        const savEl = document.getElementById('profile-saved-count');
+        if (ordEl) ordEl.textContent = String(getOrderHistory().length);
+        if (savEl) savEl.textContent = String(getSavedPrompts().length);
+      }
+
+      function applySnowVisibility() {
+        const snowCanvas = document.getElementById('bg-snow-canvas');
+        if (snowCanvas) snowCanvas.style.display = state.profile.snowEnabled ? 'block' : 'none';
+        const sw = document.getElementById('setting-snow-toggle');
+        if (sw) {
+          sw.classList.toggle('on', state.profile.snowEnabled);
+          sw.setAttribute('aria-checked', String(state.profile.snowEnabled));
+        }
+      }
+
+      function applyAvatarGradient() {
+        const idx = Math.max(0, Math.min(AVATAR_GRADIENTS.length - 1, state.profile.avatarGradIdx));
+        const avatarEl = document.getElementById('profile-avatar');
+        if (avatarEl) avatarEl.style.background = AVATAR_GRADIENTS[idx];
+        const wrap = document.getElementById('avatar-swatches');
+        if (wrap) {
+          wrap.querySelectorAll('.avatar-swatch').forEach((btn, i) => {
+            btn.classList.toggle('active', i === idx);
+          });
+        }
+      }
+
+      function renderQuickSettings() {
+        applySnowVisibility();
+        const themeSw = document.getElementById('setting-theme-toggle');
+        if (themeSw) {
+          const isDark = state.theme === 'dark';
+          themeSw.classList.toggle('on', isDark);
+          themeSw.setAttribute('aria-checked', String(isDark));
+        }
+
+        const langSel = document.getElementById('setting-lang-select');
+        if (langSel) {
+          langSel.innerHTML = Object.keys(LANGUAGES).map((key) => {
+            const cfg = LANGUAGES[key];
+            return `<option value="${key}">${cfg.flag} ${cfg.name}</option>`;
+          }).join('');
+          langSel.value = state.lang;
+        }
+
+        const swWrap = document.getElementById('avatar-swatches');
+        if (swWrap && !swWrap.hasChildNodes()) {
+          swWrap.innerHTML = AVATAR_GRADIENTS.map((grad, idx) =>
+            `<button type="button" class="avatar-swatch" data-grad-idx="${idx}" style="background:${grad};" aria-label="Avatar color ${idx + 1}"></button>`
+          ).join('');
+          swWrap.querySelectorAll('.avatar-swatch').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.profile.avatarGradIdx = Number(btn.getAttribute('data-grad-idx')) || 0;
+              storage.set('aiuzbx_avatar_grad', String(state.profile.avatarGradIdx));
+              applyAvatarGradient();
+              haptic('selection');
+            });
+          });
+        }
+        applyAvatarGradient();
+      }
+
+      function goProfileLevel(level, orderId = null) {
+        state.profile.level = level;
+        state.profile.selectedOrderId = orderId;
+        haptic('selection');
+        renderProfileSubStage(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function formatOrderDate(iso) {
+        try {
+          const d = new Date(iso);
+          return d.toLocaleString(state.lang === 'en' ? 'en-US' : 'ru-RU', {
+            day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+          });
+        } catch (_) {
+          return '';
+        }
+      }
+
+      function renderProfileSubStage(animate = false) {
+        const rootEl = document.getElementById('profile-root-view');
+        const subEl = document.getElementById('profile-sub-stage');
+        if (!rootEl || !subEl) return;
+
+        const t = LANGUAGES[state.lang].t;
+        const level = state.profile.level;
+        const animClass = animate ? ' tools-stage-anim' : '';
+
+        if (level === 'root') {
+          rootEl.style.display = 'block';
+          subEl.style.display = 'none';
+          subEl.innerHTML = '';
+          updateProfileCounts();
+          return;
+        }
+
+        rootEl.style.display = 'none';
+        subEl.style.display = 'block';
+
+        // SUB-VIEW 1: Buyurtmalar tarixi list (only Order # + Step 1 choice)
+        if (level === 'orders') {
+          const orders = getOrderHistory();
+          const listMarkup = orders.length === 0
+            ? `<div class="card glass prompt-empty">${escapeHtml(t.prof_orders_empty)}</div>`
+            : `<div class="tools-folder-list">${orders.map((ord) => {
+                const emoji = TYPE_EMOJIS[ord.typeIdx] || '🎬';
+                const typeLabel = (t.types && t.types[ord.typeIdx]) ? t.types[ord.typeIdx] : 'Video';
+                const ordTitle = (t.prof_order_num || '{n}-buyurtma').replace('{n}', String(ord.num || 1));
+                const dtStr = formatOrderDate(ord.createdAt);
+                return `
+                  <button type="button" class="tools-folder-card" data-open-order-id="${escapeHtml(ord.id)}">
+                    <span class="tools-folder-left">
+                      <span class="tools-folder-icon accent">${emoji}</span>
+                      <span>
+                        <div class="tools-folder-title">${escapeHtml(typeLabel)}</div>
+                        <div class="tools-folder-sub">${escapeHtml(ordTitle)}${dtStr ? ' • ' + escapeHtml(dtStr) : ''}</div>
+                      </span>
+                    </span>
+                    <span class="tools-folder-right">
+                      <span class="tools-chevron">›</span>
+                    </span>
+                  </button>
+                `;
+              }).join('')}</div>`;
+
+          subEl.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="prof-sub-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-prof-crumb="root">${escapeHtml(t.nav_profile || 'Profil')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(t.prof_orders_title)}</span>
+                </div>
+              </div>
+              ${listMarkup}
+            </div>
+          `;
+
+          document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('root'));
+          subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
+          subEl.querySelectorAll('[data-open-order-id]').forEach((btn) => {
+            btn.addEventListener('click', () => goProfileLevel('order_detail', btn.getAttribute('data-open-order-id')));
+          });
+          return;
+        }
+
+        // SUB-VIEW 2: Single Order Detail -> All 5 Steps
+        if (level === 'order_detail') {
+          const orders = getOrderHistory();
+          const ord = orders.find((o) => o.id === state.profile.selectedOrderId);
+          if (!ord) {
+            goProfileLevel('orders');
+            return;
+          }
+
+          const ordTitle = (t.prof_order_num || '{n}-buyurtma').replace('{n}', String(ord.num || 1));
+          const typeLabel = (t.types && t.types[ord.typeIdx]) ? `${TYPE_EMOJIS[ord.typeIdx] || '🎬'} ${t.types[ord.typeIdx]}` : '—';
+          const durLabel = (t.durations && t.durations[ord.durationIdx]) ? t.durations[ord.durationIdx] : '—';
+          const voiceLabel = ord.voice === 'yes'
+            ? `🎙️ ${t.voice_yes} (+${formatPrice(VOICE_EXTRA_UZS)})`
+            : `🎵 ${t.voice_no}`;
+          const dlLabel = (t.deadlines && t.deadlines[ord.deadlineIdx])
+            ? `${DEADLINE_EMOJIS[ord.deadlineIdx] || '📅'} ${t.deadlines[ord.deadlineIdx]}`
+            : '—';
+          const totalStr = ord.negotiable ? t.negotiable : formatPrice(ord.totalUzs || 0);
+          const depStr = formatPrice(ord.depositUzs || DEPOSIT_UZS);
+          const remStr = ord.negotiable ? t.negotiable : formatPrice(ord.remainingUzs || 0);
+
+          subEl.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="prof-sub-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-prof-crumb="root">${escapeHtml(t.nav_profile || 'Profil')}</button>
+                  <span>›</span>
+                  <button type="button" class="crumb-btn" data-prof-crumb="orders">${escapeHtml(t.prof_orders_title)}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(ordTitle)}</span>
+                </div>
+              </div>
+
+              <div class="tools-folder-list">
+                <div class="glass order-step-card">
+                  <div class="step-badge" style="margin-bottom:2px;width:fit-content;">${escapeHtml(t.step_1_badge)}</div>
+                  <div class="order-step-sub">${escapeHtml(t.sum_type)}</div>
+                  <div class="order-step-val">${escapeHtml(typeLabel)}</div>
+                </div>
+
+                <div class="glass order-step-card">
+                  <div class="step-badge" style="margin-bottom:2px;width:fit-content;">${escapeHtml(t.step_2_badge)}</div>
+                  <div class="order-step-sub">${escapeHtml(t.sum_duration)}</div>
+                  <div class="order-step-val">${escapeHtml(durLabel)}</div>
+                </div>
+
+                <div class="glass order-step-card">
+                  <div class="step-badge" style="margin-bottom:2px;width:fit-content;">${escapeHtml(t.step_3_badge)}</div>
+                  <div class="order-step-sub">${escapeHtml(t.sum_voice)}</div>
+                  <div class="order-step-val">${escapeHtml(voiceLabel)}</div>
+                </div>
+
+                <div class="glass order-step-card">
+                  <div class="step-badge" style="margin-bottom:2px;width:fit-content;">${escapeHtml(t.step_4_badge)}</div>
+                  <div class="order-step-sub">${escapeHtml(t.sum_deadline)}</div>
+                  <div class="order-step-val">${escapeHtml(dlLabel)}</div>
+                </div>
+
+                <div class="glass order-step-card">
+                  <div class="step-badge" style="margin-bottom:4px;width:fit-content;">${escapeHtml(t.step_5_badge)}</div>
+                  <div class="summary-row" style="padding:4px 0;">
+                    <span class="s-label">${escapeHtml(t.sum_total)}</span>
+                    <span class="s-val" style="color:var(--accent);">${escapeHtml(totalStr)}</span>
+                  </div>
+                  <div class="summary-row" style="padding:4px 0;">
+                    <span class="s-label">${escapeHtml(t.sum_deposit)}</span>
+                    <span class="s-val">${escapeHtml(depStr)}</span>
+                  </div>
+                  <div class="summary-row" style="padding:4px 0;">
+                    <span class="s-label">${escapeHtml(t.sum_remaining)}</span>
+                    <span class="s-val">${escapeHtml(remStr)}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('orders'));
+          subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
+          subEl.querySelector('[data-prof-crumb="orders"]').addEventListener('click', () => goProfileLevel('orders'));
+          return;
+        }
+
+        // SUB-VIEW 3: Saqlangan promptlar
+        if (level === 'saved') {
+          const savedList = getSavedPrompts();
+          const listMarkup = savedList.length === 0
+            ? `<div class="card glass prompt-empty">${escapeHtml(t.prof_saved_empty)}</div>`
+            : `<div class="prompt-list" style="margin-top:0;">${savedList.map((item, idx) => {
+                const numStr = String(idx + 1).padStart(2, '0');
+                const pfLabel = item.platform === 'gemini' ? 'Gemini' : 'ChatGPT';
+                const catLabel = item.cat === 'video' ? (t.prompt_cat_video || '🎬 Video') : (t.prompt_cat_image || '🖼️ Rasm');
+                const catClass = item.cat === 'video' ? ' video' : '';
+                return `
+                  <div class="glass prompt-card">
+                    <div class="prompt-card-head">
+                      <div class="prompt-card-title-wrap">
+                        <span class="prompt-num">${numStr}</span>
+                        <div class="prompt-title">${escapeHtml(item.title)}</div>
+                      </div>
+                      <span class="prompt-cat-badge${catClass}">${pfLabel} • ${catLabel}</span>
+                    </div>
+                    <div class="prompt-text-box">${escapeHtml(item.text)}</div>
+                    <div class="prompt-actions-row">
+                      <button type="button" class="prompt-copy-btn">
+                        <span>📋</span>
+                        <span class="prompt-copy-label">${escapeHtml(t.prompt_copy_btn || 'Nusxalash')}</span>
+                      </button>
+                      <button type="button" class="prompt-like-btn liked" data-unlike-platform="${escapeHtml(item.platform)}" data-unlike-cat="${escapeHtml(item.cat)}" data-unlike-title="${escapeHtml(item.title)}" aria-label="Remove saved prompt">❤️</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}</div>`;
+
+          subEl.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="prof-sub-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-prof-crumb="root">${escapeHtml(t.nav_profile || 'Profil')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(t.prof_saved_title)}</span>
+                </div>
+              </div>
+              ${listMarkup}
+            </div>
+          `;
+
+          document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('root'));
+          subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
+
+          subEl.querySelectorAll('.prompt-copy-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const rawText = btn.closest('.prompt-card').querySelector('.prompt-text-box').textContent;
+              copyToClipboard(rawText);
+              haptic('success');
+              const labelEl = btn.querySelector('.prompt-copy-label');
+              btn.classList.add('copied');
+              if (labelEl) labelEl.textContent = '✓ ' + (t.prompt_copied_btn || 'Nusxalandi');
+              showToast(t.prompt_copied_toast || 'Prompt nusxalandi!', 'success');
+              setTimeout(() => {
+                btn.classList.remove('copied');
+                if (labelEl) labelEl.textContent = t.prompt_copy_btn || 'Nusxalash';
+              }, 1600);
+            });
+          });
+
+          subEl.querySelectorAll('.prompt-like-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const pf = btn.getAttribute('data-unlike-platform');
+              const ct = btn.getAttribute('data-unlike-cat');
+              const tl = btn.getAttribute('data-unlike-title');
+              toggleSavedPrompt({ platform: pf, cat: ct, title: tl, text: '' });
+              if (state.tools.level === 'list') renderPromptCardsOnly();
+              haptic('selection');
+              showToast(t.prof_unliked_toast || 'Olib tashlandi');
+            });
+          });
+        }
+      }
+
+      document.getElementById('profile-open-orders-btn').addEventListener('click', () => goProfileLevel('orders'));
+      document.getElementById('profile-open-saved-btn').addEventListener('click', () => goProfileLevel('saved'));
+
+      document.getElementById('setting-snow-toggle').addEventListener('click', () => {
+        state.profile.snowEnabled = !state.profile.snowEnabled;
+        storage.set('aiuzbx_snow_enabled', state.profile.snowEnabled ? '1' : '0');
+        applySnowVisibility();
+        haptic('selection');
+      });
+
+      document.getElementById('setting-theme-toggle').addEventListener('click', () => {
+        haptic('selection');
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      document.getElementById('setting-lang-select').addEventListener('change', (e) => {
+        const chosen = e.target.value;
+        if (!LANGUAGES[chosen]) return;
+        state.lang = chosen;
+        storage.set('aiuzbx_lang', chosen);
+        haptic('selection');
+        applyLanguage();
+      });
+
+      document.getElementById('profile-logout-btn').addEventListener('click', () => {
+        storage.remove(USER_PROFILE_KEY);
+        initProfile();
+        updateProfileMeta();
+        haptic('medium');
+        showToast(LANGUAGES[state.lang].t.prof_logout_toast || 'Akkauntdan chiqildi');
+        openAuthModal(false);
+      });
       document.getElementById('profile-admin-btn').addEventListener('click', () => {
         haptic('light');
         openTelegramLink(`https://t.me/${ADMIN_USERNAME}`);
@@ -6705,6 +7585,9 @@
         if (!saved) {
           document.getElementById('profile-name').textContent = cfg.t.guest_name;
         }
+        updateProfileCounts();
+        renderQuickSettings();
+        if (state.profile.level !== 'root') renderProfileSubStage(false);
       }
 
       /* ========================================================================
@@ -6772,6 +7655,10 @@
         if (newIdx === oldIdx && !fromScrub) {
           if (newIdx === 3 && state.tools.level !== 'root') {
             goToolsLevel('root');
+            return;
+          }
+          if (newIdx === 4 && state.profile.level !== 'root') {
+            goProfileLevel('root');
             return;
           }
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7185,7 +8072,7 @@
 
         function animate(now) {
           requestAnimationFrame(animate);
-          if (document.visibilityState === 'hidden') {
+          if (document.visibilityState === 'hidden' || !state.profile.snowEnabled) {
             lastTs = now;
             return;
           }
