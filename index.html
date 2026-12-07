@@ -2723,18 +2723,71 @@
       min-width: 0;
     }
 
-    .agent-avatar {
-      width: 38px;
-      height: 38px;
+    .home-agent-card {
+      width: 100%;
+      border-radius: 24px;
+      padding: 15px 15px;
+      margin-bottom: 14px;
+      border: 1.3px solid rgba(10, 122, 255, 0.36);
+      background: linear-gradient(135deg, var(--glass-bg-strong) 0%, rgba(10, 122, 255, 0.14) 55%, rgba(99, 102, 241, 0.14) 100%);
+      backdrop-filter: blur(26px) saturate(195%);
+      -webkit-backdrop-filter: blur(26px) saturate(195%);
+      box-shadow: 0 12px 30px rgba(10, 122, 255, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.2s var(--spring), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .home-agent-card:active {
+      transform: scale(0.97);
+    }
+
+    .home-agent-logo-wrap {
+      width: 54px;
+      height: 54px;
       border-radius: 50%;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #1283ff 0%, #38bdf8 55%, #8b5cf6 100%);
-      color: #ffffff;
-      font-size: 18px;
-      box-shadow: 0 6px 16px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      filter: drop-shadow(0 6px 14px rgba(10, 122, 255, 0.34));
+    }
+
+    .home-agent-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 3px;
+    }
+
+    .home-agent-online-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+    }
+
+    .agent-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 5px 12px rgba(10, 122, 255, 0.32));
     }
 
     .agent-name {
@@ -3422,6 +3475,7 @@
            TAB 0: ASOSIY (HOME)
            ==================================================================== -->
       <section class="tab-view active" id="view-home" data-tab="0">
+        <div id="home-root-view">
         <div class="card glass hero-card">
           <div class="hero-top">
             <div class="hero-logo-wrap" id="hero-logo-slot"></div>
@@ -3436,6 +3490,23 @@
             <span data-i18n="hero_cta">Video buyurtma berish</span>
           </button>
         </div>
+
+        <!-- Featured AIUZBX Agent Card on Home -->
+        <button type="button" class="home-agent-card" id="home-open-agent-btn">
+          <span class="tools-folder-left">
+            <span class="home-agent-logo-wrap" id="home-agent-logo-slot"></span>
+            <span>
+              <div class="home-agent-title-row">
+                <span class="tools-folder-title" style="margin-bottom:0;" data-i18n="agent_title">AIUZBX Agent</span>
+                <span class="home-agent-online-pill"><span class="agent-online-dot"></span>AI</span>
+              </div>
+              <div class="tools-folder-sub" data-i18n="agent_card_sub">Har qanday savol va g‘oya bo‘yicha shaxsiy AI yordamchi</div>
+            </span>
+          </span>
+          <span class="tools-folder-right">
+            <span class="tools-chevron">›</span>
+          </span>
+        </button>
 
         <h2 class="section-heading" data-i18n="home_sections_title">Bo‘limlar</h2>
         <div class="quick-grid">
@@ -3510,6 +3581,8 @@
             </div>
           </div>
         </div>
+        </div>
+        <div id="home-agent-stage" style="display:none;"></div>
       </section>
 
       <!-- ====================================================================
@@ -4270,7 +4343,56 @@
       document.getElementById('course-logo-front').innerHTML = createLogoSVG('crsf', 70);
       document.getElementById('course-logo-back').innerHTML = createLogoSVG('crsb', 70);
       document.getElementById('pay-logo-slot').innerHTML = createLogoSVG('payl', 46);
+      function createAgentLogoSVG(uid, sizePx) {
+        return `
+          <svg width="${sizePx}" height="${sizePx}" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="AIUZBX Agent Logo">
+            <defs>
+              <radialGradient id="ag-bg-${uid}" cx="32%" cy="26%" r="76%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="60%" stop-color="#e5f2ff"/>
+                <stop offset="100%" stop-color="#b9dcff"/>
+              </radialGradient>
+              <linearGradient id="ag-rim-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="50%" stop-color="#0a7aff"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+              <linearGradient id="ag-ai-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0ea5e9"/>
+                <stop offset="52%" stop-color="#0051d5"/>
+                <stop offset="100%" stop-color="#312e81"/>
+              </linearGradient>
+              <linearGradient id="ag-spark-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#6366f1"/>
+              </linearGradient>
+              <linearGradient id="ag-pill-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0a7aff"/>
+                <stop offset="100%" stop-color="#1e1b4b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="94" fill="url(#ag-bg-${uid})" stroke="url(#ag-rim-${uid})" stroke-width="7"/>
+            <circle cx="100" cy="100" r="83" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="5 7" opacity="0.55"/>
+            <path d="M22 124 C56 168, 144 172, 180 116" fill="none" stroke="#60a5fa" stroke-width="4.5" opacity="0.55" stroke-linecap="round"/>
+            <path d="M28 66 C56 24, 138 22, 172 60" fill="none" stroke="#ffffff" stroke-width="5" opacity="0.92" stroke-linecap="round"/>
+            <!-- Iconic AI monogram from AIUZBX logo -->
+            <path d="M40 116 L76 42 Q81 33 91 33 L99 33 Q108 33 112 42 L134 116 L108 116 L103 100 C92 90 74 90 63 103 L56 116 Z M82 80 L97 80 L90 57 Z" fill="url(#ag-ai-${uid})"/>
+            <rect x="136" y="69" width="24" height="47" rx="8" fill="url(#ag-ai-${uid})"/>
+            <!-- Glowing 4-point AI Agent Star replacing the i-dot -->
+            <path d="M148 27 L153.5 42.5 L169 48 L153.5 53.5 L148 69 L142.5 53.5 L127 48 L142.5 42.5 Z" fill="url(#ag-spark-${uid})"/>
+            <circle cx="148" cy="48" r="4" fill="#ffffff"/>
+            <!-- Secondary micro AI sparkle -->
+            <path d="M44 48 L46.5 55 L53.5 57.5 L46.5 60 L44 67 L41.5 60 L34.5 57.5 L41.5 55 Z" fill="#0ea5e9" opacity="0.88"/>
+            <!-- AGENT capsule badge in the UZB brand slot -->
+            <rect x="44" y="130" width="112" height="34" rx="17" fill="url(#ag-pill-${uid})"/>
+            <text x="100" y="153" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="21" letter-spacing="3" fill="#ffffff">AGENT</text>
+          </svg>
+        `;
+      }
+
       document.getElementById('auth-logo-slot').innerHTML = createLogoSVG('auth', 52);
+      const homeAgSlot = document.getElementById('home-agent-logo-slot');
+      if (homeAgSlot) homeAgSlot.innerHTML = createAgentLogoSVG('hmag', 54);
 
       // Safe localStorage wrapper
       const storage = {
@@ -6066,6 +6188,9 @@
         lang: LANGUAGES[savedLang] ? savedLang : 'uz',
         theme: storage.get('aiuzbx_theme', (tg && tg.colorScheme === 'dark') ? 'dark' : 'light'),
         activeTab: 0,
+        home: {
+          level: 'root'
+        },
         course: {
           uzbekAck: false,
           openFaqIdx: 0
@@ -7001,6 +7126,7 @@
         updateProfileMeta();
         renderProfileFaq();
         renderToolsSection();
+        if (state.home.level === 'agent') renderHomeAgentStage(false);
         requestAnimationFrame(() => positionPill(state.activeTab, false));
       }
 
@@ -7526,7 +7652,109 @@
         state.tools.agentTyping = false;
         state.tools.agentMessages.push({ role: 'bot', ...replyObj });
         haptic('success');
-        if (state.tools.level === 'agent') renderAgentMessages();
+        if (state.home.level === 'agent') renderAgentMessages();
+      }
+
+      function goHomeLevel(level) {
+        state.home.level = level;
+        haptic('selection');
+        renderHomeAgentStage(true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderHomeAgentStage(animate = false) {
+        const rootEl = document.getElementById('home-root-view');
+        const stage = document.getElementById('home-agent-stage');
+        if (!rootEl || !stage) return;
+
+        if (state.home.level !== 'agent') {
+          rootEl.style.display = 'block';
+          stage.style.display = 'none';
+          stage.innerHTML = '';
+          return;
+        }
+
+        const t = LANGUAGES[state.lang].t;
+        const animClass = animate ? ' tools-stage-anim' : '';
+        const chips = Array.isArray(t.agent_chips) ? t.agent_chips : [];
+        const showChips = state.tools.agentMessages.length === 0;
+
+        rootEl.style.display = 'none';
+        stage.style.display = 'block';
+        stage.innerHTML = `
+          <div class="${animClass}">
+            <div class="tools-nav-bar">
+              <button type="button" class="tools-back-btn" id="home-agent-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+              <div class="tools-breadcrumb">
+                <button type="button" class="crumb-btn" data-home-crumb="root">${escapeHtml(t.nav_home || 'Asosiy')}</button>
+                <span>›</span>
+                <span class="crumb-active">${escapeHtml(t.agent_title || 'AIUZBX Agent')}</span>
+              </div>
+            </div>
+
+            <div class="glass agent-shell">
+              <div class="agent-head">
+                <div class="agent-head-left">
+                  <div class="agent-avatar">${createAgentLogoSVG('aghd', 42)}</div>
+                  <div>
+                    <div class="agent-name">${escapeHtml(t.agent_title || 'AIUZBX Agent')}</div>
+                    <div class="agent-status">
+                      <span class="agent-online-dot"></span>
+                      <span>${escapeHtml(t.agent_status || 'Online • AIUZBX')}</span>
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="agent-reset-btn" id="agent-reset-btn">
+                  <span>↺</span>
+                  <span>${escapeHtml(t.agent_reset || 'Yangi')}</span>
+                </button>
+              </div>
+
+              <div class="agent-messages" id="agent-messages"></div>
+
+              ${showChips ? `<div class="agent-chips" id="agent-chips">${chips.map((c) => `<button type="button" class="agent-chip">${escapeHtml(c)}</button>`).join('')}</div>` : ''}
+
+              <form class="agent-composer" id="agent-form">
+                <div class="agent-input-row">
+                  <input type="text" id="agent-input" class="agent-input" placeholder="${escapeHtml(t.agent_placeholder || 'Savolingiz yoki g‘oyangizni yozing...')}" autocomplete="off" />
+                  <button type="submit" class="agent-send-btn" id="agent-send-btn" aria-label="Send">↑</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('home-agent-back-btn').addEventListener('click', () => goHomeLevel('root'));
+        stage.querySelector('[data-home-crumb="root"]').addEventListener('click', () => goHomeLevel('root'));
+        document.getElementById('agent-reset-btn').addEventListener('click', () => {
+          state.tools.agentMessages = [];
+          state.tools.agentTyping = false;
+          haptic('selection');
+          renderHomeAgentStage(false);
+        });
+
+        stage.querySelectorAll('.agent-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const txt = chip.textContent.replace(/^[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9]+/, '').trim() || chip.textContent.trim();
+            handleAgentSend(txt);
+          });
+        });
+
+        document.getElementById('agent-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('agent-input');
+          const val = (inp && inp.value || '').trim();
+          if (!val || state.tools.agentTyping) return;
+          inp.value = '';
+          handleAgentSend(val);
+        });
+
+        renderAgentMessages();
+      }
+
+      const homeOpenAgentBtn = document.getElementById('home-open-agent-btn');
+      if (homeOpenAgentBtn) {
+        homeOpenAgentBtn.addEventListener('click', () => goHomeLevel('agent'));
       }
 
       function goToolsLevel(level, platform = null, category = null) {
@@ -7631,24 +7859,10 @@
         const platformLabel = platform === 'gemini' ? 'Gemini' : 'ChatGPT';
         const catLabel = category === 'video' ? (t.tools_videos_title || 'Videolar') : (t.tools_images_title || 'Rasmlar');
 
-        // LEVEL 0: Foydali root -> AIUZBX Agent (Gemini) + Promptlar
+        // LEVEL 0: Foydali root -> Promptlar (AIUZBX Agent moved to Home/Asosiy)
         if (level === 'root') {
           stage.innerHTML = `
             <div class="tools-folder-list${animClass}">
-              <button type="button" class="tools-folder-card" id="open-agent-folder-btn">
-                <span class="tools-folder-left">
-                  <span class="tools-folder-icon purple">🤖</span>
-                  <span>
-                    <div class="tools-folder-title">${escapeHtml(t.agent_title || 'AIUZBX Agent')}</div>
-                    <div class="tools-folder-sub">${escapeHtml(t.agent_card_sub || 'Har qanday savol va g‘oya bo‘yicha shaxsiy AI yordamchi')}</div>
-                  </span>
-                </span>
-                <span class="tools-folder-right">
-                  <span class="tools-count-pill">${escapeHtml(t.agent_badge || 'AI')}</span>
-                  <span class="tools-chevron">›</span>
-                </span>
-              </button>
-
               <button type="button" class="tools-folder-card" id="open-prompts-folder-btn">
                 <span class="tools-folder-left">
                   <span class="tools-folder-icon accent">✨</span>
@@ -7664,88 +7878,9 @@
               </button>
             </div>
           `;
-          document.getElementById('open-agent-folder-btn').addEventListener('click', () => {
-            goToolsLevel('agent');
-          });
           document.getElementById('open-prompts-folder-btn').addEventListener('click', () => {
             goToolsLevel('prompts');
           });
-          return;
-        }
-
-        // LEVEL AGENT: AIUZBX Agent Chat UI (Gemini-ready design prototype)
-        if (level === 'agent') {
-          const chips = Array.isArray(t.agent_chips) ? t.agent_chips : [];
-          const showChips = state.tools.agentMessages.length === 0;
-          stage.innerHTML = `
-            <div class="${animClass}">
-              <div class="tools-nav-bar">
-                <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
-                <div class="tools-breadcrumb">
-                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Foydali')}</button>
-                  <span>›</span>
-                  <span class="crumb-active">${escapeHtml(t.agent_title || 'AIUZBX Agent')}</span>
-                </div>
-              </div>
-
-              <div class="glass agent-shell">
-                <div class="agent-head">
-                  <div class="agent-head-left">
-                    <div class="agent-avatar">🤖</div>
-                    <div>
-                      <div class="agent-name">${escapeHtml(t.agent_title || 'AIUZBX Agent')}</div>
-                      <div class="agent-status">
-                        <span class="agent-online-dot"></span>
-                        <span>${escapeHtml(t.agent_status || 'Online • AIUZBX')}</span>
-                      </div>
-                    </div>
-                  </div>
-                  <button type="button" class="agent-reset-btn" id="agent-reset-btn">
-                    <span>↺</span>
-                    <span>${escapeHtml(t.agent_reset || 'Yangi')}</span>
-                  </button>
-                </div>
-
-                <div class="agent-messages" id="agent-messages"></div>
-
-                ${showChips ? `<div class="agent-chips" id="agent-chips">${chips.map((c) => `<button type="button" class="agent-chip">${escapeHtml(c)}</button>`).join('')}</div>` : ''}
-
-                <form class="agent-composer" id="agent-form">
-                  <div class="agent-input-row">
-                    <input type="text" id="agent-input" class="agent-input" placeholder="${escapeHtml(t.agent_placeholder || 'Savolingiz yoki g‘oyangizni yozing...')}" autocomplete="off" />
-                    <button type="submit" class="agent-send-btn" id="agent-send-btn" aria-label="Send">↑</button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          `;
-
-          document.getElementById('tools-back-btn').addEventListener('click', () => goToolsLevel('root'));
-          stage.querySelector('[data-crumb="root"]').addEventListener('click', () => goToolsLevel('root'));
-          document.getElementById('agent-reset-btn').addEventListener('click', () => {
-            state.tools.agentMessages = [];
-            state.tools.agentTyping = false;
-            haptic('selection');
-            renderToolsSection(false);
-          });
-
-          stage.querySelectorAll('.agent-chip').forEach((chip) => {
-            chip.addEventListener('click', () => {
-              const txt = chip.textContent.replace(/^[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9]+/, '').trim() || chip.textContent.trim();
-              handleAgentSend(txt);
-            });
-          });
-
-          document.getElementById('agent-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const inp = document.getElementById('agent-input');
-            const val = (inp && inp.value || '').trim();
-            if (!val || state.tools.agentTyping) return;
-            inp.value = '';
-            handleAgentSend(val);
-          });
-
-          renderAgentMessages();
           return;
         }
 
@@ -8630,6 +8765,10 @@
         triggerTabBubble(newIdx);
 
         if (newIdx === oldIdx && !fromScrub) {
+          if (newIdx === 0 && state.home.level !== 'root') {
+            goHomeLevel('root');
+            return;
+          }
           if (newIdx === 3 && state.tools.level !== 'root') {
             goToolsLevel('root');
             return;
@@ -8660,7 +8799,10 @@
       }
 
       document.getElementById('hero-order-btn').addEventListener('click', () => switchTab(2));
-      document.getElementById('brand-home-trigger').addEventListener('click', () => switchTab(0));
+      document.getElementById('brand-home-trigger').addEventListener('click', () => {
+        if (state.home.level !== 'root') goHomeLevel('root');
+        switchTab(0);
+      });
       document.querySelectorAll('[data-go-tab]').forEach((el) => {
         el.addEventListener('click', () => switchTab(Number(el.getAttribute('data-go-tab'))));
       });
