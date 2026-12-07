@@ -2695,6 +2695,326 @@
     }
 
     /* ==========================================================================
+       AIUZBX AGENT CHAT UI (LIQUID GLASS)
+       ========================================================================== */
+    .agent-shell {
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 460px;
+      max-height: calc(100dvh - 235px);
+    }
+
+    .agent-head {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--glass-bg-strong);
+    }
+
+    .agent-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .agent-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1283ff 0%, #38bdf8 55%, #8b5cf6 100%);
+      color: #ffffff;
+      font-size: 18px;
+      box-shadow: 0 6px 16px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    .agent-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .agent-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .agent-online-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+      flex-shrink: 0;
+    }
+
+    .agent-reset-btn {
+      border: 1px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+      transition: transform 0.18s var(--spring);
+    }
+
+    .agent-reset-btn:active {
+      transform: scale(0.94);
+    }
+
+    .agent-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      scroll-behavior: smooth;
+    }
+
+    .agent-msg {
+      display: flex;
+      flex-direction: column;
+      max-width: 88%;
+      animation: toolsFadeSlide 0.24s var(--smooth) forwards;
+    }
+
+    .agent-msg.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .agent-msg.bot {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .agent-bubble {
+      border-radius: 20px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      word-break: break-word;
+    }
+
+    .agent-msg.user .agent-bubble {
+      background: linear-gradient(135deg, #1283ff 0%, #0054db 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 8px 20px var(--accent-glow);
+      font-weight: 600;
+    }
+
+    .agent-msg.bot .agent-bubble {
+      background: var(--glass-bg-strong);
+      color: var(--text-primary);
+      border: 1px solid var(--glass-border);
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 6px 18px rgba(15, 28, 51, 0.08);
+    }
+
+    .agent-guide-list {
+      margin: 8px 0;
+      padding-left: 16px;
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .agent-guide-list li + li {
+      margin-top: 4px;
+    }
+
+    .agent-prompt-card {
+      margin-top: 9px;
+      border-radius: 14px;
+      padding: 10px 11px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+    }
+
+    .agent-prompt-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+
+    .agent-prompt-text {
+      font-size: 12.2px;
+      line-height: 1.46;
+      color: var(--text-primary);
+      margin-bottom: 9px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .agent-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding: 0 13px 10px;
+    }
+
+    .agent-chip {
+      border: 1px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.18s var(--spring), background 0.2s ease;
+    }
+
+    .agent-chip:active {
+      transform: scale(0.95);
+    }
+
+    .agent-typing {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 11px 15px;
+    }
+
+    .agent-typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.4;
+      animation: agentDotPulse 1.1s infinite ease-in-out;
+    }
+
+    .agent-typing span:nth-child(2) { animation-delay: 0.18s; }
+    .agent-typing span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes agentDotPulse {
+      0%, 80%, 100% { transform: scale(0.75); opacity: 0.35; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+
+    .agent-composer {
+      padding: 10px 12px 12px;
+      border-top: 1px solid var(--divider);
+      background: var(--glass-bg-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .agent-mode-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .agent-mode-pill {
+      border: 1px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .agent-mode-pill.active {
+      background: var(--chip-active-bg);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+
+    .agent-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .agent-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 14px;
+      border-radius: 18px;
+      border: 1.2px solid var(--glass-border);
+      background: var(--chip-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .agent-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .agent-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(10, 122, 255, 0.20);
+    }
+
+    .agent-send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: linear-gradient(135deg, #1283ff 0%, #0054db 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px var(--accent-glow);
+      transition: transform 0.18s var(--spring), opacity 0.2s ease;
+    }
+
+    .agent-send-btn:active {
+      transform: scale(0.92);
+    }
+
+    .agent-send-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* ==========================================================================
        10. FLOATING TELEGRAM iOS/iPadOS LIQUID GLASS 5-TAB BOTTOM BAR
        ========================================================================== */
     .bottom-nav-wrap {
@@ -5631,9 +5951,123 @@
           prof_share_text: 'AIUZBX web-goşundysy — AI wideo sargyt, kurslar we 100 taýýar prompt bir ýerde:'
         }
       };
+      const AGENT_I18N = {
+        uz: {
+          agent_title: 'AIUZBX Agent',
+          agent_card_sub: 'Rasm va video yaratish bo‘yicha shaxsiy Gemini yordamchi',
+          agent_badge: 'Gemini AI',
+          agent_status: 'Online • Gemini',
+          agent_reset: 'Yangi',
+          agent_mode_image: '🖼️ Rasm',
+          agent_mode_video: '🎬 Video',
+          agent_placeholder: 'G‘oyangizni yozing... (masalan: Qorbobo)',
+          agent_welcome: 'Salom! Men <b>AIUZBX Agent</b>man. Qanday rasm yoki video yasamoqchisiz? G‘oyangizni yozing — men sizga qadamma-qadam ko‘rsatma va Gemini uchun tayyor prompt beraman!',
+          agent_chips: ['🎅 Qorbobo rasmi', '🛍️ Mahsulot reklamasi', '🎬 Reels g‘oyasi', '🚗 Kelajak avtomobili'],
+          agent_guide_head: '«{idea}» uchun ko‘rsatma:',
+          agent_prompt_label: 'Gemini uchun tayyor prompt',
+          agent_tip_image: ['Eng aniq natija uchun Gemini yoki Nano Banana’ga pastdagi promptni nusxalab kiriting.', 'Yorug‘lik va uslubni o‘zingizga moslab (masalan, 3D yoki kinematik) o‘zgartirishingiz mumkin.', 'Format sifatida Stories/Reels uchun 9:16, post uchun 4:5 tanlang.'],
+          agent_tip_video: ['Gemini / Veo video bo‘limiga pastdagi ssenariy-promptni joylang.', 'Kamera harakati va sekinlashtirish (slow motion) effekti video sifatini keskin oshiradi.', 'Video tayyor bo‘lgach CapCut’da yengil rang va musiqa qo‘shing.']
+        },
+        ru: {
+          agent_title: 'AIUZBX Agent',
+          agent_card_sub: 'Персональный Gemini-помощник для фото и видео',
+          agent_badge: 'Gemini AI',
+          agent_status: 'Онлайн • Gemini',
+          agent_reset: 'Новый',
+          agent_mode_image: '🖼️ Фото',
+          agent_mode_video: '🎬 Видео',
+          agent_placeholder: 'Опишите идею... (например: Дед Мороз)',
+          agent_welcome: 'Привет! Я <b>AIUZBX Agent</b>. Какое фото или видео вы хотите создать? Напишите идею — я дам пошаговую инструкцию и готовый промпт для Gemini!',
+          agent_chips: ['🎅 Фото Деда Мороза', '🛍️ Реклама товара', '🎬 Идея для Reels', '🚗 Авто будущего'],
+          agent_guide_head: 'Инструкция для «{idea}»:',
+          agent_prompt_label: 'Готовый промпт для Gemini',
+          agent_tip_image: ['Скопируйте промпт ниже и вставьте в Gemini для лучшего результата.', 'Вы можете уточнить стиль (3D, кино, реализм) и освещение.', 'Выберите формат 9:16 для Reels/Stories или 4:5 для поста.'],
+          agent_tip_video: ['Вставьте готовый видео-промпт ниже в Gemini / Veo.', 'Плавное движение камеры и свет делают ролик кинематографичным.', 'После генерации добавьте музыку и цветокоррекцию в CapCut.']
+        },
+        kk: {
+          agent_title: 'AIUZBX Agent',
+          agent_card_sub: 'Сурет пен бейне жасауға арналған Gemini көмекшісі',
+          agent_badge: 'Gemini AI',
+          agent_status: 'Онлайн • Gemini',
+          agent_reset: 'Жаңа',
+          agent_mode_image: '🖼️ Сурет',
+          agent_mode_video: '🎬 Бейне',
+          agent_placeholder: 'Идеяңызды жазыңыз... (мысалы: Аяз ата)',
+          agent_welcome: 'Сәлем! Мен <b>AIUZBX Agent</b>-пін. Қандай сурет немесе бейне жасағыңыз келеді? Идеяңызды жазыңыз — мен нұсқаулық пен Gemini-ге дайын промпт беремін!',
+          agent_chips: ['🎅 Аяз ата суреті', '🛍️ Өнім жарнамасы', '🎬 Reels идеясы', '🚗 Болашақ көлігі'],
+          agent_guide_head: '«{idea}» бойынша нұсқаулық:',
+          agent_prompt_label: 'Gemini үшін дайын промпт',
+          agent_tip_image: ['Төмендегі промптты көшіріп, Gemini-ге енгізіңіз.', 'Стиль мен жарықты өз қалауыңызша өзгерте аласыз.', 'Reels үшін 9:16, пост үшін 4:5 форматын таңдаңыз.'],
+          agent_tip_video: ['Төмендегі бейне-промптты Gemini / Veo бөліміне қойыңыз.', 'Камера қозғалысы бейнені кино деңгейіне жеткізеді.', 'Дайын болған соң CapCut-та музыка қосыңыз.']
+        },
+        tg: {
+          agent_title: 'AIUZBX Agent',
+          agent_card_sub: 'Ёрдамчии шахсии Gemini барои расм ва видео',
+          agent_badge: 'Gemini AI',
+          agent_status: 'Онлайн • Gemini',
+          agent_reset: 'Нав',
+          agent_mode_image: '🖼️ Расм',
+          agent_mode_video: '🎬 Видео',
+          agent_placeholder: 'Ғояатонро нависед... (масалан: Бобои Барфӣ)',
+          agent_welcome: 'Салом! Ман <b>AIUZBX Agent</b> ҳастам. Кадом расм ё видео сохтан мехоҳед? Ғояатонро нависед — ман дастур ва промпти тайёр барои Gemini медиҳам!',
+          agent_chips: ['🎅 Расми Бобои Барфӣ', '🛍️ Рекламаи маҳсулот', '🎬 Ғоя барои Reels', '🚗 Мошини оянда'],
+          agent_guide_head: 'Дастур барои «{idea}»:',
+          agent_prompt_label: 'Промпти тайёр барои Gemini',
+          agent_tip_image: ['Промпти поёнро нусхабардорӣ карда ба Gemini гузоред.', 'Услуб ва равшаниро мувофиқи хоҳишатон тағйир диҳед.', 'Барои Reels андозаи 9:16 ва барои пост 4:5 интихоб кунед.'],
+          agent_tip_video: ['Промпти видеои поёнро ба Gemini / Veo ворид кунед.', 'Ҳаракати ҳамвори камера сифати видеоро баланд мекунад.', 'Пас аз омода шудан дар CapCut мусиқӣ илова кунед.']
+        },
+        en: {
+          agent_title: 'AIUZBX Agent',
+          agent_card_sub: 'Your personal Gemini assistant for images & videos',
+          agent_badge: 'Gemini AI',
+          agent_status: 'Online • Gemini',
+          agent_reset: 'New',
+          agent_mode_image: '🖼️ Image',
+          agent_mode_video: '🎬 Video',
+          agent_placeholder: 'Describe your idea... (e.g. Santa Claus)',
+          agent_welcome: 'Hi! I’m <b>AIUZBX Agent</b>. What image or video would you like to create? Type your idea and I’ll give you step-by-step guidance plus a ready Gemini prompt!',
+          agent_chips: ['🎅 Santa Claus', '🛍️ Product Ad', '🎬 Reels Idea', '🚗 Futuristic Car'],
+          agent_guide_head: 'Guide for “{idea}”:',
+          agent_prompt_label: 'Ready Gemini Prompt',
+          agent_tip_image: ['Copy the prompt below and paste it into Gemini for crisp results.', 'You can tweak the style (3D, cinematic, photorealistic) anytime.', 'Pick 9:16 for Reels/Stories or 4:5 for feed posts.'],
+          agent_tip_video: ['Paste the video prompt below into Gemini / Veo.', 'Smooth camera motion and dramatic lighting elevate the result.', 'Finish with music and light color grading in CapCut.']
+        },
+        ky: {
+          agent_title: 'AIUZBX Agent',
+          agent_card_sub: 'Сүрөт жана видео жасоо боюнча Gemini жардамчысы',
+          agent_badge: 'Gemini AI',
+          agent_status: 'Онлайн • Gemini',
+          agent_reset: 'Жаңы',
+          agent_mode_image: '🖼️ Сүрөт',
+          agent_mode_video: '🎬 Видео',
+          agent_placeholder: 'Идеяңызды жазыңыз... (мисалы: Аяз ата)',
+          agent_welcome: 'Салам! Мен <b>AIUZBX Agent</b>мин. Кандай сүрөт же видео жасагыңыз келет? Идеяңызды жазыңыз — мен нускама жана Gemini үчүн даяр промпт берем!',
+          agent_chips: ['🎅 Аяз ата сүрөтү', '🛍️ Өнүм жарнамасы', '🎬 Reels идеясы', '🚗 Келечек унаасы'],
+          agent_guide_head: '«{idea}» боюнча нускама:',
+          agent_prompt_label: 'Gemini үчүн даяр промпт',
+          agent_tip_image: ['Төмөнкү промптты көчүрүп Gemini’ге киргизиңиз.', 'Стиль жана жарыкты өз каалооңузча өзгөртө аласыз.', 'Reels үчүн 9:16, пост үчүн 4:5 форматын тандаңыз.'],
+          agent_tip_video: ['Төмөнкү видео-промптты Gemini / Veo бөлүмүнө коюңуз.', 'Камеранын жумшак кыймылы видеону көрктүү кылат.', 'Даяр болгондо CapCut’та музыка кошуңуз.']
+        },
+        tk: {
+          agent_title: 'AIUZBX Agent',
+          agent_card_sub: 'Surat we wideo döretmek üçin Gemini kömekçisi',
+          agent_badge: 'Gemini AI',
+          agent_status: 'Onlaýn • Gemini',
+          agent_reset: 'Täze',
+          agent_mode_image: '🖼️ Surat',
+          agent_mode_video: '🎬 Wideo',
+          agent_placeholder: 'Pikiriňizi ýazyň... (meselem: Aýazbaba)',
+          agent_welcome: 'Salam! Men <b>AIUZBX Agent</b>. Nähili surat ýa-da wideo döretmek isleýärsiňiz? Pikiriňizi ýazyň — men görkezme we Gemini üçin taýýar prompt bereýin!',
+          agent_chips: ['🎅 Aýazbaba suraty', '🛍️ Haryt mahabaty', '🎬 Reels pikiri', '🚗 Geljekki awto'],
+          agent_guide_head: '«{idea}» üçin görkezme:',
+          agent_prompt_label: 'Gemini üçin taýýar prompt',
+          agent_tip_image: ['Aşakdaky promptu göçürip Gemini-ä goýuň.', 'Usuly we ýagtylygy öz islegiňize görä üýtgedip bilersiňiz.', 'Reels üçin 9:16, post üçin 4:5 saýlaň.'],
+          agent_tip_video: ['Aşakdaky wideo-promptu Gemini / Veo bölümine goýuň.', 'Kameranyň ýumşak hereketi wideony has täsirli edýär.', 'Taýýar bolandan soň CapCut-da saz goşuň.']
+        }
+      };
       Object.keys(PROFILE_EXTRA_I18N).forEach((k) => {
         if (LANGUAGES[k] && LANGUAGES[k].t) {
-          Object.assign(LANGUAGES[k].t, PROFILE_EXTRA_I18N[k], PROFILE_MORE_I18N[k] || {});
+          Object.assign(LANGUAGES[k].t, PROFILE_EXTRA_I18N[k], PROFILE_MORE_I18N[k] || {}, AGENT_I18N[k] || {});
         }
       });
 
@@ -5682,7 +6116,10 @@
           level: 'root',
           platform: null,
           category: null,
-          query: ''
+          query: '',
+          agentMode: 'image',
+          agentMessages: [],
+          agentTyping: false
         },
         order: {
           typeIdx: null,
@@ -6934,6 +7371,135 @@
           .replace(/"/g, '&quot;');
       }
 
+      function buildPreviewAgentReply(userText, mode) {
+        const lower = userText.toLowerCase();
+        const isVideo = mode === 'video' || /video|reels|shorts|rolik|видео|бейне/.test(lower);
+        const cat = isVideo ? 'video' : 'image';
+        let prompt = '';
+        if (/qorbobo|santa|дед мороз|аяз ата|бобои барф|aýazbaba/.test(lower)) {
+          prompt = isVideo
+            ? 'Cinematic 8-second winter video: cheerful Santa Claus in a detailed red velvet coat with fluffy white fur trim waving warmly beside a glowing golden sleigh and 8 tiny reindeer under softly falling snow, magical warm lantern light, smooth dolly-in camera, 4K.'
+            : 'Ultra-realistic magical winter portrait of Santa Claus in a richly textured crimson velvet coat with fluffy white fur trim, warm twinkling eyes, holding a glowing golden lantern in a snowy pine forest at twilight, soft bokeh snow particles, cinematic lighting, 9:16.';
+        } else if (/reklama|mahsulot|product|товар|өнім|haryt/.test(lower)) {
+          prompt = isVideo
+            ? 'Luxury 8-second commercial video of the product resting on sleek dark stone as soft golden studio light sweeps across it, floating subtle mist and sparkling highlights, smooth 360-degree orbital camera move, 4K advertising look.'
+            : 'Studio-grade commercial product photograph on minimalist sculpted travertine stone, dramatic golden-hour rim lighting, crisp reflections, clean uncluttered background with space for ad text, 4:5 editorial quality.';
+        } else if (/avto|mashina|car|көлік|мошин/.test(lower)) {
+          prompt = isVideo
+            ? 'Cinematic night rolling shot of a sleek futuristic electric sports car gliding across a neon-lit bridge after rain, glowing LED headlights cutting through mist, low dynamic tracking angle, 4K.'
+            : 'Photorealistic commercial photo of a futuristic silver electric sports car parked on a rain-slicked city overlook at twilight, glowing blue LED light trails, crisp reflections, wide cinematic angle.';
+        } else {
+          prompt = isVideo
+            ? `Cinematic 8-second AI video about "${userText}": rich atmospheric lighting, smooth gimbal camera movement, expressive visual storytelling, crisp 4K detail, natural motion and vibrant color grading.`
+            : `Ultra-detailed photorealistic visual of "${userText}", dramatic cinematic lighting, sharp focal subject, creamy shallow depth of field, harmonious color palette, clean high-end studio quality, 4K.`;
+        }
+        return { idea: userText, cat, prompt };
+      }
+
+      function renderAgentMessages() {
+        const box = document.getElementById('agent-messages');
+        if (!box) return;
+        const t = LANGUAGES[state.lang].t;
+
+        let html = `
+          <div class="agent-msg bot">
+            <div class="agent-bubble">${t.agent_welcome || 'Salom! Men <b>AIUZBX Agent</b>man.'}</div>
+          </div>
+        `;
+
+        state.tools.agentMessages.forEach((m) => {
+          if (m.role === 'user') {
+            html += `<div class="agent-msg user"><div class="agent-bubble">${escapeHtml(m.text)}</div></div>`;
+          } else {
+            const tips = m.cat === 'video' ? (t.agent_tip_video || []) : (t.agent_tip_image || []);
+            const head = (t.agent_guide_head || '«{idea}»').replace('{idea}', escapeHtml(m.idea));
+            const titleKey = `AIUZBX Agent: ${m.idea.slice(0, 42)}`;
+            const liked = isPromptSaved('gemini', m.cat, titleKey);
+            html += `
+              <div class="agent-msg bot">
+                <div class="agent-bubble">
+                  <div style="font-weight:800;margin-bottom:4px;">✨ ${head}</div>
+                  <ul class="agent-guide-list">
+                    ${tips.map((tip) => `<li>${escapeHtml(tip)}</li>`).join('')}
+                  </ul>
+                  <div class="agent-prompt-card">
+                    <div class="agent-prompt-label">${escapeHtml(t.agent_prompt_label || 'Gemini uchun tayyor prompt')}</div>
+                    <div class="agent-prompt-text">${escapeHtml(m.prompt)}</div>
+                    <div class="prompt-actions-row">
+                      <button type="button" class="prompt-copy-btn agent-copy-btn">
+                        <span>📋</span>
+                        <span class="prompt-copy-label">${escapeHtml(t.prompt_copy_btn || 'Nusxalash')}</span>
+                      </button>
+                      <button type="button" class="prompt-like-btn agent-like-btn${liked ? ' liked' : ''}" data-a-cat="${escapeHtml(m.cat)}" data-a-title="${escapeHtml(titleKey)}" aria-label="Save prompt">${liked ? '❤️' : '🤍'}</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+        });
+
+        if (state.tools.agentTyping) {
+          html += `
+            <div class="agent-msg bot">
+              <div class="agent-bubble agent-typing"><span></span><span></span><span></span></div>
+            </div>
+          `;
+        }
+
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
+
+        box.querySelectorAll('.agent-copy-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const txt = btn.closest('.agent-prompt-card').querySelector('.agent-prompt-text').textContent;
+            copyToClipboard(txt);
+            haptic('success');
+            const lbl = btn.querySelector('.prompt-copy-label');
+            btn.classList.add('copied');
+            if (lbl) lbl.textContent = '✓ ' + (t.prompt_copied_btn || 'Nusxalandi');
+            showToast(t.prompt_copied_toast || 'Prompt nusxalandi!', 'success');
+            setTimeout(() => {
+              btn.classList.remove('copied');
+              if (lbl) lbl.textContent = t.prompt_copy_btn || 'Nusxalash';
+            }, 1600);
+          });
+        });
+
+        box.querySelectorAll('.agent-like-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const ct = btn.getAttribute('data-a-cat') || 'image';
+            const tl = btn.getAttribute('data-a-title') || 'AIUZBX Agent';
+            const txt = btn.closest('.agent-prompt-card').querySelector('.agent-prompt-text').textContent;
+            const nowLiked = toggleSavedPrompt({ platform: 'gemini', cat: ct, title: tl, text: txt });
+            btn.classList.toggle('liked', nowLiked);
+            btn.textContent = nowLiked ? '❤️' : '🤍';
+            haptic('selection');
+            showToast(nowLiked ? (t.prof_liked_toast || 'Saqlandi ❤️') : (t.prof_unliked_toast || 'Olib tashlandi'), nowLiked ? 'success' : '');
+          });
+        });
+      }
+
+      function handleAgentSend(userText) {
+        if (!userText || state.tools.agentTyping) return;
+        const chipsEl = document.getElementById('agent-chips');
+        if (chipsEl) chipsEl.remove();
+
+        state.tools.agentMessages.push({ role: 'user', text: userText });
+        state.tools.agentTyping = true;
+        haptic('light');
+        renderAgentMessages();
+
+        const mode = state.tools.agentMode;
+        setTimeout(() => {
+          const reply = buildPreviewAgentReply(userText, mode);
+          state.tools.agentTyping = false;
+          state.tools.agentMessages.push({ role: 'bot', ...reply });
+          haptic('success');
+          if (state.tools.level === 'agent') renderAgentMessages();
+        }, 650);
+      }
+
       function goToolsLevel(level, platform = null, category = null) {
         state.tools.level = level;
         state.tools.platform = platform;
@@ -7036,10 +7602,24 @@
         const platformLabel = platform === 'gemini' ? 'Gemini' : 'ChatGPT';
         const catLabel = category === 'video' ? (t.tools_videos_title || 'Videolar') : (t.tools_images_title || 'Rasmlar');
 
-        // LEVEL 0: Instrumentlar root -> shows "Promptlar" card (ready for more tools later)
+        // LEVEL 0: Foydali root -> AIUZBX Agent (Gemini) + Promptlar
         if (level === 'root') {
           stage.innerHTML = `
             <div class="tools-folder-list${animClass}">
+              <button type="button" class="tools-folder-card" id="open-agent-folder-btn">
+                <span class="tools-folder-left">
+                  <span class="tools-folder-icon purple">🤖</span>
+                  <span>
+                    <div class="tools-folder-title">${escapeHtml(t.agent_title || 'AIUZBX Agent')}</div>
+                    <div class="tools-folder-sub">${escapeHtml(t.agent_card_sub || 'Rasm va video yaratish bo‘yicha shaxsiy Gemini yordamchi')}</div>
+                  </span>
+                </span>
+                <span class="tools-folder-right">
+                  <span class="tools-count-pill">${escapeHtml(t.agent_badge || 'Gemini AI')}</span>
+                  <span class="tools-chevron">›</span>
+                </span>
+              </button>
+
               <button type="button" class="tools-folder-card" id="open-prompts-folder-btn">
                 <span class="tools-folder-left">
                   <span class="tools-folder-icon accent">✨</span>
@@ -7055,9 +7635,102 @@
               </button>
             </div>
           `;
+          document.getElementById('open-agent-folder-btn').addEventListener('click', () => {
+            goToolsLevel('agent');
+          });
           document.getElementById('open-prompts-folder-btn').addEventListener('click', () => {
             goToolsLevel('prompts');
           });
+          return;
+        }
+
+        // LEVEL AGENT: AIUZBX Agent Chat UI (Gemini-ready design prototype)
+        if (level === 'agent') {
+          const chips = Array.isArray(t.agent_chips) ? t.agent_chips : [];
+          const showChips = state.tools.agentMessages.length === 0;
+          stage.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Foydali')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(t.agent_title || 'AIUZBX Agent')}</span>
+                </div>
+              </div>
+
+              <div class="glass agent-shell">
+                <div class="agent-head">
+                  <div class="agent-head-left">
+                    <div class="agent-avatar">🤖</div>
+                    <div>
+                      <div class="agent-name">${escapeHtml(t.agent_title || 'AIUZBX Agent')}</div>
+                      <div class="agent-status">
+                        <span class="agent-online-dot"></span>
+                        <span>${escapeHtml(t.agent_status || 'Online • Gemini')}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="agent-reset-btn" id="agent-reset-btn">
+                    <span>↺</span>
+                    <span>${escapeHtml(t.agent_reset || 'Yangi')}</span>
+                  </button>
+                </div>
+
+                <div class="agent-messages" id="agent-messages"></div>
+
+                ${showChips ? `<div class="agent-chips" id="agent-chips">${chips.map((c) => `<button type="button" class="agent-chip">${escapeHtml(c)}</button>`).join('')}</div>` : ''}
+
+                <form class="agent-composer" id="agent-form">
+                  <div class="agent-mode-row">
+                    <button type="button" class="agent-mode-pill${state.tools.agentMode === 'image' ? ' active' : ''}" data-agent-mode="image">${escapeHtml(t.agent_mode_image || '🖼️ Rasm')}</button>
+                    <button type="button" class="agent-mode-pill${state.tools.agentMode === 'video' ? ' active' : ''}" data-agent-mode="video">${escapeHtml(t.agent_mode_video || '🎬 Video')}</button>
+                  </div>
+                  <div class="agent-input-row">
+                    <input type="text" id="agent-input" class="agent-input" placeholder="${escapeHtml(t.agent_placeholder || 'G‘oyangizni yozing...')}" autocomplete="off" />
+                    <button type="submit" class="agent-send-btn" id="agent-send-btn" aria-label="Send">↑</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('tools-back-btn').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelector('[data-crumb="root"]').addEventListener('click', () => goToolsLevel('root'));
+          document.getElementById('agent-reset-btn').addEventListener('click', () => {
+            state.tools.agentMessages = [];
+            state.tools.agentTyping = false;
+            haptic('selection');
+            renderToolsSection(false);
+          });
+
+          stage.querySelectorAll('[data-agent-mode]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.tools.agentMode = btn.getAttribute('data-agent-mode') === 'video' ? 'video' : 'image';
+              haptic('selection');
+              stage.querySelectorAll('[data-agent-mode]').forEach((b) => {
+                b.classList.toggle('active', b.getAttribute('data-agent-mode') === state.tools.agentMode);
+              });
+            });
+          });
+
+          stage.querySelectorAll('.agent-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              const txt = chip.textContent.replace(/^[^A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ0-9]+/, '').trim() || chip.textContent.trim();
+              handleAgentSend(txt);
+            });
+          });
+
+          document.getElementById('agent-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('agent-input');
+            const val = (inp && inp.value || '').trim();
+            if (!val || state.tools.agentTyping) return;
+            inp.value = '';
+            handleAgentSend(val);
+          });
+
+          renderAgentMessages();
           return;
         }
 
