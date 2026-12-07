@@ -63,9 +63,11 @@ module.exports = async function handler(req, res) {
     const contents = [];
     for (const item of rawHistory) {
       if (!item || !item.text) continue;
+      const txt = String(item.text).trim();
+      if (!txt || txt.startsWith('⚠️')) continue;
       contents.push({
         role: item.role === 'user' ? 'user' : 'model',
-        parts: [{ text: String(item.text).slice(0, 1200) }]
+        parts: [{ text: txt.slice(0, 1200) }]
       });
     }
     contents.push({
@@ -73,17 +75,15 @@ module.exports = async function handler(req, res) {
       parts: [{ text: message }]
     });
 
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    const models = ['gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
     let lastError = 'AI request failed';
 
     for (const model of models) {
       const generationConfig = {
-        temperature: 0.7,
         maxOutputTokens: 1024
       };
-      // Disable slow thinking on 2.5-flash so Vercel responds in ~1 second
-      if (model.startsWith('gemini-2.5')) {
-        generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      if (model === 'gemini-4-hydrogen') {
+        generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
       }
 
       const payload = {
@@ -115,7 +115,11 @@ module.exports = async function handler(req, res) {
 
         const data = await response.json();
         const parts = data?.candidates?.[0]?.content?.parts || [];
-        const fullText = parts.map((p) => p.text || '').join('').trim();
+        const fullText = parts
+          .filter((p) => p && !p.thought && typeof p.text === 'string')
+          .map((p) => p.text)
+          .join('')
+          .trim();
         if (!fullText) continue;
 
         let reply = fullText;
