@@ -6861,7 +6861,7 @@
           if (!res.ok) return { found: false };
           const data = await res.json();
           if (data && data.found && data.name) {
-            const paid = Boolean(data.coursePaid === true || String(data.status || '').toLowerCase() === 'paid');
+            const paid = Boolean(data.coursePaid === true || data.status === 1 || String(data.status || '').trim() === '1' || String(data.status || '').toLowerCase() === 'paid');
             return { found: true, name: String(data.name).trim(), phone: data.phone ? String(data.phone).trim() : phoneRaw.trim(), coursePaid: paid };
           }
           return { found: false };
