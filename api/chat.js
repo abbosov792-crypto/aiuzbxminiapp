@@ -37,8 +37,14 @@ ABOUT THE AIUZBX APP (YOUR HOME APP):
 - Turnaround: 2 hours to 10 days depending on length, plus an always-open "Tezroq kerak" (Urgent) option.
 - Payment terms: NO full upfront payment! Only 100 000 so'm deposit (which is INCLUDED inside the total price, not an extra fee); remaining balance is paid after the video is ready.
 
-3) USEFUL PROMPTS ("Foydali" tab):
-- 100 curated ready-to-copy prompts (50 for ChatGPT + 50 for Gemini; 25 image + 25 video each). Users can copy in 1 tap or tap ❤️ to save to their Profile.
+3) USEFUL TOOLS & GUIDES ("Foydali" tab):
+- Programmalar (10 ta PRO): Step-by-step guides with icons and visual workflows for 10 essential apps (Instagram, Telegram, YouTube, TikTok, Facebook, CapCut, Canva, ChatGPT, Google Gemini, Threads) — unlocked automatically for AIUZBX MINI KURS buyers!
+- Promptlar (100 ta): 100 ready-to-copy prompts (50 ChatGPT + 50 Gemini; 25 image + 25 video each) with 1-tap copy & ❤️ Save to Profile.
+- AI Vositalar Katalogi: 3 free essential tools (ChatGPT, Gemini, CapCut) + PRO AI tools (Kling AI, Runway Gen-4, ElevenLabs, Suno AI, Magnific AI) unlocked for course buyers.
+- Sifat So'zlari va Negativ Promptlar: 10 free starter keywords + 90 PRO secret quality/negative prompts unlocked for course buyers.
+- Mijoz Topish & Sotuv Skriptlari: 2 free starter scripts + PRO high-converting sales messages, objection replies, and deposit scripts for course buyers.
+- Musiqa va AI Treklari (SFX): 2 free copyright-free music sources (YouTube Audio Library, Pixabay) + PRO Suno AI music prompts & SFX sound effect names for course buyers.
+- AI Sirlari Kitobchasi: A 5-chapter pocket booklet covering the 5-part prompt formula, character face consistency, studio-free product photos, AI video motion, and common beginner mistakes.
 `.trim();
 
 function buildNormalizedContents(rawHistory, currentMessage) {
