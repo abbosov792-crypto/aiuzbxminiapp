@@ -204,8 +204,10 @@
        3. STICKY FLOATING LIQUID GLASS HEADER
        ========================================================================== */
     .top-header-wrap {
-      position: sticky;
+      position: fixed;
       top: 0;
+      left: 0;
+      right: 0;
       z-index: 60;
       padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
       pointer-events: none;
@@ -392,7 +394,7 @@
       z-index: 10;
       max-width: 560px;
       margin: 0 auto;
-      padding: 8px 14px 20px;
+      padding: calc(var(--header-h) + 12px + env(safe-area-inset-top, 0px)) 14px 20px;
       overflow-x: clip;
     }
 
@@ -3942,6 +3944,11 @@
            ==================================================================== -->
       <section class="tab-view" id="view-profile" data-tab="4">
         <div id="profile-root-view">
+          <button class="primary-btn" id="profile-edit-btn" type="button" style="margin-bottom:14px;">
+            <span id="profile-edit-icon">🔐</span>
+            <span id="profile-edit-label" data-i18n="auth_title">Kirish / Ro‘yxatdan o‘tish</span>
+          </button>
+
           <div class="card glass">
             <div class="profile-head">
               <div class="profile-avatar" id="profile-avatar">👤</div>
@@ -3970,10 +3977,6 @@
               <button class="primary-btn" id="profile-admin-btn" type="button">
                 <span>💬</span>
                 <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
-              </button>
-              <button class="secondary-btn" id="profile-edit-btn" type="button">
-                <span>✏️</span>
-                <span data-i18n="profile_edit_btn">Ma’lumotlarni tahrirlash</span>
               </button>
             </div>
           </div>
@@ -6377,7 +6380,7 @@
           closeCourseRegisterModal();
           closeLogoutModal();
           closeShareModal();
-          if (getSavedUserProfile()) closeAuthModal();
+          closeAuthModal();
         }
       });
 
@@ -6619,7 +6622,7 @@
         }, 420);
       }
 
-      function openAuthModal(allowClose = false) {
+      function openAuthModal(allowClose = true) {
         const existing = getSavedUserProfile();
         authFullName.value = existing ? existing.name : '';
         const targetLang = existing ? detectPhoneLang(existing.phone, state.lang) : state.lang;
@@ -6630,7 +6633,7 @@
         authError.classList.remove('show');
         setAuthStatus('');
         authCloseBtn.style.display = allowClose ? 'flex' : 'none';
-        setAuthStep(allowClose ? 'edit' : 'phone');
+        setAuthStep(existing ? 'edit' : 'phone');
         authModal.classList.add('open');
         authModal.setAttribute('aria-hidden', 'false');
         setTimeout(() => {
@@ -6644,10 +6647,10 @@
       }
 
       authCloseBtn.addEventListener('click', () => {
-        if (getSavedUserProfile()) closeAuthModal();
+        closeAuthModal();
       });
       authModal.addEventListener('click', (e) => {
-        if (e.target === authModal && getSavedUserProfile()) closeAuthModal();
+        if (e.target === authModal) closeAuthModal();
       });
 
       function setAppLanguageFromCountry(langKey) {
@@ -8564,7 +8567,6 @@
         updateProfileMeta();
         haptic('medium');
         showToast(LANGUAGES[state.lang].t.prof_logout_toast || 'Akkauntdan chiqildi');
-        openAuthModal(false);
       });
 
       const shareModal = document.getElementById('share-app-modal');
@@ -8659,21 +8661,31 @@
 
       function initProfile() {
         const saved = getSavedUserProfile();
+        const t = LANGUAGES[state.lang].t;
         const nameEl = document.getElementById('profile-name');
         const handleEl = document.getElementById('profile-handle');
         const avatarEl = document.getElementById('profile-avatar');
         const phoneValEl = document.getElementById('profile-phone-val');
+        const editBtnEl = document.getElementById('profile-edit-btn');
+        const editIconEl = document.getElementById('profile-edit-icon');
+        const editLabelEl = document.getElementById('profile-edit-label');
 
         if (saved) {
           nameEl.textContent = saved.name;
           handleEl.textContent = saved.phone;
           avatarEl.textContent = saved.name.trim().charAt(0).toUpperCase() || '👤';
           if (phoneValEl) phoneValEl.textContent = saved.phone;
+          if (editBtnEl) editBtnEl.className = 'secondary-btn';
+          if (editIconEl) editIconEl.textContent = '✏️';
+          if (editLabelEl) editLabelEl.textContent = t.profile_edit_btn || 'Ma’lumotlarni tahrirlash';
         } else {
-          nameEl.textContent = LANGUAGES[state.lang].t.guest_name;
+          nameEl.textContent = t.guest_name;
           handleEl.textContent = '@aiuzbxadmin';
           avatarEl.textContent = '👤';
           if (phoneValEl) phoneValEl.textContent = '—';
+          if (editBtnEl) editBtnEl.className = 'primary-btn';
+          if (editIconEl) editIconEl.textContent = '🔐';
+          if (editLabelEl) editLabelEl.textContent = t.auth_title || 'Kirish / Ro‘yxatdan o‘tish';
         }
       }
 
@@ -8682,10 +8694,7 @@
         document.getElementById('profile-lang-val').textContent = `${cfg.flag} ${cfg.name} (${cfg.currency})`;
         document.getElementById('profile-theme-val').textContent =
           state.theme === 'dark' ? cfg.t.theme_dark : cfg.t.theme_light;
-        const saved = getSavedUserProfile();
-        if (!saved) {
-          document.getElementById('profile-name').textContent = cfg.t.guest_name;
-        }
+        initProfile();
         updateProfileCounts();
         renderQuickSettings();
         if (state.profile.level !== 'root') renderProfileSubStage(false);
@@ -8872,9 +8881,19 @@
       initProfile();
       applyLanguage();
       requestAnimationFrame(() => positionPill(state.activeTab, false));
-      if (!getSavedUserProfile()) {
-        openAuthModal(false);
-      }
+      (async function silentAutoVerify() {
+        const saved = getSavedUserProfile();
+        if (saved && saved.phone) {
+          try {
+            const res = await lookupUserByPhone(saved.phone);
+            if (res && res.found && res.name) {
+              saveUserProfile(res.name, res.phone || saved.phone);
+              initProfile();
+              updateProfileMeta();
+            }
+          } catch (_) {}
+        }
+      })();
 
       /* ========================================================================
          12. LIGHTWEIGHT BACKGROUND SNOW & FLYING SANTA WITH 8 REINDEER (60FPS)
