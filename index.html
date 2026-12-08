@@ -3721,19 +3721,26 @@
       color: var(--text-primary);
       line-height: 1.25;
     }
+    .prog-step-desc {
+      font-size: 14.2px;
+      line-height: 1.58;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
     .prog-step-visual {
-      margin-top: 10px;
-      border-radius: 16px;
+      margin-top: 8px;
+      border-radius: 18px;
       padding: 10px;
-      background: var(--chip-bg);
-      border: 1px solid var(--glass-border);
+      background: rgba(15, 28, 51, 0.90);
+      border: 1.2px solid rgba(125, 211, 252, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 10px 24px rgba(10, 22, 48, 0.18);
     }
     .prog-step-visual svg {
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
       height: auto;
       display: block;
     }
@@ -4746,7 +4753,7 @@
         try {
           if (!force && typeof state !== 'undefined' && state.profile && !state.profile.hapticEnabled) return;
           const now = Date.now();
-          if (!force && now - lastHapticTs < 38) return;
+          if (!force && now - lastHapticTs < 45) return;
           lastHapticTs = now;
 
           const level = (typeof state !== 'undefined' && state.profile && state.profile.hapticIntensity) ? state.profile.hapticIntensity : 'medium';
@@ -4758,34 +4765,32 @@
             } else if (type === 'success') {
               tg.HapticFeedback.notificationOccurred('success');
             } else if (level === 'low') {
-              if (type === 'selection') tg.HapticFeedback.selectionChanged();
-              else tg.HapticFeedback.impactOccurred('light');
+              tg.HapticFeedback.impactOccurred('light');
             } else if (level === 'high') {
               tg.HapticFeedback.impactOccurred('heavy');
             } else {
-              if (type === 'selection') tg.HapticFeedback.selectionChanged();
-              else tg.HapticFeedback.impactOccurred('medium');
+              tg.HapticFeedback.impactOccurred('medium');
             }
           }
 
-          // 2) Universal Web Vibration API fallback (Android Chrome, Samsung, Xiaomi, etc.)
+          // 2) Universal Web Vibration API (Android Chrome, Samsung, Xiaomi, etc.)
           if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-            if (type === 'error') navigator.vibrate([24, 32, 24]);
-            else if (type === 'success') navigator.vibrate([16, 24, 28]);
-            else if (level === 'low') navigator.vibrate(10);
-            else if (level === 'high') navigator.vibrate(38);
-            else navigator.vibrate(20);
+            if (type === 'error') navigator.vibrate([30, 35, 30]);
+            else if (type === 'success') navigator.vibrate([22, 28, 36]);
+            else if (level === 'low') navigator.vibrate(18);
+            else if (level === 'high') navigator.vibrate(65);
+            else navigator.vibrate(35);
           }
         } catch (_) {}
       }
 
-      // Global tactile feedback for every button press across the app
-      document.addEventListener('pointerdown', (e) => {
+      // Trigger on click (confirmed user gesture required by Android/Chrome navigator.vibrate)
+      document.addEventListener('click', (e) => {
         const btn = e.target && e.target.closest ? e.target.closest('button, .course-capsule, .tool-link-btn, a.primary-btn') : null;
         if (btn && !btn.disabled) {
-          haptic('light');
+          haptic('impact');
         }
-      }, { passive: true });
+      }, true);
 
       /* ========================================================================
          2. 7 LANGUAGES & CURRENCY CONVERSION TABLES
@@ -8498,19 +8503,86 @@
         return map[id] || map.telegram;
       }
 
-      function createStepVisualSVG(title, badgeText, accentHex) {
-        const col = accentHex || '#0a7aff';
+      function createStepVisualSVG(prog, stepIdx, step) {
+        const col = prog.color || '#0a7aff';
+        const ui = step.ui || ['Menu', 'Tanlash', 'Tasdiqlash'];
+        const l1 = escapeHtml(ui[0] || '');
+        const l2 = escapeHtml(ui[1] || '');
+        const l3 = escapeHtml(ui[2] || '');
+        const pName = escapeHtml(prog.name);
+
+        // 5 distinct, crisp, readable phone-screen UI mockups matching each step type
+        if (stepIdx === 0) {
+          return `
+            <svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="312" height="140" rx="16" fill="#0f172a" stroke="${col}" stroke-width="1.8"/>
+              <rect x="4" y="4" width="312" height="32" rx="16" fill="${col}" fill-opacity="0.22"/>
+              <text x="18" y="25" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#f8fafc">${pName} • 1-qadam</text>
+              <rect x="18" y="46" width="284" height="26" rx="8" fill="#1e293b" stroke="#334155"/>
+              <text x="28" y="63" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">${l1}</text>
+              <rect x="18" y="79" width="284" height="26" rx="8" fill="#1e293b" stroke="#334155"/>
+              <text x="28" y="96" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#cbd5e1">${l2}</text>
+              <rect x="18" y="112" width="284" height="24" rx="10" fill="${col}"/>
+              <text x="160" y="128" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">👆 ${l3}</text>
+            </svg>
+          `;
+        }
+        if (stepIdx === 1) {
+          return `
+            <svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="312" height="140" rx="16" fill="#0f172a" stroke="${col}" stroke-width="1.8"/>
+              <circle cx="48" cy="48" r="24" fill="${col}" fill-opacity="0.28" stroke="${col}" stroke-width="2"/>
+              <text x="48" y="53" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="18">👤</text>
+              <text x="84" y="38" font-family="Inter,Arial,sans-serif" font-size="13" font-weight="800" fill="#ffffff">${pName} Profili</text>
+              <text x="84" y="56" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#94a3b8">${l1}</text>
+              <rect x="18" y="82" width="284" height="24" rx="8" fill="#1e293b" stroke="#334155"/>
+              <text x="28" y="98" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="600" fill="#e2e8f0">${l2}</text>
+              <rect x="18" y="112" width="284" height="24" rx="10" fill="${col}"/>
+              <text x="160" y="128" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">✓ ${l3}</text>
+            </svg>
+          `;
+        }
+        if (stepIdx === 2) {
+          return `
+            <svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="312" height="140" rx="16" fill="#0f172a" stroke="${col}" stroke-width="1.8"/>
+              <rect x="18" y="16" width="110" height="84" rx="12" fill="${col}" fill-opacity="0.22" stroke="${col}" stroke-width="1.6"/>
+              <text x="73" y="54" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22">🖼️</text>
+              <text x="73" y="78" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="10.5" font-weight="700" fill="#e2e8f0">${l1}</text>
+              <rect x="140" y="16" width="162" height="38" rx="10" fill="#1e293b" stroke="#334155"/>
+              <text x="150" y="39" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#cbd5e1">${l2}</text>
+              <rect x="140" y="62" width="162" height="38" rx="10" fill="#1e293b" stroke="#334155"/>
+              <text x="150" y="85" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#94a3b8">#hashtag • @belgi</text>
+              <rect x="18" y="110" width="284" height="26" rx="10" fill="${col}"/>
+              <text x="160" y="127" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#ffffff">🚀 ${l3}</text>
+            </svg>
+          `;
+        }
+        if (stepIdx === 3) {
+          return `
+            <svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="312" height="140" rx="16" fill="#0f172a" stroke="${col}" stroke-width="1.8"/>
+              <text x="18" y="28" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="800" fill="#f8fafc">⚡ ${pName} • Asboblar</text>
+              <rect x="18" y="40" width="136" height="44" rx="11" fill="#1e293b" stroke="${col}" stroke-width="1.4"/>
+              <text x="86" y="66" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#f8fafc">${l1}</text>
+              <rect x="166" y="40" width="136" height="44" rx="11" fill="#1e293b" stroke="#334155"/>
+              <text x="234" y="66" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="700" fill="#cbd5e1">${l2}</text>
+              <rect x="18" y="96" width="284" height="36" rx="11" fill="${col}" fill-opacity="0.22" stroke="${col}" stroke-width="1.5"/>
+              <text x="160" y="118" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#ffffff">✨ ${l3}</text>
+            </svg>
+          `;
+        }
         return `
-          <svg viewBox="0 0 300 96" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="2" width="296" height="92" rx="14" fill="rgba(120,160,220,0.12)" stroke="${col}" stroke-opacity="0.38" stroke-width="1.5"/>
-            <rect x="14" y="14" width="66" height="68" rx="10" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-opacity="0.4"/>
-            <circle cx="47" cy="38" r="13" fill="${col}" fill-opacity="0.85"/>
-            <rect x="26" y="58" width="42" height="7" rx="3.5" fill="${col}" fill-opacity="0.5"/>
-            <rect x="94" y="16" width="90" height="18" rx="9" fill="${col}"/>
-            <text x="139" y="28.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="#fff">${escapeHtml(badgeText)}</text>
-            <rect x="94" y="42" width="186" height="10" rx="5" fill="currentColor" fill-opacity="0.18"/>
-            <rect x="94" y="58" width="144" height="8" rx="4" fill="currentColor" fill-opacity="0.12"/>
-            <rect x="94" y="72" width="108" height="8" rx="4" fill="currentColor" fill-opacity="0.10"/>
+          <svg viewBox="0 0 320 148" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="312" height="140" rx="16" fill="#0f172a" stroke="${col}" stroke-width="1.8"/>
+            <text x="18" y="28" font-family="Inter,Arial,sans-serif" font-size="12.5" font-weight="800" fill="#f8fafc">📈 ${pName} • Natija & O‘sish</text>
+            <rect x="20" y="76" width="36" height="28" rx="6" fill="${col}" fill-opacity="0.45"/>
+            <rect x="66" y="62" width="36" height="42" rx="6" fill="${col}" fill-opacity="0.65"/>
+            <rect x="112" y="44" width="36" height="60" rx="6" fill="${col}"/>
+            <text x="166" y="58" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="800" fill="#38bdf8">${l1}</text>
+            <text x="166" y="78" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="600" fill="#cbd5e1">${l2}</text>
+            <rect x="18" y="112" width="284" height="24" rx="10" fill="#10b981"/>
+            <text x="160" y="128" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11.5" font-weight="800" fill="#ffffff">✓ ${l3}</text>
           </svg>
         `;
       }
@@ -8523,11 +8595,31 @@
           what: 'Dunyodagi eng mashhur rasm, qisqa video (Reels) va kundalik hikoyalar (Stories) ulashish platformasi.',
           usage: 'Odamlar unda shaxsiy blog yuritadi, biznes sahifasi ochib mahsulot sotadi, Reels orqali bepul obunachi yig‘adi va reklama orqali daromad qiladi.',
           steps: [
-            { title: 'Akkaunt ochish va Biznes (Professional) rejimga o‘tkazish', desc: 'Ilovani yuklab telefon yoki email bilan ro‘yxatdan o‘ting. So‘ng Settings → Account type → Switch to Professional Account qiling — shunda statistika va reklama funksiyalari ochiladi.', badge: '1. Profil & Biznes' },
-            { title: 'Profil qadoqlash (Avatar, Bio, Highlights)', desc: 'Tiniq avatar qo‘ying, Bio qismiga kimligingiz va qanday foyda berishingizni 3 qatorda yozing. Muhim ma’lumotlarni Highlights (Saqlangan istoriyalar) ga joylang.', badge: '2. Bio & Highlights' },
-            { title: 'Post va Karusel joylash', desc: '«+» tugmasi orqali Post tanlang. 1–10 ta suratni ketma-ket (Karusel) qilib joylasangiz, odamlar ko‘proq varaqlaydi va algoritm postni yuqoriga ko‘taradi.', badge: '3. Post / Karusel' },
-            { title: 'Istoriya (Stories) va stikerlar bilan ishlash', desc: 'Har kuni 3–5 ta qisqa istoriya qo‘ying. So‘rovnoma (Poll), savol-javob va havola (Link) stikerlari obunachilarni faollashtiradi.', badge: '4. Stories & Stiker' },
-            { title: 'Reels yuklash va viral chiqish', desc: '9:16 vertikal video yuklang, ilk 3 soniyada qiziqarli sarlavha (Hook) qo‘ying, trend musiqa va 3–5 ta mavzuga mos hashtag ishlating.', badge: '5. Reels Algoritm' }
+            {
+              title: '1. Akkaunt ochish va Biznes (Professional) rejimga o‘tkazish',
+              desc: 'Instagram ilovasini ochib telefon raqam yoki Gmail orqali ro‘yxatdan o‘ting. So‘ng profilingizning yuqori o‘ng burchagidagi ☰ menyuga kiring → «Settings and privacy» → «Account type and tools» → «Switch to professional account» tugmasini bosing. Bu sizga har bir videoni necha kishi ko‘rgani (Statistika) va reklama yoqish imkonini ochadi.',
+              ui: ['☰ Settings → Account type', 'Switch to Professional', 'Professional rejimni yoqish']
+            },
+            {
+              title: '2. Profil qadoqlash (Avatar, Bio, Highlights)',
+              desc: '«Edit profile» tugmasini bosib yuzingiz aniq ko‘ringan yorug‘ rasm (yoki brend logotipi) qo‘ying. Bio qismiga 3 qatorda: kimligingiz, mijozga qanday foyda berishingiz va murojaat uchun havola (@telegram yoki raqam) yozing. Pastki qismda esa «Xizmatlar», «Narxlar» va «Natijalar» nomli Highlights (Saqlangan istoriyalar) yarating.',
+              ui: ['Ism • Bio (3 qator foyda)', 'Highlights: Narxlar | Natijalar', 'Profilni saqlash']
+            },
+            {
+              title: '3. Post va Karusel joylash',
+              desc: 'Pastki markazdagi «+» tugmasini bosib «Post» ni tanlang. Bitta rasm o‘rniga 3–7 ta rasmni ketma-ket (Karusel) qilib joylasangiz, odamlar varaqlab ko‘radi va Instagram bu postni ko‘proq odamga chiqaradi. Tagiga qisqa foydali matn va 3–5 ta mavzuga mos #hashtag yozing.',
+              ui: ['3–7 ta Karusel rasm', 'Qisqa foydali sarlavha', 'Postni joylashtirish']
+            },
+            {
+              title: '4. Istoriya (Stories) va stikerlar bilan qamrov oshirish',
+              desc: 'Har kuni kamida 3–5 ta istoriya qo‘ying: ish jarayoni, tayyor video natijasi va qisqa maslahat. Istoriya ichiga yuqoridagi stiker menyusidan «Poll» (So‘rovnoma), «Quiz» yoki «Link» (Telegram havolasi) qo‘shing — odamlar bosgan sari istoriyangiz ko‘proq ko‘riladi.',
+              ui: ['📊 So‘rovnoma (Poll)', '🔗 Havola (Link) stiker', 'Istoriyaga chiqarish']
+            },
+            {
+              title: '5. Reels yuklash va viral chiqish',
+              desc: '«+» → «Reel» ni tanlab 9:16 vertikal video yuklang. Videoning birinchi 3 soniyasida ekranga yirik sarlavha (Hook) yozing (masalan: «Oddiy rasmdan kino yasash siri!»). Musiqani past ovozda trenddan tanlang va «Share to Feed» ni yoqib joylang.',
+              ui: ['9:16 Reels • 3s Hook', 'Trend musiqa + Sarlavha', 'Reels joylashtirildi']
+            }
           ]
         },
         {
@@ -8537,11 +8629,31 @@
           what: 'Tezkor xabar almashish, kanallar, guruhlar va mini-ilovalar ekotizimiga ega messenjer.',
           usage: 'Odamlar yangilik va ekspert kanallar yuritadi, yopiq guruhlarda dars sotadi, botlar yaratadi va to‘g‘ridan-to‘g‘ri mijozlar bilan savdo qiladi.',
           steps: [
-            { title: 'Profil va ikki bosqichli xavfsizlik', desc: 'Username (@nomingiz) oling va Settings → Privacy & Security → Two-Step Verification yoqing — akkauntingiz buzilmaydi.', badge: '1. Xavfsizlik' },
-            { title: 'Kanal ochish (Ommaviy yoki Yopiq)', desc: 'Yangi xabar → New Channel bosing. Ommaviy (Public) kanalga @manzil qo‘yiladi; pullik kurslar uchun Yopiq (Private) kanal ochiladi.', badge: '2. Kanal ochish' },
-            { title: 'Guruh ochish va izohlar (Comments) ulash', desc: 'Kanal sozlamalaridan Discussion qismiga guruh ulasangiz, har bir postingiz ostida obunachilar izoh yoza oladi.', badge: '3. Izoh & Guruh' },
-            { title: 'Post bezash va rejalashtirish', desc: 'Qalin matn, yashirin havola va rasm/video qo‘shib, yuborish tugmasini bosib turib «Schedule Message» orqali vaqtga qo‘ying.', badge: '4. Post & Taymer' },
-            { title: 'Telegram Stories va reklama', desc: 'Profil va kanallardan Stories qo‘yib, boshqa kanallarda o‘zaro reklama (VP) yoki sotib olingan reklama orqali auditoriya yig‘ing.', badge: '5. Stories & O‘sish' }
+            {
+              title: '1. Profil, @username va ikki bosqichli xavfsizlik',
+              desc: 'Settings → Edit Profile dan o‘zingizga oson eslab qolinadigan @username qo‘ying. Keyin Settings → Privacy and Security → «Two-Step Verification» ga kirib parol o‘rnating — shunda akkauntingizni hech kim o‘g‘irlay olmaydi.',
+              ui: ['Username: @sizning_nom', 'Two-Step Verification ON', 'Xavfsizlikni yoqish']
+            },
+            {
+              title: '2. Kanal ochish (Ommaviy yoki Yopiq)',
+              desc: 'Asosiy ekrandagi Qalamcha (✏️) tugmasini bosing → «New Channel» ni tanlang. Kanal nomi va chiroyli rasm qo‘ying. Agar hamma ko‘rishi kerak bo‘lsa «Public» (Ommaviy) qilib @manzil bering; pullik kurs yoki VIP guruh uchun «Private» (Yopiq) qiling.',
+              ui: ['New Channel (Yangi kanal)', 'Public (@nom) / Private', 'Kanalni yaratish']
+            },
+            {
+              title: '3. Guruh ochish va izohlar (Comments) ulash',
+              desc: 'Kanal sozlamalariga (✏️ Edit) kiring → «Discussion» bo‘limini bosing → «Create a New Group» qiling. Endi kanalingizdagi har bir post ostida «Izoh qoldirish» tugmasi paydo bo‘ladi va obunachilar bilan muloqot qila olasiz.',
+              ui: ['Channel → Discussion', 'Yangi guruh ulash', 'Izohlarni yoqish']
+            },
+            {
+              title: '4. Post bezash va vaqtga qo‘yish (Schedule)',
+              desc: 'Post yozayotganda muhim so‘zlarni belgilab Bold (Qalin) qiling, havolalarni so‘z ichiga yashiring (Create Link). Yuborish tugmasini 1 soniya bosib tursangiz «Schedule Message» chiqadi — postingiz o‘zingiz belgilagan soatda avtomatik chiqadi.',
+              ui: ['Rasm/Video + Qalin matn', 'Schedule Message (Taymer)', 'Postni rejalashtirish']
+            },
+            {
+              title: '5. Telegram Stories va auditoriya yig‘ish',
+              desc: 'Profil yoki kanalingizdan Stories qo‘ying. Yangi obunachilar yig‘ish uchun o‘z yo‘nalishingizdagi boshqa kanallar bilan o‘zaro reklama (VP) qiling yoki Telegram Ads / kanal egalari orqali reklama bering.',
+              ui: ['+45% Obunachi o‘sishi', 'Stories + O‘zaro reklama', 'Kanalni rivojlantirish']
+            }
           ]
         },
         {
@@ -8551,11 +8663,31 @@
           what: 'Dunyodagi eng katta video-platforma va video qidiruv tizimi.',
           usage: 'Odamlar uzun ta’limiy/ko‘ngilochar videolar va Shorts joylaydi, brend quradi hamda YouTube monetizatsiyasidan dollarlarda daromad oladi.',
           steps: [
-            { title: 'Kanal ochish va brending', desc: 'Google akkaunt bilan kirib Create Channel bosing. YouTube Studio → Customization orqali logo (800x800) va kanal bannerini yuklang.', badge: '1. Kanal & Dizayn' },
-            { title: 'Qiziqarli muqova (Thumbnail) tayyorlash', desc: 'Odamlar avval rasmga qarab bosadi — yorqin, kam matnli (3–4 so‘z) va his-tuyg‘uli muqova tayyorlang.', badge: '2. Muqova (Cover)' },
-            { title: 'SEO sarlavha va tavsif yozish', desc: 'Odamlar qidiradigan kalit so‘zlarni sarlavhaga va tavsifning birinchi 2 qatoriga kiriting.', badge: '3. SEO & Teglar' },
-            { title: 'YouTube Shorts orqali tez o‘sish', desc: '60 soniyagacha vertikal Shorts videolar kanalni noldan tez ko‘tarishga va yangi obunachilar olib kelishga yordam beradi.', badge: '4. YouTube Shorts' },
-            { title: 'Monetizatsiya va analitika', desc: 'YouTube Studio’da CTR (bosish foizi) va Watch Time ni kuzating; 1000 obunachi + 4000 soat (yoki 10M Shorts) dan keyin daromad yoqiladi.', badge: '5. Monetizatsiya' }
+            {
+              title: '1. Kanal ochish va brending (Logo & Banner)',
+              desc: 'YouTube’ga Google pochtangiz bilan kiring → o‘ng burchakdan «Create a channel» bosing. Keyin studio.youtube.com (YouTube Studio) ga kirib «Customization → Branding» bo‘limida kanal logotipi (800x800) va orqa bannerini yuklang.',
+              ui: ['Create Channel', 'YouTube Studio → Branding', 'Kanalni yaratish']
+            },
+            {
+              title: '2. E’tibor tortuvchi muqova (Thumbnail) yasash',
+              desc: 'YouTube’da tomoshabin avval rasmga qarab video ustiga bosadi. Muqova tiniq, yorqin rangli bo‘lsin, ustida esa 3–4 ta yirik o‘qiladigan so‘z yozing (masalan: «BEPUL AI SIRI!»).',
+              ui: ['16:9 Yorqin Muqova', '3–4 ta yirik so‘z', 'Muqovani yuklash']
+            },
+            {
+              title: '3. SEO sarlavha va tavsif yozish',
+              desc: 'Sarlavhaga odamlar qidiradigan aniq so‘zlarni yozing (masalan: «Telefonda AI video yasash 2026»). Tavsif (Description) ning birinchi 2 qatorida video nima haqida ekanini va Telegram havolangizni qoldiring.',
+              ui: ['SEO Sarlavha', 'Tavsif + Teglar', 'Videoni chop etish']
+            },
+            {
+              title: '4. YouTube Shorts orqali tez o‘sish',
+              desc: 'Yangi kanalni tez ko‘tarish uchun har kuni 1 ta 30–55 soniyalik vertikal «Shorts» yuklang. Shorts ko‘rishlari orqali minglab bepul obunachilar keladi.',
+              ui: ['Shorts (9:16)', 'Tez o‘sish algoritmi', 'Shorts joylash']
+            },
+            {
+              title: '5. Monetizatsiya va daromadga chiqish',
+              desc: 'YouTube Studio → Analytics bo‘limida CTR (bosish foizi 6%+ bo‘lsa zo‘r) ni kuzating. 1 000 ta obunachi va 4 000 soat ko‘rish (yoki 10 mln Shorts ko‘rish) yig‘ilgach monetizatsiya yoqiladi.',
+              ui: ['1000 Obunachi + 4000s', 'YouTube Studio Analytics', 'Monetizatsiya tayyor']
+            }
           ]
         },
         {
@@ -8565,11 +8697,31 @@
           what: 'Qisqa vertikal videolar va tezkor trendlar asosida ishlaydigan algoritmik platforma.',
           usage: 'Odamlar qisqa foydali/kulgili videolar bilan millionlab ko‘rishlar oladi, o‘z mahsulotini tanitadi va boshqa tarmoqlarga mijoz oqimi yaratadi.',
           steps: [
-            { title: 'Akkaunt ochish va yo‘nalish tanlash', desc: 'Bitta aniq mavzu (masalan, AI videolar) tanlang, shunda TikTok algoritmi videongizni aynan qiziqqan odamlarga ko‘rsatadi.', badge: '1. Nisha tanlash' },
-            { title: 'Ilk 3 soniyada diqqatni tortish', desc: 'Video boshida harakat yoki kutilmagan savol bering — tomoshabin o‘tkazib yubormasa, video tavsiyalarga chiqadi.', badge: '2. 3s Hook' },
-            { title: 'Trend ovoz va matn qo‘yish', desc: 'TikTok’ning o‘zida trend musiqani past ovozda (5–10%) qo‘yib, ekranga yirik tushunarli matn yozing.', badge: '3. Trend Musiqa' },
-            { title: 'Muntazamlik va izohlarga javob', desc: 'Kuniga 1–2 ta sifatli video qo‘ying va izohlarga video-javob (Reply with video) qiling.', badge: '4. Faollik' },
-            { title: 'Bio havola orqali Telegramga o‘tkazish', desc: 'Profilingiz Bio qismiga Telegram kanalingiz havolasini qo‘yib, ko‘rishlarni real mijozga aylantiring.', badge: '5. Trafik o‘tkazish' }
+            {
+              title: '1. Akkaunt ochish va bitta aniq mavzu tanlash',
+              desc: 'Ilovada ro‘yxatdan o‘ting va profil nomingizni mavzungizga mos qo‘ying. Har xil aralash videolar emas, faqat bitta nisha (masalan, AI videolar) qo‘ysangiz, TikTok sizni tezroq tavsiyalarga chiqaradi.',
+              ui: ['Nisha: AI Video', 'Profil nomi va @id', 'Akkauntni sozlash']
+            },
+            {
+              title: '2. Ilk 3 soniyada diqqatni ushlash (Hook)',
+              desc: 'Video boshlanishi bilan kutilmagan natijani yoki qiziqarli savolni ko‘rsating. Odamlar birinchi 3 soniyani o‘tkazib yubormasa, video millionlab ko‘rish yig‘ishi mumkin.',
+              ui: ['3 soniyalik Hook', 'Tezkor kadr almashuvi', 'Saqlash']
+            },
+            {
+              title: '3. Trend musiqa va ekranga matn qo‘yish',
+              desc: 'Video yuklashda «Add sound» dan trend musiqani tanlab ovozini 8–10% ga tushiring. Ekranga yirik, o‘qilishi oson matn yozing.',
+              ui: ['Trend ovoz (10%)', 'Yirik ekran matni', 'Videoni joylash']
+            },
+            {
+              title: '4. Izohlarga video-javob (Reply) berish',
+              desc: 'Obunachilar yozgan qiziqarli savolning ustiga bosib «Reply with video» qilsangiz, yangi videongiz avtomatik ko‘proq ko‘rish oladi.',
+              ui: ['Izohga video-javob', 'Kuniga 1–2 video', 'Faollikni oshirish']
+            },
+            {
+              title: '5. Bio havola orqali Telegramga o‘tkazish',
+              desc: '1000 obunachidan keyin Bio qismiga havola qo‘yish ochiladi (yoki Business akkauntda). U yerga Telegram kanalingizni qo‘yib mijozlarni olib o‘ting.',
+              ui: ['Million ko‘rishlar', 'Bio → Telegram havola', 'Trafik tayyor']
+            }
           ]
         },
         {
@@ -8579,11 +8731,31 @@
           what: 'Katta yoshli auditoriya, biznes sahifalar, guruhlar va rasmiy target reklama markazi.',
           usage: 'Odamlar biznes sahifa ochadi, Marketplace’da savdo qiladi va Ads Manager orqali Instagram hamda Facebook’da pullik reklama yoqadi.',
           steps: [
-            { title: 'Shaxsiy profil va Biznes Sahifa (Page)', desc: 'Shaxsiy profilingiz ichidan Menu → Pages → Create orqali kompaniya yoki shaxsiy brend sahifasini oching.', badge: '1. Biznes Page' },
-            { title: 'Meta Business Suite’ga ulash', desc: 'Instagram va Facebook sahifangizni birlashtiring — bir joydan ikkala tarmoqqa post va reklama boshqarasiz.', badge: '2. Meta Suite' },
-            { title: 'Guruhlar va Marketplace’da savdo', desc: 'Mahalliy guruhlarda foydali postlar qo‘ying va Marketplace bo‘limiga tovarlaringizni bepul joylang.', badge: '3. Marketplace' },
-            { title: 'Reels va maqola ko‘rinishidagi postlar', desc: 'Facebook’da batafsil matnli postlar va Reels videolar yaxshi tarqaladi.', badge: '4. Kontent' },
-            { title: 'Target reklama (Ads Manager)', desc: '«Boost Post» emas, Ads Manager orqali aniq hudud, yosh va qiziqishlarga ko‘ra reklama yoqish eng arzon mijoz olib keladi.', badge: '5. Ads Manager' }
+            {
+              title: '1. Shaxsiy profil va Biznes Sahifa (Page) ochish',
+              desc: 'Shaxsiy akkauntingiz ichidan Menu (☰) → «Pages» → «Create» tugmasini bosing. Biznesingiz nomini, kategoriyasini va aloqa ma’lumotlarini kiriting.',
+              ui: ['Menu → Pages → Create', 'Kategoriya va nom', 'Sahifani ochish']
+            },
+            {
+              title: '2. Meta Business Suite bilan Instagramni ulash',
+              desc: 'Sahifa sozlamalaridan «Linked Accounts» → Instagram ni ulang. Endi Meta Business Suite ilovasidan turib bir vaqtda ham Instagram, ham Facebook’ka post qo‘ya olasiz.',
+              ui: ['Instagram + Facebook', 'Linked Accounts', 'Ulashni tasdiqlash']
+            },
+            {
+              title: '3. Guruhlar va Marketplace’da bepul savdo',
+              desc: 'Shahar yoki biznes guruhlariga qo‘shilib xizmatingiz haqida post qoldiring. Marketplace bo‘limiga esa mahsulot yoki xizmat e’lonlarini bepul joylang.',
+              ui: ['Marketplace E’lon', 'Mahalliy guruhlar', 'E’lonni joylash']
+            },
+            {
+              title: '4. Batafsil matnli postlar va Reels',
+              desc: 'Facebook foydalanuvchilari foydali hikoya, narxlar va aniq taklif yozilgan postlarni hamda Reels videolarni yaxshi o‘qib, ulashadi.',
+              ui: ['Batafsil matn + Reels', 'Mijozlar murojaati', 'Ulashish']
+            },
+            {
+              title: '5. Ads Manager orqali Target reklama',
+              desc: '«Boost Post» emas, adsmanager.facebook.com orqali aniq shahar, yosh va qiziqishlarni tanlab reklama yoqsangiz, byudjetingiz 2 barobar tejaladi.',
+              ui: ['Ads Manager', 'Hudud + Yosh tanlash', 'Reklamani yoqish']
+            }
           ]
         },
         {
@@ -8593,11 +8765,31 @@
           what: 'Smartfon va kompyuterda tez va professional video montaj qilish dasturi.',
           usage: 'Odamlar AI videolarni birlashtiradi, avtomatik subtitr chiqaradi, rang beradi va viral Reels/YouTube videolar yasaydi.',
           steps: [
-            { title: 'Yangi loyiha va kadr o‘lchami (Ratio)', desc: 'New Project bosib videolarni tanlang. Pastki menyudan Ratio → 9:16 (Reels/Shorts) yoki 16:9 (YouTube) ni belgilang.', badge: '1. Format (9:16)' },
-            { title: 'Keraksiz joylarni kesish (Split)', desc: 'Video ustiga bosib Split orqali pauza va ortiqcha qismlarni olib tashlang — video dinamik bo‘ladi.', badge: '2. Tez kesish' },
-            { title: 'O‘tishlar (Transitions) va Effektlar', desc: 'Ikki kadr orasidagi oq chiziqchaga bosib silliq Zoom yoki Mix o‘tishini tanlang.', badge: '3. Transitions' },
-            { title: 'Avtomatik subtitr va Rang berish', desc: 'Text → Auto Captions bilan gaplarni matnga aylantiring. Adjust bo‘limida Contrast (+8) va Sharpen (+15) bering.', badge: '4. Subtitr & Rang' },
-            { title: 'Yuqori sifatda eksport qilish', desc: 'Yuqori o‘ngdan 1080p, Frame Rate 60fps qilib saqlang — Instagram va Telegramda xira bo‘lib qolmaydi.', badge: '5. 1080p 60fps' }
+            {
+              title: '1. Yangi loyiha ochish va format (Ratio) tanlash',
+              desc: '«New Project» tugmasini bosib kerakli videolarni tanlang. Pastki paneldan «Ratio» ga kiring: Reels/TikTok/Shorts uchun 9:16, YouTube uchun 16:9 ni tanlang.',
+              ui: ['New Project (Yangi)', 'Ratio → 9:16 / 16:9', 'Loyihani boshlash']
+            },
+            {
+              title: '2. Keraksiz pauzalarni kesish (Split)',
+              desc: 'Video yo‘lagiga bosib keraksiz joyga kelganda «Split» tugmasini bosing va ortiqcha bo‘lakni «Delete» qiling. Video tez va zerikarsiz chiqadi.',
+              ui: ['Split (Kesish)', 'Delete (O‘chirish)', 'Saqlash']
+            },
+            {
+              title: '3. Silliq o‘tishlar (Transitions) va Ovoz',
+              desc: 'Ikki kadr orasidagi oq chiziqchaga bosib «Mix» yoki «Pull in» o‘tishini qo‘ying (0.3s). Audio → Sound Effects dan «Whoosh» qo‘shsangiz yanada jonli chiqadi.',
+              ui: ['Kadr orasiga o‘tish', 'Audio → Whoosh SFX', 'Effekt qo‘shish']
+            },
+            {
+              title: '4. Avtomatik subtitr va Rang berish',
+              desc: '«Text → Auto Captions» bilan videodagi gaplarni ekranga matn qilib chiqaring. «Adjust» bo‘limida Contrast (+8) va Sharpen (+15) bersangiz tasvir tiniqlashadi.',
+              ui: ['Text → Auto Captions', 'Contrast +8 | Sharpen +15', 'Qo‘llash']
+            },
+            {
+              title: '5. Sifatli eksport (1080p • 60fps)',
+              desc: 'Yuqori o‘ng burchakdagi «1080p» ustiga bosib Resolution: 1080p (yoki 4K) va Frame Rate: 60fps qilib yuklab oling — shunda Instagram videoni xira qilib qo‘ymaydi.',
+              ui: ['1080p • 60fps', 'Yuqori sifatli eksport', 'Galereyaga saqlandi']
+            }
           ]
         },
         {
@@ -8607,11 +8799,31 @@
           what: 'Dizayner bo‘lmasdan turib ham chiroyli poster, muqova va taqdimot yasash platformasi.',
           usage: 'Odamlar Instagram post, YouTube muqova, logotip, vizitka va reklama bannerlarini tayyor shablonlardan yasaydi.',
           steps: [
-            { title: 'Kerakli o‘lcham va shablon tanlash', desc: 'Qidiruvga «Instagram Post» yoki «YouTube Thumbnail» yozib tayyor shablonlardan birini tanlang.', badge: '1. Shablon' },
-            { title: 'Matn va shriftlarni o‘zgartirish', desc: 'Shablon matnini o‘zbekcha qilib yozing. Sarlavha uchun qalin (Bold), tagmatn uchun oddiy shrift ishlating.', badge: '2. Shrift & Matn' },
-            { title: 'Rasm qo‘shish va fonni tozalash', desc: 'Uploads orqali o‘z rasmingizni yuklang va Background Remover bilan orqa fonini olib tashlang.', badge: '3. Fon o‘chirish' },
-            { title: '2–3 ta asosiy brend rangi', desc: 'Dizayn didli chiqishi uchun bitta rasmda 3 tadan ko‘p har xil rang ishlatmang.', badge: '4. Rang balansi' },
-            { title: 'Sifatli yuklab olish (PNG / PDF)', desc: 'Share → Download bosib rasm uchun PNG, chop etish uchun PDF Print formatini tanlang.', badge: '5. Yuklab olish' }
+            {
+              title: '1. Kerakli o‘lcham va tayyor shablon tanlash',
+              desc: 'Canva’ga kirib qidiruvga «Instagram Post», «Stories» yoki «YouTube Thumbnail» deb yozing. Minglab tayyor dizaynlardan o‘zingizga yoqqanini tanlang.',
+              ui: ['Qidiruv: YouTube Cover', 'Tayyor shablonlar', 'Tahrirlashni boshlash']
+            },
+            {
+              title: '2. Matn va o‘zbekcha shriftlarni moslash',
+              desc: 'Shablondagi inglizcha matn ustiga 2 marta bosib o‘z matningizni yozing. Sarlavha uchun qalin (Montserrat / Inter Bold) shrift tanlang.',
+              ui: ['Sarlavha: Inter Bold', 'O‘zbekcha matn kiritish', 'Saqlash']
+            },
+            {
+              title: '3. Rasm qo‘shish va fonni o‘chirish',
+              desc: '«Uploads» bo‘limidan mahsulot yoki o‘z rasmingizni yuklang. «Effects → BG Remover» yordamida orqa fonni 1 bosishda tozalang.',
+              ui: ['Uploads → Rasm yuklash', 'BG Remover (Fon o‘chirish)', 'Joylash']
+            },
+            {
+              title: '4. Ranglar va elementlar uyg‘unligi',
+              desc: 'Dizayn chiroyli ko‘rinishi uchun bitta rasmda ko‘pi bilan 2–3 ta asosiy rang ishlating va matn atrofida bo‘sh joy qoldiring.',
+              ui: ['2–3 asosiy rang', 'Elements → Strelka/Ikon', 'Moslashtirish']
+            },
+            {
+              title: '5. Sifatli yuklab olish (PNG / PDF)',
+              desc: 'Yuqori o‘ngdan «Share → Download» tugmasini bosing. Rasm uchun «PNG», chop etish yoki kitobcha uchun «PDF Print» ni tanlang.',
+              ui: ['Share → Download', 'Format: PNG / PDF', 'Yuklab olindi']
+            }
           ]
         },
         {
@@ -8621,11 +8833,31 @@
           what: 'Matn, g‘oya, ssenariy, tahlil va kod yozishda eng kuchli sun’iy intellekt yordamchisi.',
           usage: 'Odamlar kontent-reja tuzadi, reklama matnlari yozadi, til o‘rganadi va rasm/video yaratish uchun promptlar tayyorlaydi.',
           steps: [
-            { title: 'Rol berish (Kim bo‘lib javob bersin)', desc: 'Savolni «Sen tajribali SMM mutaxassisisisan...» deb boshlasangiz, javob sifati 3 barobar oshadi.', badge: '1. Rol berish' },
-            { title: 'Aniq vazifa va auditoriya', desc: 'Kimga va nima uchun kerakligini ayting: «20–35 yoshli ayollar uchun parfyum reklamasi yoz».', badge: '2. Aniq vazifa' },
-            { title: 'Formatni belgilash', desc: '«Jadval ko‘rinishida», «3 ta qisqa variant» yoki «30 soniyalik Reels ssenariysi» deb so‘rang.', badge: '3. Format' },
-            { title: 'Tahrirlash va aniqlashtirish', desc: 'Birinchi javob yoqmasa, «Qisqaroq va samimiyroq qil» deb davom ettiring.', badge: '4. Yaxshilash' },
-            { title: 'Rasm va tahlil funksiyalari', desc: 'Chatga rasm yoki hujjat tashlab, undan tahlil yoki xulosa so‘rashingiz ham mumkin.', badge: '5. Rasm & Fayl' }
+            {
+              title: '1. To‘g‘ri rol berish (System Prompt)',
+              desc: 'ChatGPT’ga shunchaki savol bermang, avval unga rol bering: «Sen 10 yillik tajribaga ega SMM va reklama mutaxassisisisan» — shunda javoblar darhol professional chiqadi.',
+              ui: ['Rol: SMM Mutaxassis', 'Aniq kontekst berish', 'Boshlash']
+            },
+            {
+              title: '2. Aniq vazifa va maqsadli auditoriya',
+              desc: 'Mahsulotingiz kim uchun ekanini yozing: «Toshkentdagi 25–40 yoshli tadbirkorlar uchun AI video xizmati reklama matnini yoz».',
+              ui: ['Auditoriya: 25–40 yosh', 'Maqsad: Sotuv matni', 'Yuborish']
+            },
+            {
+              title: '3. Format va uzunlikni belgilash',
+              desc: '«3 ta qisqa variantda yoz», «Jadval qilib ber» yoki «30 soniyalik Reels ssenariysi shaklida» deb aniq ayting.',
+              ui: ['Format: 30s Reels', '3 ta variantda', 'Generatsiya']
+            },
+            {
+              title: '4. Javobni tahrirlab mukammallashtirish',
+              desc: 'Birinchi javob uzun bo‘lsa, «Buni 2 barobar qisqartir va oxiriga kuchli chaqiriq (CTA) qo‘sh» deb yozing.',
+              ui: ['Qisqaroq va jonliroq', 'Oxiriga CTA qo‘shish', 'Yaxshilash']
+            },
+            {
+              title: '5. Rasm yaratish va fayllarni tahlil qilish',
+              desc: 'Chatdagi «+» tugmasi orqali rasm yoki PDF tashlab xulosa oling, yoki inglizcha rasm/video prompt so‘rab ishlang.',
+              ui: ['Tayyor Ssenariy & Prompt', 'PDF / Rasm tahlili', 'Nusxalab ishlatish']
+            }
           ]
         },
         {
@@ -8635,11 +8867,31 @@
           what: 'Google tomonidan yaratilgan matn, rasm, audio va videoni birga tushunadigan tezkor AI.',
           usage: 'Odamlar rasm tahlili, tarjima, YouTube videolar qisqa mazmuni, g‘oyalar va kreativ promptlar uchun foydalanadi.',
           steps: [
-            { title: 'Google akkaunt bilan bepul kirish', desc: 'gemini.google.com ga Google pochtangiz bilan kiring — alohida murakkab ro‘yxatdan o‘tish shart emas.', badge: '1. Kirish' },
-            { title: 'Rasm tashlab savol berish', desc: 'Biror mahsulot rasmini yuklab «Buning uchun reklama matni va inglizcha prompt yoz» deng.', badge: '2. Rasm tahlili' },
-            { title: 'Tarjima va o‘zbekcha tahrir', desc: 'Murakkab inglizcha maqolalarni tabiiy o‘zbek tiliga tarjima qilishda juda qulay.', badge: '3. Tarjima' },
-            { title: 'Kontent g‘oyalari generatsiyasi', desc: 'Blogingiz uchun 1 oylik mavzular ro‘yxatini bir necha soniyada tuzib beradi.', badge: '4. G‘oyalar' },
-            { title: 'AIUZBX promptlari bilan birga ishlash', desc: 'Ilovadagi «Foydali» bo‘limidan tayyor promptni olib Gemini’ga tashlasangiz darhol natija olasiz.', badge: '5. Tezkor natija' }
+            {
+              title: '1. Google akkaunt bilan tezkor kirish',
+              desc: 'Brauzerda gemini.google.com ga kirib Google pochtangiz orqali kiring — bepul va juda tez ishlaydi.',
+              ui: ['gemini.google.com', 'Google bilan kirish', 'Chatni ochish']
+            },
+            {
+              title: '2. Rasm tashlab tahlil va prompt olish',
+              desc: 'Biror mahsulot rasmini yuklab «Shu mahsulot uchun chiroyli reklama foni yaratadigan inglizcha prompt yoz» deb so‘rang.',
+              ui: ['Rasm yuklash (+)', 'Reklama prompti so‘rash', 'Yuborish']
+            },
+            {
+              title: '3. Sifatli tarjima va matn tahriri',
+              desc: 'Inglizcha yoki ruscha katta maqolalarni tashlab «Mazmunini buzmasdan ravon o‘zbek tiliga tarjima qil» deng.',
+              ui: ['Inglizcha → O‘zbekcha', 'Ravon uslubda tahrir', 'Tarjima qilish']
+            },
+            {
+              title: '4. Kontent-reja va g‘oyalar topish',
+              desc: '«Instagram sahifam uchun 14 kunlik qiziqarli Reels g‘oyalarini jadvalda tuzib ber» deb yozsangiz darhol reja tayyorlaydi.',
+              ui: ['14 kunlik Reels rejasi', 'Kunlik mavzular', 'Yaratish']
+            },
+            {
+              title: '5. AIUZBX promptlari bilan birga ishlatish',
+              desc: 'Ilovadagi «Foydali → Promptlar» bo‘limidan tayyor promptni nusxalab Gemini’ga tashlang va soniyalar ichida natija oling.',
+              ui: ['AIUZBX Prompt → Gemini', 'Tezkor rasm/matn', 'Tayyor natija']
+            }
           ]
         },
         {
@@ -8649,11 +8901,31 @@
           what: 'Instagram’ga ulangan qisqa matnli fikrlar, muhokamalar va jonli muloqot tarmog‘i.',
           usage: 'Odamlar qisqa foydali fikrlar yozib tez obunachi yig‘adi va ularni to‘g‘ridan-to‘g‘ri Instagram sahifasiga olib o‘tadi.',
           steps: [
-            { title: 'Instagram orqali 1 bosishda kirish', desc: 'Threads ilovasini oching va Instagram profilingizni tanlang — barcha ma’lumot va obunachilar avtomatik ulanadi.', badge: '1. 1-bosishda kirish' },
-            { title: 'Qisqa va keskin fikr yozish', desc: '2–3 qatorli foydali maslahat, savol yoki tajriba yozing — odamlar izoh qoldirishni yaxshi ko‘radi.', badge: '2. Qisqa post' },
-            { title: 'Boshqalar postiga aqlli izoh yozish', desc: 'Katta blogerlar postiga foydali izoh yozsangiz, ularning obunachilari sizning profilingizga kiradi.', badge: '3. Izoh orqali o‘sish' },
-            { title: 'Rasm va natija skrinshotlari', desc: 'Matnga qo‘shimcha qilib ishingiz natijasini (rasm) qo‘ysangiz ishonch tez ortadi.', badge: '4. Natija ko‘rsatish' },
-            { title: 'Instagramga trafik o‘tkazish', desc: 'Foydali zanjir (Thread) oxirida «To‘liq dars/video Instagram sahifamda» deb yo‘naltiring.', badge: '5. Trafik' }
+            {
+              title: '1. Instagram orqali 1 bosishda kirish',
+              desc: 'Threads ilovasini yuklab «Continue with Instagram» ni bosing — ismingiz, rasmingiz va bio avtomatik ko‘chib o‘tadi.',
+              ui: ['Continue with Instagram', 'Avto profil ulanishi', 'Kirish']
+            },
+            {
+              title: '2. Qisqa va foydali fikr yozish',
+              desc: '2–4 qatorli qisqa tajriba, foydali maslahat yoki bahsli savol yozing. Odamlar qisqa matnlarni tez o‘qib izoh qoldiradi.',
+              ui: ['2–4 qator foydali fikr', 'Savol bilan tugatish', 'Post joylash']
+            },
+            {
+              title: '3. Katta blogerlar postiga izoh yozish',
+              desc: 'O‘z sohangizdagi mashhur blogerlar postiga aqlli va foydali izoh qoldirsangiz, boshqalar sizning profilingizga o‘tib obuna bo‘ladi.',
+              ui: ['Bloger postiga izoh', 'Yangi obunachilar', 'Faollik']
+            },
+            {
+              title: '4. Rasm va natija skrinshotlari qo‘shish',
+              desc: 'Matn yoniga qilgan AI ishingiz yoki natija rasmini qo‘shsangiz, ishonch va ko‘rishlar soni 2 barobar ortadi.',
+              ui: ['Natija rasmi + Matn', 'Ishonchli portfel', 'Ulashish']
+            },
+            {
+              title: '5. Instagram va Telegramga mijoz olib o‘tish',
+              desc: 'Muvaffaqiyatli postingiz oxiriga «Batafsil video va narxlar Instagram/Telegram sahifamda» deb yozing.',
+              ui: ['Threads → Instagram', 'Doimiy trafik oqimi', 'Mijozlar tayyor']
+            }
           ]
         }
       ];
@@ -8893,9 +9165,9 @@
                 <span class="prog-step-num">${idx + 1}</span>
                 <div class="prog-step-title">${escapeHtml(st.title)}</div>
               </div>
-              <p class="card-desc" style="margin-bottom:0;">${escapeHtml(st.desc)}</p>
+              <p class="prog-step-desc">${escapeHtml(st.desc)}</p>
               <div class="prog-step-visual">
-                ${createStepVisualSVG(st.title, st.badge, prog.color)}
+                ${createStepVisualSVG(prog, idx, st)}
               </div>
             </div>
           `).join('');
