@@ -1,5 +1,5 @@
 // Vercel Serverless Function: api/chat.js
-// Fast, Vercel-timeout-safe AIUZBX Agent with full AIUZBX App & Course Knowledge
+// Fast, Vercel-timeout-safe AIUZBX Agent with active Gemini 3.5 / 3.6 / 4-Hydrogen fallback
 
 const LANG_NAMES = {
   uz: 'Uzbek (Latin script)',
@@ -41,6 +41,43 @@ ABOUT THE AIUZBX APP (YOUR HOME APP):
 - 100 curated ready-to-copy prompts (50 for ChatGPT + 50 for Gemini; 25 image + 25 video each). Users can copy in 1 tap or tap ❤️ to save to their Profile.
 `.trim();
 
+function buildNormalizedContents(rawHistory, currentMessage) {
+  const contents = [];
+
+  for (const item of rawHistory) {
+    if (!item || !item.text) continue;
+    const txt = String(item.text).trim().slice(0, 2500);
+    if (!txt || txt.startsWith('⚠️')) continue;
+
+    const role = item.role === 'user' ? 'user' : 'model';
+
+    // Gemini API requires conversation history to start with a user turn
+    if (contents.length === 0 && role === 'model') continue;
+
+    const last = contents[contents.length - 1];
+    if (last && last.role === role) {
+      last.parts[0].text = `${last.parts[0].text}\n\n${txt}`.slice(0, 4000);
+    } else {
+      contents.push({
+        role,
+        parts: [{ text: txt }]
+      });
+    }
+  }
+
+  const last = contents[contents.length - 1];
+  if (last && last.role === 'user') {
+    last.parts[0].text = `${last.parts[0].text}\n\n${currentMessage}`.slice(0, 8500);
+  } else {
+    contents.push({
+      role: 'user',
+      parts: [{ text: currentMessage }]
+    });
+  }
+
+  return contents;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
@@ -70,9 +107,9 @@ module.exports = async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    const message = String(body.message || '').trim().slice(0, 1500);
+    const message = String(body.message || '').trim().slice(0, 8000);
     const lang = LANG_NAMES[body.lang] ? body.lang : 'uz';
-    const rawHistory = Array.isArray(body.history) ? body.history.slice(-8) : [];
+    const rawHistory = Array.isArray(body.history) ? body.history.slice(-10) : [];
 
     if (!message) {
       return res.status(400).json({ error: 'Empty message' });
@@ -93,43 +130,39 @@ module.exports = async function handler(req, res) {
       AIUZBX_KNOWLEDGE
     ].join('\n');
 
-    const contents = [];
-    for (const item of rawHistory) {
-      if (!item || !item.text) continue;
-      const txt = String(item.text).trim();
-      if (!txt || txt.startsWith('⚠️')) continue;
-      contents.push({
-        role: item.role === 'user' ? 'user' : 'model',
-        parts: [{ text: txt.slice(0, 1200) }]
-      });
-    }
-    contents.push({
-      role: 'user',
-      parts: [{ text: message }]
-    });
+    const contents = buildNormalizedContents(rawHistory, message);
 
-    const models = ['gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-3.8-flash'];
-    let lastError = 'AI request failed';
+    const models = [
+      { name: 'gemini-3.5-flash-lite', thinkingLevel: 'MINIMAL', budgetMs: 5000 },
+      { name: 'gemini-3.6-flash', thinkingLevel: 'MINIMAL', budgetMs: 4000 },
+      { name: 'gemini-4-hydrogen', thinkingLevel: 'LOW', budgetMs: 3500 }
+    ];
 
-    for (const model of models) {
-      const generationConfig = {
-        maxOutputTokens: 1024
-      };
-      if (model === 'gemini-4-hydrogen') {
-        generationConfig.thinkingConfig = { thinkingLevel: 'LOW' };
+    const deadline = Date.now() + 9000;
+    const errors = [];
+
+    for (const modelCfg of models) {
+      const remaining = deadline - Date.now();
+      if (remaining < 1500) {
+        errors.push(`${modelCfg.name}: skipped (Vercel 10s budget)`);
+        break;
       }
 
+      const timeoutMs = Math.min(modelCfg.budgetMs, remaining);
       const payload = {
         systemInstruction: {
           parts: [{ text: systemPrompt }]
         },
         contents,
-        generationConfig
+        generationConfig: {
+          maxOutputTokens: 4096,
+          thinkingConfig: { thinkingLevel: modelCfg.thinkingLevel }
+        }
       };
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelCfg.name}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const controller = new AbortController();
-      const tid = setTimeout(() => controller.abort(), 7500);
+      const tid = setTimeout(() => controller.abort(), timeoutMs);
 
       try {
         const response = await fetch(url, {
@@ -142,7 +175,7 @@ module.exports = async function handler(req, res) {
 
         if (!response.ok) {
           const errTxt = await response.text().catch(() => '');
-          lastError = `${model} HTTP ${response.status}: ${errTxt.slice(0, 140)}`;
+          errors.push(`${modelCfg.name} HTTP ${response.status}: ${errTxt.slice(0, 120)}`);
           continue;
         }
 
@@ -153,7 +186,11 @@ module.exports = async function handler(req, res) {
           .map((p) => p.text)
           .join('')
           .trim();
-        if (!fullText) continue;
+
+        if (!fullText) {
+          errors.push(`${modelCfg.name}: empty response`);
+          continue;
+        }
 
         let reply = fullText;
         let prompt = '';
@@ -172,14 +209,17 @@ module.exports = async function handler(req, res) {
           reply = fullText.replace(imgMatch[0], '').trim();
         }
 
-        return res.status(200).json({ reply, prompt, cat, model });
+        return res.status(200).json({ reply, prompt, cat, model: modelCfg.name });
       } catch (e) {
         clearTimeout(tid);
-        lastError = `${model}: ${e && e.message ? e.message : 'timeout'}`;
+        const reason = e && e.name === 'AbortError'
+          ? `timeout (${timeoutMs}ms)`
+          : (e && e.message ? e.message : 'request error');
+        errors.push(`${modelCfg.name}: ${reason}`);
       }
     }
 
-    return res.status(502).json({ error: lastError });
+    return res.status(502).json({ error: errors.join(' | ') || 'AI request failed' });
   } catch (err) {
     return res.status(500).json({ error: String(err && err.message ? err.message : 'Server error') });
   }
