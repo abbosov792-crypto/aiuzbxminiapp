@@ -3505,15 +3505,41 @@
     .locked-overlay-card {
       position: relative;
       z-index: 2;
-      margin-top: -120px;
+      margin-bottom: 12px;
       border-radius: 24px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       text-align: center;
       background: var(--glass-bg-strong);
       backdrop-filter: blur(22px) saturate(190%);
       -webkit-backdrop-filter: blur(22px) saturate(190%);
       border: 1.4px solid rgba(10, 122, 255, 0.38);
       box-shadow: 0 18px 42px rgba(10, 35, 80, 0.24), inset 0 1.5px 1px rgba(255, 255, 255, 0.72);
+    }
+    .haptic-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      padding: 3px;
+      border-radius: 12px;
+    }
+    .haptic-seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .haptic-seg-btn.active {
+      background: var(--chip-active-bg);
+      color: #ffffff;
+      box-shadow: 0 3px 10px var(--accent-glow);
     }
     .locked-overlay-icon {
       width: 50px;
@@ -3620,6 +3646,96 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 12px;
+    }
+
+    /* Foydali: 10 Programs Guide + Visual Step Cards */
+    .prog-hero-card {
+      border-radius: 24px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .prog-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .prog-icon-box {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 22px rgba(10, 30, 70, 0.18);
+    }
+    .prog-info-block {
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      margin-top: 8px;
+    }
+    .prog-info-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+    .prog-info-text {
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text-primary);
+    }
+    .prog-step-card {
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .prog-step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .prog-step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1283ff, #0054db);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
+    .prog-step-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+    .prog-step-visual {
+      margin-top: 10px;
+      border-radius: 16px;
+      padding: 10px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .prog-step-visual svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
     }
 
     @media (max-width: 360px) {
@@ -4625,16 +4741,51 @@
         } catch (_) {}
       }
 
-      function haptic(type) {
+      let lastHapticTs = 0;
+      function haptic(type, force = false) {
         try {
-          if (!tg || !tg.HapticFeedback) return;
-          if (type === 'selection') tg.HapticFeedback.selectionChanged();
-          else if (type === 'error') tg.HapticFeedback.notificationOccurred('error');
-          else if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
-          else if (type === 'medium') tg.HapticFeedback.impactOccurred('medium');
-          else tg.HapticFeedback.impactOccurred('light');
+          if (!force && typeof state !== 'undefined' && state.profile && !state.profile.hapticEnabled) return;
+          const now = Date.now();
+          if (!force && now - lastHapticTs < 38) return;
+          lastHapticTs = now;
+
+          const level = (typeof state !== 'undefined' && state.profile && state.profile.hapticIntensity) ? state.profile.hapticIntensity : 'medium';
+
+          // 1) Telegram WebApp HapticFeedback (iOS & Android inside Telegram)
+          if (tg && tg.HapticFeedback) {
+            if (type === 'error') {
+              tg.HapticFeedback.notificationOccurred('error');
+            } else if (type === 'success') {
+              tg.HapticFeedback.notificationOccurred('success');
+            } else if (level === 'low') {
+              if (type === 'selection') tg.HapticFeedback.selectionChanged();
+              else tg.HapticFeedback.impactOccurred('light');
+            } else if (level === 'high') {
+              tg.HapticFeedback.impactOccurred('heavy');
+            } else {
+              if (type === 'selection') tg.HapticFeedback.selectionChanged();
+              else tg.HapticFeedback.impactOccurred('medium');
+            }
+          }
+
+          // 2) Universal Web Vibration API fallback (Android Chrome, Samsung, Xiaomi, etc.)
+          if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+            if (type === 'error') navigator.vibrate([24, 32, 24]);
+            else if (type === 'success') navigator.vibrate([16, 24, 28]);
+            else if (level === 'low') navigator.vibrate(10);
+            else if (level === 'high') navigator.vibrate(38);
+            else navigator.vibrate(20);
+          }
         } catch (_) {}
       }
+
+      // Global tactile feedback for every button press across the app
+      document.addEventListener('pointerdown', (e) => {
+        const btn = e.target && e.target.closest ? e.target.closest('button, .course-capsule, .tool-link-btn, a.primary-btn') : null;
+        if (btn && !btn.disabled) {
+          haptic('light');
+        }
+      }, { passive: true });
 
       /* ========================================================================
          2. 7 LANGUAGES & CURRENCY CONVERSION TABLES
@@ -6049,6 +6200,11 @@
           prof_settings_badge: '⚙️ Sozlamalar',
           prof_settings_title: 'Tezkor sozlamalar',
           prof_set_snow: 'Qor va Qorbobo effekti',
+          prof_set_haptic: 'Vibratsiya (Taktil effekt)',
+          prof_set_haptic_level: 'Vibratsiya kuchi',
+          haptic_low: 'Past',
+          haptic_med: 'O‘rtacha',
+          haptic_high: 'Kuchli',
           prof_set_dark: 'Tungi rejim',
           prof_set_lang: 'Til va valyuta',
           prof_set_avatar: 'Avatar rangi',
@@ -6359,20 +6515,29 @@
       const FOYDALI_EXTRA_I18N = {
         uz: {
           foy_cat_title: 'AI Vositalar Katalogi',
-          foy_cat_sub: 'Eng kerakli AI sayt va ilovalar (3 ta bepul + PRO)',
-          foy_cat_pill: '3+ PRO',
+          foy_cat_sub: 'Eng kerakli AI sayt va ilovalar to‘plami',
+          foy_cat_pill: '8 ta',
           foy_cheat_title: 'Sifat So‘zlari va Negativ Promptlar',
-          foy_cheat_sub: '10 ta tayyor sifat so‘zi + 90 ta kuchli maxfiy so‘zlar',
-          foy_cheat_pill: '10 + 90',
+          foy_cheat_sub: 'Rasm va video sifatini oshiruvchi tayyor so‘zlar',
+          foy_cheat_pill: '100 ta',
           foy_book_title: 'AI Sirlari Kitobchasi',
           foy_book_sub: 'Xuddi kitobchadek o‘qiladigan 5 bobli amaliy qo‘llanma',
           foy_book_pill: '5 bob',
+          foy_prog_title: 'Programmalar',
+          foy_prog_sub: 'Instagram, Telegram, YouTube, TikTok va boshqalar',
+          foy_prog_pill: '10 ta',
+          foy_sales_title: 'Mijoz Topish & Sotuv Skriptlari',
+          foy_sales_sub: 'Mijoz topish va sotuv uchun tayyor xabar shablonlari',
+          foy_sales_pill: '6 ta',
+          foy_music_title: 'Musiqa va AI Treklari (SFX)',
+          foy_music_sub: 'Muallifliksiz fon musiqalar, Suno promptlar va SFX',
+          foy_music_pill: '6 ta',
           foy_buy_course_btn: '🎓 Kursni sotib olish'
         },
         ru: {
           foy_cat_title: 'Каталог AI-инструментов',
-          foy_cat_sub: 'Нужные AI-сайты и приложения (3 базовых + PRO)',
-          foy_cat_pill: '3+ PRO',
+          foy_cat_sub: 'Нужные AI-сайты и приложения',
+          foy_cat_pill: '8 шт',
           foy_cheat_title: 'Слова качества и Негатив-промпты',
           foy_cheat_sub: '10 базовых слов + 90 мощных секретных промптов',
           foy_cheat_pill: '10 + 90',
@@ -6383,8 +6548,8 @@
         },
         kk: {
           foy_cat_title: 'AI Құралдар Каталогы',
-          foy_cat_sub: 'Ең керекті AI сайттар мен қосымшалар (3 тегін + PRO)',
-          foy_cat_pill: '3+ PRO',
+          foy_cat_sub: 'Ең керекті AI сайттар мен қосымшалар',
+          foy_cat_pill: '8 шт',
           foy_cheat_title: 'Сапа сөздері және Негатив промпттар',
           foy_cheat_sub: '10 қарапайым сөз + 90 мықты құпия сөздер',
           foy_cheat_pill: '10 + 90',
@@ -6395,8 +6560,8 @@
         },
         tg: {
           foy_cat_title: 'Каталоги абзорҳои AI',
-          foy_cat_sub: 'Сомона ва барномаҳои лозимии AI (3 оддӣ + PRO)',
-          foy_cat_pill: '3+ PRO',
+          foy_cat_sub: 'Сомона ва барномаҳои лозимии AI',
+          foy_cat_pill: '8 шт',
           foy_cheat_title: 'Калимаҳои сифат ва Промптҳои манфӣ',
           foy_cheat_sub: '10 калимаи оддӣ + 90 калимаи пурқувват',
           foy_cheat_pill: '10 + 90',
@@ -6407,8 +6572,8 @@
         },
         en: {
           foy_cat_title: 'AI Tools Directory',
-          foy_cat_sub: 'Essential AI websites & apps (3 free + PRO)',
-          foy_cat_pill: '3+ PRO',
+          foy_cat_sub: 'Essential AI websites & apps',
+          foy_cat_pill: '8 шт',
           foy_cheat_title: 'Quality & Negative Prompts',
           foy_cheat_sub: '10 starter keywords + 90 pro secret words',
           foy_cheat_pill: '10 + 90',
@@ -6419,8 +6584,8 @@
         },
         ky: {
           foy_cat_title: 'AI Куралдар Каталогу',
-          foy_cat_sub: 'Эң керектүү AI сайттар (3 жөнөкөй + PRO)',
-          foy_cat_pill: '3+ PRO',
+          foy_cat_sub: 'Эң керектүү AI сайттар',
+          foy_cat_pill: '8 шт',
           foy_cheat_title: 'Сапат сөздөрү жана Негатив промпттар',
           foy_cheat_sub: '10 жөнөкөй сөз + 90 күчтүү сыр сөздөр',
           foy_cheat_pill: '10 + 90',
@@ -6431,8 +6596,8 @@
         },
         tk: {
           foy_cat_title: 'AI Gurallar Katalogy',
-          foy_cat_sub: 'Iň gerekli AI saýtlar we programmalar (3 ýönekeý + PRO)',
-          foy_cat_pill: '3+ PRO',
+          foy_cat_sub: 'Iň gerekli AI saýtlar we programmalar',
+          foy_cat_pill: '8 шт',
           foy_cheat_title: 'Hil sözleri we Negatiw promptlar',
           foy_cheat_sub: '10 ýönekeý söz + 90 güýçli gizlin söz',
           foy_cheat_pill: '10 + 90',
@@ -6490,11 +6655,14 @@
           level: 'root',
           selectedOrderId: null,
           snowEnabled: storage.get('aiuzbx_snow_enabled', '1') !== '0',
+          hapticEnabled: storage.get('aiuzbx_haptic_enabled', '1') !== '0',
+          hapticIntensity: storage.get('aiuzbx_haptic_intensity', 'medium'),
           avatarGradIdx: Number(storage.get('aiuzbx_avatar_grad', '0')) || 0
         },
         tools: {
           level: 'root',
           bookletChapter: 0,
+          selectedProgramId: null,
           platform: null,
           category: null,
           query: '',
@@ -6917,7 +7085,7 @@
         setAppLanguageFromCountry(activeLang);
         const t = LANGUAGES[state.lang].t;
         saveUserProfile(name, phone, coursePaid);
-        if (state.activeTab === 3) renderToolsSection(false);
+        renderToolsSection(false);
         initProfile();
         updateProfileMeta();
         haptic('success');
@@ -7071,6 +7239,7 @@
         haptic('success');
         initProfile();
         updateProfileMeta();
+        renderToolsSection(false);
         closeAuthModal();
         setAuthStatus('');
         showToast(tNow.auth_saved_toast || 'Ro‘yxatdan o‘tish muvaffaqiyatli yakunlandi!', 'success');
@@ -8057,10 +8226,11 @@
         homeOpenAgentBtn.addEventListener('click', () => goHomeLevel('agent'));
       }
 
-      function goToolsLevel(level, platform = null, category = null) {
+      function goToolsLevel(level, platform = null, category = null, programId = null) {
         state.tools.level = level;
         state.tools.platform = platform;
         state.tools.category = category;
+        if (programId !== null) state.tools.selectedProgramId = programId;
         state.tools.query = '';
         haptic('selection');
         renderToolsSection(true);
@@ -8195,10 +8365,10 @@
       ];
 
       const CHEAT_PRO_BLURRED = [
-        { cat: 'PRO Sifat', title: 'Anamorfik 35mm Kino Kadri', text: 'anamorphic 35mm Kodak Portra 400, volumetric rim light, micro-contrast...' },
-        { cat: 'PRO Sifat', title: 'Reklama Mahsulot Studiyasi', text: 'commercial tabletop strobe lighting, specular highlights, caustic reflections...' },
-        { cat: 'PRO Negativ', title: 'Mukammal Anatomiya & Fizika', text: 'bad anatomy, floating objects, unnatural physics, harsh artifacts...' },
-        { cat: 'PRO Negativ', title: 'Professional Yuz Saqlash', text: 'identity drift, inconsistent lighting, mismatched skin tone, noise...' }
+        { cat: 'Kuchli Sifat', title: 'Anamorfik 35mm Kino Kadri', text: 'anamorphic 35mm Kodak Portra 400, volumetric rim light, micro-contrast...' },
+        { cat: 'Kuchli Sifat', title: 'Reklama Mahsulot Studiyasi', text: 'commercial tabletop strobe lighting, specular highlights, caustic reflections...' },
+        { cat: 'Kuchli Negativ', title: 'Mukammal Anatomiya & Fizika', text: 'bad anatomy, floating objects, unnatural physics, harsh artifacts...' },
+        { cat: 'Kuchli Negativ', title: 'Professional Yuz Saqlash', text: 'identity drift, inconsistent lighting, mismatched skin tone, noise...' }
       ];
 
       const BOOKLET_CHAPTERS = [
@@ -8303,13 +8473,214 @@
         if (res && res.found && res.coursePaid) {
           saveUserProfile(res.name || saved.name, res.phone || saved.phone, true);
           haptic('success');
-          showToast('Tabriklaymiz! Kurs PRO bo‘limlari ochildi ✓', 'success');
+          showToast('Tabriklaymiz! Barcha bo‘limlar ochildi ✓', 'success');
           renderToolsSection(true);
         } else {
           haptic('error');
           showToast('Hali tasdiqlanmagan. Chekni @aiuzbxadmin ga yuboring.', 'error');
         }
       }
+
+      function createProgramSVG(id, sizePx) {
+        const s = sizePx || 48;
+        const map = {
+          instagram: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ig-g" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="50%" stop-color="#ec4899"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#ig-g)"/><rect x="14" y="14" width="36" height="36" rx="10" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="32" cy="32" r="8.5" fill="none" stroke="#fff" stroke-width="3.5"/><circle cx="43.5" cy="20.5" r="2.5" fill="#fff"/></svg>`,
+          telegram: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#0ea5e9"/><path d="M48 18L15 31c-2 .8-2 2.4-.2 3l8.4 2.6 19.6-12.4c.9-.6 1.8-.2 1.1.5L28 39.2l-.6 8.8c.9 0 1.3-.4 1.8-.9l4.3-4.2 8.9 6.6c1.6.9 2.8.4 3.2-1.5L51 20.5c.5-2.1-.8-3.1-3-2.5z" fill="#fff"/></svg>`,
+          youtube: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#ef4444"/><rect x="12" y="19" width="40" height="26" rx="8" fill="#fff"/><polygon points="28,25 40,32 28,39" fill="#ef4444"/></svg>`,
+          tiktok: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#0f172a"/><path d="M37 16v20.5a7.5 7.5 0 1 1-6-7.3v5a2.8 2.8 0 1 0 2 2.7V16h4c.7 4.2 3.8 7.3 8 7.8v4.3c-3.2-.3-6-1.6-8-3.6z" fill="#22d3ee"/><path d="M35.5 16v20.5a7.5 7.5 0 1 1-6-7.3v5a2.8 2.8 0 1 0 2 2.7V16h4z" fill="#fff" opacity="0.9"/></svg>`,
+          facebook: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1d4ed8"/><path d="M36 52V35h5.8l.9-6.8H36v-4.3c0-2 .6-3.3 3.4-3.3H43v-6c-.6-.1-2.8-.3-5.3-.3-5.2 0-8.7 3.2-8.7 9v4.9h-5.8V35H29v17h7z" fill="#fff"/></svg>`,
+          capcut: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#1e293b"/><path d="M16 21l26 11-26 11v-6l13-5-13-5v-6zm32 0v22h-5V21h5z" fill="#38bdf8"/></svg>`,
+          canva: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cnv-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#cnv-g)"/><circle cx="32" cy="32" r="16" fill="none" stroke="#fff" stroke-width="4"/><path d="M38 25c-5-2-11 2-11 7s5 9 11 7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`,
+          chatgpt: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#10b981"/><circle cx="32" cy="32" r="14" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M32 18v28M18 32h28" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+          gemini: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="gem-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#6366f1"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#gem-g)"/><path d="M32 14l4.5 13.5L50 32l-13.5 4.5L32 50l-4.5-13.5L14 32l13.5-4.5z" fill="#fff"/></svg>`,
+          threads: `<svg width="${s}" height="${s}" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="16" fill="#18181b"/><path d="M33 20c8 0 13 5 13 12 0 8-6 13-14 13-9 0-14-6-14-14 0-9 6-15 15-15 6 0 11 3 13 8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="32" r="5.5" fill="none" stroke="#fff" stroke-width="3.2"/></svg>`
+        };
+        return map[id] || map.telegram;
+      }
+
+      function createStepVisualSVG(title, badgeText, accentHex) {
+        const col = accentHex || '#0a7aff';
+        return `
+          <svg viewBox="0 0 300 96" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="296" height="92" rx="14" fill="rgba(120,160,220,0.12)" stroke="${col}" stroke-opacity="0.38" stroke-width="1.5"/>
+            <rect x="14" y="14" width="66" height="68" rx="10" fill="${col}" fill-opacity="0.16" stroke="${col}" stroke-opacity="0.4"/>
+            <circle cx="47" cy="38" r="13" fill="${col}" fill-opacity="0.85"/>
+            <rect x="26" y="58" width="42" height="7" rx="3.5" fill="${col}" fill-opacity="0.5"/>
+            <rect x="94" y="16" width="90" height="18" rx="9" fill="${col}"/>
+            <text x="139" y="28.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="9.5" font-weight="800" fill="#fff">${escapeHtml(badgeText)}</text>
+            <rect x="94" y="42" width="186" height="10" rx="5" fill="currentColor" fill-opacity="0.18"/>
+            <rect x="94" y="58" width="144" height="8" rx="4" fill="currentColor" fill-opacity="0.12"/>
+            <rect x="94" y="72" width="108" height="8" rx="4" fill="currentColor" fill-opacity="0.10"/>
+          </svg>
+        `;
+      }
+
+      const PROGRAMS_DB = [
+        {
+          id: 'instagram',
+          name: 'Instagram',
+          color: '#ec4899',
+          what: 'Dunyodagi eng mashhur rasm, qisqa video (Reels) va kundalik hikoyalar (Stories) ulashish platformasi.',
+          usage: 'Odamlar unda shaxsiy blog yuritadi, biznes sahifasi ochib mahsulot sotadi, Reels orqali bepul obunachi yig‘adi va reklama orqali daromad qiladi.',
+          steps: [
+            { title: 'Akkaunt ochish va Biznes (Professional) rejimga o‘tkazish', desc: 'Ilovani yuklab telefon yoki email bilan ro‘yxatdan o‘ting. So‘ng Settings → Account type → Switch to Professional Account qiling — shunda statistika va reklama funksiyalari ochiladi.', badge: '1. Profil & Biznes' },
+            { title: 'Profil qadoqlash (Avatar, Bio, Highlights)', desc: 'Tiniq avatar qo‘ying, Bio qismiga kimligingiz va qanday foyda berishingizni 3 qatorda yozing. Muhim ma’lumotlarni Highlights (Saqlangan istoriyalar) ga joylang.', badge: '2. Bio & Highlights' },
+            { title: 'Post va Karusel joylash', desc: '«+» tugmasi orqali Post tanlang. 1–10 ta suratni ketma-ket (Karusel) qilib joylasangiz, odamlar ko‘proq varaqlaydi va algoritm postni yuqoriga ko‘taradi.', badge: '3. Post / Karusel' },
+            { title: 'Istoriya (Stories) va stikerlar bilan ishlash', desc: 'Har kuni 3–5 ta qisqa istoriya qo‘ying. So‘rovnoma (Poll), savol-javob va havola (Link) stikerlari obunachilarni faollashtiradi.', badge: '4. Stories & Stiker' },
+            { title: 'Reels yuklash va viral chiqish', desc: '9:16 vertikal video yuklang, ilk 3 soniyada qiziqarli sarlavha (Hook) qo‘ying, trend musiqa va 3–5 ta mavzuga mos hashtag ishlating.', badge: '5. Reels Algoritm' }
+          ]
+        },
+        {
+          id: 'telegram',
+          name: 'Telegram',
+          color: '#0ea5e9',
+          what: 'Tezkor xabar almashish, kanallar, guruhlar va mini-ilovalar ekotizimiga ega messenjer.',
+          usage: 'Odamlar yangilik va ekspert kanallar yuritadi, yopiq guruhlarda dars sotadi, botlar yaratadi va to‘g‘ridan-to‘g‘ri mijozlar bilan savdo qiladi.',
+          steps: [
+            { title: 'Profil va ikki bosqichli xavfsizlik', desc: 'Username (@nomingiz) oling va Settings → Privacy & Security → Two-Step Verification yoqing — akkauntingiz buzilmaydi.', badge: '1. Xavfsizlik' },
+            { title: 'Kanal ochish (Ommaviy yoki Yopiq)', desc: 'Yangi xabar → New Channel bosing. Ommaviy (Public) kanalga @manzil qo‘yiladi; pullik kurslar uchun Yopiq (Private) kanal ochiladi.', badge: '2. Kanal ochish' },
+            { title: 'Guruh ochish va izohlar (Comments) ulash', desc: 'Kanal sozlamalaridan Discussion qismiga guruh ulasangiz, har bir postingiz ostida obunachilar izoh yoza oladi.', badge: '3. Izoh & Guruh' },
+            { title: 'Post bezash va rejalashtirish', desc: 'Qalin matn, yashirin havola va rasm/video qo‘shib, yuborish tugmasini bosib turib «Schedule Message» orqali vaqtga qo‘ying.', badge: '4. Post & Taymer' },
+            { title: 'Telegram Stories va reklama', desc: 'Profil va kanallardan Stories qo‘yib, boshqa kanallarda o‘zaro reklama (VP) yoki sotib olingan reklama orqali auditoriya yig‘ing.', badge: '5. Stories & O‘sish' }
+          ]
+        },
+        {
+          id: 'youtube',
+          name: 'YouTube',
+          color: '#ef4444',
+          what: 'Dunyodagi eng katta video-platforma va video qidiruv tizimi.',
+          usage: 'Odamlar uzun ta’limiy/ko‘ngilochar videolar va Shorts joylaydi, brend quradi hamda YouTube monetizatsiyasidan dollarlarda daromad oladi.',
+          steps: [
+            { title: 'Kanal ochish va brending', desc: 'Google akkaunt bilan kirib Create Channel bosing. YouTube Studio → Customization orqali logo (800x800) va kanal bannerini yuklang.', badge: '1. Kanal & Dizayn' },
+            { title: 'Qiziqarli muqova (Thumbnail) tayyorlash', desc: 'Odamlar avval rasmga qarab bosadi — yorqin, kam matnli (3–4 so‘z) va his-tuyg‘uli muqova tayyorlang.', badge: '2. Muqova (Cover)' },
+            { title: 'SEO sarlavha va tavsif yozish', desc: 'Odamlar qidiradigan kalit so‘zlarni sarlavhaga va tavsifning birinchi 2 qatoriga kiriting.', badge: '3. SEO & Teglar' },
+            { title: 'YouTube Shorts orqali tez o‘sish', desc: '60 soniyagacha vertikal Shorts videolar kanalni noldan tez ko‘tarishga va yangi obunachilar olib kelishga yordam beradi.', badge: '4. YouTube Shorts' },
+            { title: 'Monetizatsiya va analitika', desc: 'YouTube Studio’da CTR (bosish foizi) va Watch Time ni kuzating; 1000 obunachi + 4000 soat (yoki 10M Shorts) dan keyin daromad yoqiladi.', badge: '5. Monetizatsiya' }
+          ]
+        },
+        {
+          id: 'tiktok',
+          name: 'TikTok',
+          color: '#06b6d4',
+          what: 'Qisqa vertikal videolar va tezkor trendlar asosida ishlaydigan algoritmik platforma.',
+          usage: 'Odamlar qisqa foydali/kulgili videolar bilan millionlab ko‘rishlar oladi, o‘z mahsulotini tanitadi va boshqa tarmoqlarga mijoz oqimi yaratadi.',
+          steps: [
+            { title: 'Akkaunt ochish va yo‘nalish tanlash', desc: 'Bitta aniq mavzu (masalan, AI videolar) tanlang, shunda TikTok algoritmi videongizni aynan qiziqqan odamlarga ko‘rsatadi.', badge: '1. Nisha tanlash' },
+            { title: 'Ilk 3 soniyada diqqatni tortish', desc: 'Video boshida harakat yoki kutilmagan savol bering — tomoshabin o‘tkazib yubormasa, video tavsiyalarga chiqadi.', badge: '2. 3s Hook' },
+            { title: 'Trend ovoz va matn qo‘yish', desc: 'TikTok’ning o‘zida trend musiqani past ovozda (5–10%) qo‘yib, ekranga yirik tushunarli matn yozing.', badge: '3. Trend Musiqa' },
+            { title: 'Muntazamlik va izohlarga javob', desc: 'Kuniga 1–2 ta sifatli video qo‘ying va izohlarga video-javob (Reply with video) qiling.', badge: '4. Faollik' },
+            { title: 'Bio havola orqali Telegramga o‘tkazish', desc: 'Profilingiz Bio qismiga Telegram kanalingiz havolasini qo‘yib, ko‘rishlarni real mijozga aylantiring.', badge: '5. Trafik o‘tkazish' }
+          ]
+        },
+        {
+          id: 'facebook',
+          name: 'Facebook',
+          color: '#1d4ed8',
+          what: 'Katta yoshli auditoriya, biznes sahifalar, guruhlar va rasmiy target reklama markazi.',
+          usage: 'Odamlar biznes sahifa ochadi, Marketplace’da savdo qiladi va Ads Manager orqali Instagram hamda Facebook’da pullik reklama yoqadi.',
+          steps: [
+            { title: 'Shaxsiy profil va Biznes Sahifa (Page)', desc: 'Shaxsiy profilingiz ichidan Menu → Pages → Create orqali kompaniya yoki shaxsiy brend sahifasini oching.', badge: '1. Biznes Page' },
+            { title: 'Meta Business Suite’ga ulash', desc: 'Instagram va Facebook sahifangizni birlashtiring — bir joydan ikkala tarmoqqa post va reklama boshqarasiz.', badge: '2. Meta Suite' },
+            { title: 'Guruhlar va Marketplace’da savdo', desc: 'Mahalliy guruhlarda foydali postlar qo‘ying va Marketplace bo‘limiga tovarlaringizni bepul joylang.', badge: '3. Marketplace' },
+            { title: 'Reels va maqola ko‘rinishidagi postlar', desc: 'Facebook’da batafsil matnli postlar va Reels videolar yaxshi tarqaladi.', badge: '4. Kontent' },
+            { title: 'Target reklama (Ads Manager)', desc: '«Boost Post» emas, Ads Manager orqali aniq hudud, yosh va qiziqishlarga ko‘ra reklama yoqish eng arzon mijoz olib keladi.', badge: '5. Ads Manager' }
+          ]
+        },
+        {
+          id: 'capcut',
+          name: 'CapCut',
+          color: '#38bdf8',
+          what: 'Smartfon va kompyuterda tez va professional video montaj qilish dasturi.',
+          usage: 'Odamlar AI videolarni birlashtiradi, avtomatik subtitr chiqaradi, rang beradi va viral Reels/YouTube videolar yasaydi.',
+          steps: [
+            { title: 'Yangi loyiha va kadr o‘lchami (Ratio)', desc: 'New Project bosib videolarni tanlang. Pastki menyudan Ratio → 9:16 (Reels/Shorts) yoki 16:9 (YouTube) ni belgilang.', badge: '1. Format (9:16)' },
+            { title: 'Keraksiz joylarni kesish (Split)', desc: 'Video ustiga bosib Split orqali pauza va ortiqcha qismlarni olib tashlang — video dinamik bo‘ladi.', badge: '2. Tez kesish' },
+            { title: 'O‘tishlar (Transitions) va Effektlar', desc: 'Ikki kadr orasidagi oq chiziqchaga bosib silliq Zoom yoki Mix o‘tishini tanlang.', badge: '3. Transitions' },
+            { title: 'Avtomatik subtitr va Rang berish', desc: 'Text → Auto Captions bilan gaplarni matnga aylantiring. Adjust bo‘limida Contrast (+8) va Sharpen (+15) bering.', badge: '4. Subtitr & Rang' },
+            { title: 'Yuqori sifatda eksport qilish', desc: 'Yuqori o‘ngdan 1080p, Frame Rate 60fps qilib saqlang — Instagram va Telegramda xira bo‘lib qolmaydi.', badge: '5. 1080p 60fps' }
+          ]
+        },
+        {
+          id: 'canva',
+          name: 'Canva',
+          color: '#6366f1',
+          what: 'Dizayner bo‘lmasdan turib ham chiroyli poster, muqova va taqdimot yasash platformasi.',
+          usage: 'Odamlar Instagram post, YouTube muqova, logotip, vizitka va reklama bannerlarini tayyor shablonlardan yasaydi.',
+          steps: [
+            { title: 'Kerakli o‘lcham va shablon tanlash', desc: 'Qidiruvga «Instagram Post» yoki «YouTube Thumbnail» yozib tayyor shablonlardan birini tanlang.', badge: '1. Shablon' },
+            { title: 'Matn va shriftlarni o‘zgartirish', desc: 'Shablon matnini o‘zbekcha qilib yozing. Sarlavha uchun qalin (Bold), tagmatn uchun oddiy shrift ishlating.', badge: '2. Shrift & Matn' },
+            { title: 'Rasm qo‘shish va fonni tozalash', desc: 'Uploads orqali o‘z rasmingizni yuklang va Background Remover bilan orqa fonini olib tashlang.', badge: '3. Fon o‘chirish' },
+            { title: '2–3 ta asosiy brend rangi', desc: 'Dizayn didli chiqishi uchun bitta rasmda 3 tadan ko‘p har xil rang ishlatmang.', badge: '4. Rang balansi' },
+            { title: 'Sifatli yuklab olish (PNG / PDF)', desc: 'Share → Download bosib rasm uchun PNG, chop etish uchun PDF Print formatini tanlang.', badge: '5. Yuklab olish' }
+          ]
+        },
+        {
+          id: 'chatgpt',
+          name: 'ChatGPT',
+          color: '#10b981',
+          what: 'Matn, g‘oya, ssenariy, tahlil va kod yozishda eng kuchli sun’iy intellekt yordamchisi.',
+          usage: 'Odamlar kontent-reja tuzadi, reklama matnlari yozadi, til o‘rganadi va rasm/video yaratish uchun promptlar tayyorlaydi.',
+          steps: [
+            { title: 'Rol berish (Kim bo‘lib javob bersin)', desc: 'Savolni «Sen tajribali SMM mutaxassisisisan...» deb boshlasangiz, javob sifati 3 barobar oshadi.', badge: '1. Rol berish' },
+            { title: 'Aniq vazifa va auditoriya', desc: 'Kimga va nima uchun kerakligini ayting: «20–35 yoshli ayollar uchun parfyum reklamasi yoz».', badge: '2. Aniq vazifa' },
+            { title: 'Formatni belgilash', desc: '«Jadval ko‘rinishida», «3 ta qisqa variant» yoki «30 soniyalik Reels ssenariysi» deb so‘rang.', badge: '3. Format' },
+            { title: 'Tahrirlash va aniqlashtirish', desc: 'Birinchi javob yoqmasa, «Qisqaroq va samimiyroq qil» deb davom ettiring.', badge: '4. Yaxshilash' },
+            { title: 'Rasm va tahlil funksiyalari', desc: 'Chatga rasm yoki hujjat tashlab, undan tahlil yoki xulosa so‘rashingiz ham mumkin.', badge: '5. Rasm & Fayl' }
+          ]
+        },
+        {
+          id: 'gemini',
+          name: 'Google Gemini',
+          color: '#3b82f6',
+          what: 'Google tomonidan yaratilgan matn, rasm, audio va videoni birga tushunadigan tezkor AI.',
+          usage: 'Odamlar rasm tahlili, tarjima, YouTube videolar qisqa mazmuni, g‘oyalar va kreativ promptlar uchun foydalanadi.',
+          steps: [
+            { title: 'Google akkaunt bilan bepul kirish', desc: 'gemini.google.com ga Google pochtangiz bilan kiring — alohida murakkab ro‘yxatdan o‘tish shart emas.', badge: '1. Kirish' },
+            { title: 'Rasm tashlab savol berish', desc: 'Biror mahsulot rasmini yuklab «Buning uchun reklama matni va inglizcha prompt yoz» deng.', badge: '2. Rasm tahlili' },
+            { title: 'Tarjima va o‘zbekcha tahrir', desc: 'Murakkab inglizcha maqolalarni tabiiy o‘zbek tiliga tarjima qilishda juda qulay.', badge: '3. Tarjima' },
+            { title: 'Kontent g‘oyalari generatsiyasi', desc: 'Blogingiz uchun 1 oylik mavzular ro‘yxatini bir necha soniyada tuzib beradi.', badge: '4. G‘oyalar' },
+            { title: 'AIUZBX promptlari bilan birga ishlash', desc: 'Ilovadagi «Foydali» bo‘limidan tayyor promptni olib Gemini’ga tashlasangiz darhol natija olasiz.', badge: '5. Tezkor natija' }
+          ]
+        },
+        {
+          id: 'threads',
+          name: 'Threads',
+          color: '#334155',
+          what: 'Instagram’ga ulangan qisqa matnli fikrlar, muhokamalar va jonli muloqot tarmog‘i.',
+          usage: 'Odamlar qisqa foydali fikrlar yozib tez obunachi yig‘adi va ularni to‘g‘ridan-to‘g‘ri Instagram sahifasiga olib o‘tadi.',
+          steps: [
+            { title: 'Instagram orqali 1 bosishda kirish', desc: 'Threads ilovasini oching va Instagram profilingizni tanlang — barcha ma’lumot va obunachilar avtomatik ulanadi.', badge: '1. 1-bosishda kirish' },
+            { title: 'Qisqa va keskin fikr yozish', desc: '2–3 qatorli foydali maslahat, savol yoki tajriba yozing — odamlar izoh qoldirishni yaxshi ko‘radi.', badge: '2. Qisqa post' },
+            { title: 'Boshqalar postiga aqlli izoh yozish', desc: 'Katta blogerlar postiga foydali izoh yozsangiz, ularning obunachilari sizning profilingizga kiradi.', badge: '3. Izoh orqali o‘sish' },
+            { title: 'Rasm va natija skrinshotlari', desc: 'Matnga qo‘shimcha qilib ishingiz natijasini (rasm) qo‘ysangiz ishonch tez ortadi.', badge: '4. Natija ko‘rsatish' },
+            { title: 'Instagramga trafik o‘tkazish', desc: 'Foydali zanjir (Thread) oxirida «To‘liq dars/video Instagram sahifamda» deb yo‘naltiring.', badge: '5. Trafik' }
+          ]
+        }
+      ];
+
+      const SALES_FREE_ITEMS = [
+        { cat: 'Bepul shablon', title: 'Tanishuv va xizmat taklifi (DM)', text: 'Assalomu alaykum! Sahifangizni ko‘rib chiqdim, mahsulotlaringiz juda sifatli ekan. Biznesingiz uchun AI yordamida kino darajasidagi reklama videosi tayyorlab bera olaman. Namuna ko‘rsataymi?' },
+        { cat: 'Bepul maslahat', title: 'Boshlang‘ich narx qo‘yish qoidasi', text: 'Ilk 3 ta mijozga portfel yig‘ish uchun bozor narxidan 30% arzonroq (masalan, 150–200 ming so‘m) taklif qiling va natijani albatta Instagram/Telegram sahifangizga joylang.' }
+      ];
+
+      const SALES_PRO_ITEMS = [
+        { cat: 'Skript', title: 'Biznes egalariga yuqori konversiyali xabar', text: 'Salom [Ism/Brend]! Sizning [mahsulot] reklamalaringizni ko‘rdim. Hozir xaridorlar e’tiborini ilk 3 soniyada ushlaydigan AI video-roliklar juda yaxshi sotyapti. Sizning mahsulotingiz uchun bepul 1 ta g‘oya/ssenariy yozib beraymi?' },
+        { cat: 'E’tiroz', title: 'Mijoz «Narxi qimmat ekan» desa javob', text: 'Tushunaman, lekin oddiy syomka uchun studiya, operator va montajga kamida 2–3 mln so‘m ketadi. AI videoda esa siz 10 barobar arzon narxga studiyasiz reklama olasiz va bitta mijozning o‘zidan xarajatni chiqarib olasiz.' },
+        { cat: 'Zaklad', title: 'Ishonch bilan zaklad olish matni', text: 'Bizda oldindan 100% to‘lov yo‘q! Ishni boshlashimiz uchun umumiy summaning ichiga kiradigan kichik zaklad tashlaysiz, qolgan qismini esa tayyor videoni ko‘rib yoqqanidan keyin to‘laysiz.' },
+        { cat: 'Paket', title: 'Oylik doimiy mijozga aylantirish taklifi', text: '1 ta video o‘rniga oyiga 4 ta Reels + 4 ta reklama bannerini paket qilib olsangiz, har bir video sizga 25% arzonroqqa tushadi va sahifangiz doimiy yangilanib turadi.' }
+      ];
+
+      const MUSIC_FREE_ITEMS = [
+        { icon: '🎧', name: 'YouTube Audio Library', tag: 'Bepul rasmiy', desc: 'YouTube va Instagram videolari uchun 100% mualliflik huquqidan xoli bepul fon musiqalari va tovushlar.', url: 'https://studio.youtube.com' },
+        { icon: '🎵', name: 'Pixabay Music', tag: 'Bepul asosiy', desc: 'Ro‘yxatdan o‘tmasdan turib ham yuklab olish mumkin bo‘lgan bepul musiqa va SFX ovoz effektlari.', url: 'https://pixabay.com/music/' }
+      ];
+
+      const MUSIC_PRO_ITEMS = [
+        { cat: 'Suno Prompt', title: 'Kinematik Reklama Treki (Suno AI)', text: 'Cinematic luxury commercial background music, deep warm bass, subtle modern electronic pulse, emotional piano chords, crisp high-end production, no vocals, 110 BPM' },
+        { cat: 'Suno Prompt', title: 'Dinamik Reels & Sport Treki', text: 'High energy upbeat trap & future bass instrumental, punchy drums, crisp risers, modern viral Reels background beat, motivational mood, no lyrics, 128 BPM' },
+        { cat: 'SFX Ro‘yxat', title: 'Montajni jonlantiruvchi 6 ta ovoz effekti', text: 'CapCut Audio → Sound Effects qismidan qidiring: 1) Whoosh (o‘tishlar), 2) Cinematic Riser (kadr ochilishida), 3) Deep Bass Hit (zarba), 4) Camera Shutter, 5) Pop / Click (matn chiqishida), 6) Ambient Rain/Wind.' },
+        { cat: 'Qidiruv', title: 'Bloklanmaydigan trek kalit so‘zlari', text: 'Qidiruvda har doim «Royalty Free», «No Copyright Cinematic Ambient», «Lo-Fi Chill Study Beat Instrumental» iboralarini ishlating va ovoz balandligini videoda -18dB dan -22dB gacha qo‘ying.' }
+      ];
 
       function renderToolsSection(animate = false) {
         const t = LANGUAGES[state.lang].t;
@@ -8321,10 +8692,24 @@
         const platformLabel = platform === 'gemini' ? 'Gemini' : 'ChatGPT';
         const catLabel = category === 'video' ? (t.tools_videos_title || 'Videolar') : (t.tools_images_title || 'Rasmlar');
 
-        // LEVEL 0: Foydali root -> 4 Folders (Promptlar, AI Vositalar Katalogi, Sifat/Negativ, Kitobcha)
-        if (level === 'root') {
-          stage.innerHTML = `
-            <div class="tools-folder-list${animClass}">
+        // Guest Gate: if not registered, blur all Foydali sections with registration reason
+        const isRegisteredUser = Boolean(getSavedUserProfile());
+        if (!isRegisteredUser || level === 'root') {
+          const cardsMarkup = `
+              <button type="button" class="tools-folder-card" id="open-programs-folder-btn">
+                <span class="tools-folder-left">
+                  <span class="tools-folder-icon accent">📱</span>
+                  <span>
+                    <div class="tools-folder-title">${escapeHtml(t.foy_prog_title || 'Programmalar (10 ta)')}</div>
+                    <div class="tools-folder-sub">${escapeHtml(t.foy_prog_sub || 'Instagram, Telegram, YouTube, TikTok va boshqalar (PRO)')}</div>
+                  </span>
+                </span>
+                <span class="tools-folder-right">
+                  <span class="tools-count-pill">${escapeHtml(t.foy_prog_pill || '10 ta')}</span>
+                  <span class="tools-chevron">›</span>
+                </span>
+              </button>
+
               <button type="button" class="tools-folder-card" id="open-prompts-folder-btn">
                 <span class="tools-folder-left">
                   <span class="tools-folder-icon accent">✨</span>
@@ -8348,7 +8733,7 @@
                   </span>
                 </span>
                 <span class="tools-folder-right">
-                  <span class="tools-count-pill">${escapeHtml(t.foy_cat_pill || '3+ PRO')}</span>
+                  <span class="tools-count-pill">${escapeHtml(t.foy_cat_pill || '8 шт')}</span>
                   <span class="tools-chevron">›</span>
                 </span>
               </button>
@@ -8367,6 +8752,34 @@
                 </span>
               </button>
 
+              <button type="button" class="tools-folder-card" id="open-sales-folder-btn">
+                <span class="tools-folder-left">
+                  <span class="tools-folder-icon emerald">💼</span>
+                  <span>
+                    <div class="tools-folder-title">${escapeHtml(t.foy_sales_title || 'Mijoz Topish & Sotuv Skriptlari')}</div>
+                    <div class="tools-folder-sub">${escapeHtml(t.foy_sales_sub || '2 ta bepul + PRO tayyor sotuv xabarlari')}</div>
+                  </span>
+                </span>
+                <span class="tools-folder-right">
+                  <span class="tools-count-pill">${escapeHtml(t.foy_sales_pill || '2 + PRO')}</span>
+                  <span class="tools-chevron">›</span>
+                </span>
+              </button>
+
+              <button type="button" class="tools-folder-card" id="open-music-folder-btn">
+                <span class="tools-folder-left">
+                  <span class="tools-folder-icon purple">🎵</span>
+                  <span>
+                    <div class="tools-folder-title">${escapeHtml(t.foy_music_title || 'Musiqa va AI Treklari (SFX)')}</div>
+                    <div class="tools-folder-sub">${escapeHtml(t.foy_music_sub || '2 ta bepul + PRO muallifliksiz trek & Suno promptlar')}</div>
+                  </span>
+                </span>
+                <span class="tools-folder-right">
+                  <span class="tools-count-pill">${escapeHtml(t.foy_music_pill || '2 + PRO')}</span>
+                  <span class="tools-chevron">›</span>
+                </span>
+              </button>
+
               <button type="button" class="tools-folder-card" id="open-booklet-folder-btn">
                 <span class="tools-folder-left">
                   <span class="tools-folder-icon">📖</span>
@@ -8380,12 +8793,314 @@
                   <span class="tools-chevron">›</span>
                 </span>
               </button>
-            </div>
           `;
+
+          if (!isRegisteredUser) {
+            stage.innerHTML = `
+              <div class="locked-blur-wrap${animClass}" style="margin-top:0;">
+                <div class="locked-overlay-card">
+                  <div class="locked-overlay-icon">🔐</div>
+                  <h4 class="card-title" style="font-size:17px;margin-bottom:6px;">${escapeHtml(t.auth_title || 'Kirish / Ro‘yxatdan o‘tish')}</h4>
+                  <p class="card-desc" style="margin-bottom:14px;">Ilovadan to‘liq foydalanish va keyingi ishlarimizda sizni osonroq topishimiz uchun ro‘yxatdan o‘ting!</p>
+                  <button type="button" class="primary-btn" id="foy-guest-register-btn">
+                    <span>🔐</span>
+                    <span>${escapeHtml(t.auth_title || 'Kirish / Ro‘yxatdan o‘tish')}</span>
+                  </button>
+                </div>
+                <div class="locked-blur-content" aria-hidden="true">
+                  ${cardsMarkup}
+                </div>
+              </div>
+            `;
+            document.getElementById('foy-guest-register-btn').addEventListener('click', () => {
+              haptic('medium');
+              openAuthModal(true);
+            });
+            return;
+          }
+
+          stage.innerHTML = `<div class="tools-folder-list${animClass}">${cardsMarkup}</div>`;
           document.getElementById('open-prompts-folder-btn').addEventListener('click', () => goToolsLevel('prompts'));
           document.getElementById('open-catalog-folder-btn').addEventListener('click', () => goToolsLevel('catalog'));
           document.getElementById('open-cheat-folder-btn').addEventListener('click', () => goToolsLevel('cheat'));
           document.getElementById('open-booklet-folder-btn').addEventListener('click', () => goToolsLevel('booklet'));
+          document.getElementById('open-programs-folder-btn').addEventListener('click', () => goToolsLevel('programs'));
+          document.getElementById('open-sales-folder-btn').addEventListener('click', () => goToolsLevel('sales'));
+          document.getElementById('open-music-folder-btn').addEventListener('click', () => goToolsLevel('music'));
+          return;
+        }
+
+        // PROGRAMS LIST (10 Essential Programs — PRO Only, locked/blurred if not paid)
+        if (level === 'programs') {
+          const paid = isCoursePaid();
+          const progCardsHtml = PROGRAMS_DB.map((p, idx) => `
+            <button type="button" class="tools-folder-card${paid ? '' : ' prog-locked-item'}" ${paid ? `data-prog-id="${escapeHtml(p.id)}"` : 'disabled'}>
+              <span class="tools-folder-left">
+                <span style="flex-shrink:0;display:flex;">${createProgramSVG(p.id, 46)}</span>
+                <span>
+                  <div class="tools-folder-title">${idx + 1}. ${escapeHtml(p.name)}</div>
+                  <div class="tools-folder-sub">${escapeHtml(p.what)}</div>
+                </span>
+              </span>
+              <span class="tools-folder-right">
+                <span class="tools-count-pill">${p.steps.length} qadam</span>
+                <span class="tools-chevron">›</span>
+              </span>
+            </button>
+          `).join('');
+
+          stage.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Foydali')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(t.foy_prog_title || 'Programmalar (10 ta)')}</span>
+                </div>
+              </div>
+
+              ${paid ? `<div class="tools-folder-list">${progCardsHtml}</div>` : `
+              <div class="locked-blur-wrap" style="margin-top:0;">
+                ${renderCourseLockOverlay('Instagram, Telegram, YouTube, TikTok, Facebook, CapCut, Canva, ChatGPT, Gemini va Threads’da 0 dan ishlash strukturasini ko‘rish uchun kursimizni sotib oling!')}
+                <div class="locked-blur-content" aria-hidden="true">
+                  ${progCardsHtml}
+                </div>
+              </div>`}
+            </div>
+          `;
+
+          document.getElementById('tools-back-btn').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelector('[data-crumb="root"]').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelectorAll('[data-prog-id]').forEach((btn) => {
+            btn.addEventListener('click', () => goToolsLevel('program_detail', null, null, btn.getAttribute('data-prog-id')));
+          });
+          stage.querySelectorAll('.foy-go-course-btn').forEach((btn) => {
+            btn.addEventListener('click', () => { haptic('medium'); switchTab(1); });
+          });
+          stage.querySelectorAll('.foy-verify-paid-btn').forEach((btn) => {
+            btn.addEventListener('click', () => handleVerifyCourseAccess(btn));
+          });
+          return;
+        }
+
+        // PROGRAM DETAIL (Icon + What is it + What people do + Step-by-step structure with visual mockups)
+        if (level === 'program_detail') {
+          const prog = PROGRAMS_DB.find((p) => p.id === state.tools.selectedProgramId) || PROGRAMS_DB[0];
+          const stepsHtml = prog.steps.map((st, idx) => `
+            <div class="glass prog-step-card">
+              <div class="prog-step-head">
+                <span class="prog-step-num">${idx + 1}</span>
+                <div class="prog-step-title">${escapeHtml(st.title)}</div>
+              </div>
+              <p class="card-desc" style="margin-bottom:0;">${escapeHtml(st.desc)}</p>
+              <div class="prog-step-visual">
+                ${createStepVisualSVG(st.title, st.badge, prog.color)}
+              </div>
+            </div>
+          `).join('');
+
+          stage.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Foydali')}</button>
+                  <span>›</span>
+                  <button type="button" class="crumb-btn" data-crumb="programs">${escapeHtml(t.foy_prog_title || 'Programmalar')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(prog.name)}</span>
+                </div>
+              </div>
+
+              <div class="glass prog-hero-card">
+                <div class="prog-hero-top">
+                  <div class="prog-icon-box">${createProgramSVG(prog.id, 62)}</div>
+                  <div>
+                    <div class="step-badge" style="margin-bottom:4px;">QO‘LLANMA</div>
+                    <h3 class="card-title" style="font-size:21px;margin-bottom:0;">${escapeHtml(prog.name)}</h3>
+                  </div>
+                </div>
+
+                <div class="prog-info-block">
+                  <div class="prog-info-label">Bu programma nima?</div>
+                  <div class="prog-info-text">${escapeHtml(prog.what)}</div>
+                </div>
+
+                <div class="prog-info-block">
+                  <div class="prog-info-label">Odamlar u bilan nima qiladi?</div>
+                  <div class="prog-info-text">${escapeHtml(prog.usage)}</div>
+                </div>
+              </div>
+
+              <h3 class="section-heading">Ishlatish strukturasi (${prog.steps.length} qadam)</h3>
+              ${stepsHtml}
+            </div>
+          `;
+
+          document.getElementById('tools-back-btn').addEventListener('click', () => goToolsLevel('programs'));
+          stage.querySelector('[data-crumb="root"]').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelector('[data-crumb="programs"]').addEventListener('click', () => goToolsLevel('programs'));
+          return;
+        }
+
+        // SALES SCRIPTS (#4: 2 Free + PRO Scripts)
+        if (level === 'sales') {
+          const paid = isCoursePaid();
+          const freeSalesHtml = SALES_FREE_ITEMS.map((item, idx) => `
+            <div class="glass prompt-card">
+              <div class="prompt-card-head">
+                <div class="prompt-card-title-wrap">
+                  <span class="prompt-num">${String(idx + 1).padStart(2, '0')}</span>
+                  <div class="prompt-title">${escapeHtml(item.title)}</div>
+                </div>
+                <span class="prompt-cat-badge">${escapeHtml(item.cat)}</span>
+              </div>
+              <div class="prompt-text-box">${escapeHtml(item.text)}</div>
+              <button type="button" class="prompt-copy-btn cheat-copy-btn">
+                <span>📋</span>
+                <span class="prompt-copy-label">${escapeHtml(t.prompt_copy_btn || 'Nusxalash')}</span>
+              </button>
+            </div>
+          `).join('');
+
+          const proSalesHtml = SALES_PRO_ITEMS.map((item, idx) => `
+            <div class="glass prompt-card">
+              <div class="prompt-card-head">
+                <div class="prompt-card-title-wrap">
+                  <span class="prompt-num">${String(idx + 3).padStart(2, '0')}</span>
+                  <div class="prompt-title">${escapeHtml(item.title)}</div>
+                </div>
+                <span class="tool-catalog-tag${paid ? '' : ' pro'}">${escapeHtml(item.cat)}</span>
+              </div>
+              <div class="prompt-text-box">${escapeHtml(item.text)}</div>
+              ${paid ? `<button type="button" class="prompt-copy-btn cheat-copy-btn"><span>📋</span><span class="prompt-copy-label">${escapeHtml(t.prompt_copy_btn || 'Nusxalash')}</span></button>` : ''}
+            </div>
+          `).join('');
+
+          stage.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Foydali')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(t.foy_sales_title || 'Mijoz Topish & Sotuv')}</span>
+                </div>
+              </div>
+
+              <div class="prompt-list" style="margin-top:0;">
+                ${freeSalesHtml}
+                ${paid ? proSalesHtml : ''}
+              </div>
+
+              ${paid ? '' : `
+              <div class="locked-blur-wrap">
+                ${renderCourseLockOverlay('Bizneslarga yoziladigan tayyor sotuv xabarlari va qimmat degan mijozga javob skriptlarini ochish uchun kursimizni sotib oling!')}
+                <div class="locked-blur-content" aria-hidden="true">${proSalesHtml}</div>
+              </div>`}
+            </div>
+          `;
+
+          document.getElementById('tools-back-btn').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelector('[data-crumb="root"]').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelectorAll('.cheat-copy-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const rawText = btn.closest('.prompt-card').querySelector('.prompt-text-box').textContent;
+              copyToClipboard(rawText);
+              haptic('success');
+              const labelEl = btn.querySelector('.prompt-copy-label');
+              btn.classList.add('copied');
+              if (labelEl) labelEl.textContent = '✓ ' + (t.prompt_copied_btn || 'Nusxalandi');
+              showToast(t.prompt_copied_toast || 'Nusxalandi!', 'success');
+              setTimeout(() => { btn.classList.remove('copied'); if (labelEl) labelEl.textContent = t.prompt_copy_btn || 'Nusxalash'; }, 1600);
+            });
+          });
+          stage.querySelectorAll('.foy-go-course-btn').forEach((btn) => {
+            btn.addEventListener('click', () => { haptic('medium'); switchTab(1); });
+          });
+          stage.querySelectorAll('.foy-verify-paid-btn').forEach((btn) => {
+            btn.addEventListener('click', () => handleVerifyCourseAccess(btn));
+          });
+          return;
+        }
+
+        // MUSIC & SFX (#5: 2 Free Sources + Suno Prompts & SFX)
+        if (level === 'music') {
+          const paid = isCoursePaid();
+          const freeMusicHtml = MUSIC_FREE_ITEMS.map((m) => `
+            <div class="glass tool-catalog-card">
+              <div class="tool-catalog-head">
+                <div class="tool-catalog-left">
+                  <span class="tool-catalog-icon">${m.icon}</span>
+                  <div class="tool-catalog-title">${escapeHtml(m.name)}</div>
+                </div>
+                <span class="tool-catalog-tag">${escapeHtml(m.tag)}</span>
+              </div>
+              <p class="card-desc" style="margin-bottom:0;">${escapeHtml(m.desc)}</p>
+              <a href="${escapeHtml(m.url)}" target="_blank" rel="noopener noreferrer" class="tool-link-btn">
+                <span>🌐</span><span>Saytni ochish</span><span>↗</span>
+              </a>
+            </div>
+          `).join('');
+
+          const proMusicHtml = MUSIC_PRO_ITEMS.map((item, idx) => `
+            <div class="glass prompt-card">
+              <div class="prompt-card-head">
+                <div class="prompt-card-title-wrap">
+                  <span class="prompt-num">${String(idx + 1).padStart(2, '0')}</span>
+                  <div class="prompt-title">${escapeHtml(item.title)}</div>
+                </div>
+                <span class="tool-catalog-tag${paid ? '' : ' pro'}">${escapeHtml(item.cat)}</span>
+              </div>
+              <div class="prompt-text-box">${escapeHtml(item.text)}</div>
+              ${paid ? `<button type="button" class="prompt-copy-btn cheat-copy-btn"><span>📋</span><span class="prompt-copy-label">${escapeHtml(t.prompt_copy_btn || 'Nusxalash')}</span></button>` : ''}
+            </div>
+          `).join('');
+
+          stage.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="tools-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-crumb="root">${escapeHtml(t.nav_soon || 'Foydali')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">${escapeHtml(t.foy_music_title || 'Musiqa & SFX')}</span>
+                </div>
+              </div>
+
+              <div class="tools-folder-list">
+                ${freeMusicHtml}
+              </div>
+
+              ${paid ? `<div class="prompt-list">${proMusicHtml}</div>` : `
+              <div class="locked-blur-wrap">
+                ${renderCourseLockOverlay('Suno AI uchun tayyor musiqa promptlari va montaj ovoz effektlari (SFX) bazasini ochish uchun kursimizni sotib oling!')}
+                <div class="locked-blur-content" aria-hidden="true">${proMusicHtml}</div>
+              </div>`}
+            </div>
+          `;
+
+          document.getElementById('tools-back-btn').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelector('[data-crumb="root"]').addEventListener('click', () => goToolsLevel('root'));
+          stage.querySelectorAll('.cheat-copy-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const rawText = btn.closest('.prompt-card').querySelector('.prompt-text-box').textContent;
+              copyToClipboard(rawText);
+              haptic('success');
+              const labelEl = btn.querySelector('.prompt-copy-label');
+              btn.classList.add('copied');
+              if (labelEl) labelEl.textContent = '✓ ' + (t.prompt_copied_btn || 'Nusxalandi');
+              showToast(t.prompt_copied_toast || 'Nusxalandi!', 'success');
+              setTimeout(() => { btn.classList.remove('copied'); if (labelEl) labelEl.textContent = t.prompt_copy_btn || 'Nusxalash'; }, 1600);
+            });
+          });
+          stage.querySelectorAll('.foy-go-course-btn').forEach((btn) => {
+            btn.addEventListener('click', () => { haptic('medium'); switchTab(1); });
+          });
+          stage.querySelectorAll('.foy-verify-paid-btn').forEach((btn) => {
+            btn.addEventListener('click', () => handleVerifyCourseAccess(btn));
+          });
           return;
         }
 
@@ -8417,7 +9132,7 @@
                   <span class="tool-catalog-icon">${tool.icon}</span>
                   <div class="tool-catalog-title">${escapeHtml(tool.name)}</div>
                 </div>
-                <span class="tool-catalog-tag${paid ? '' : ' pro'}">${paid ? '✓ PRO OCHIQ' : 'PRO'}</span>
+                <span class="tool-catalog-tag${paid ? '' : ' pro'}">${paid ? '✓ Ochiq' : 'Qo‘llanma'}</span>
               </div>
               <p class="card-desc" style="margin-bottom:0;">${escapeHtml(tool.desc)}</p>
               ${paid && tool.url ? `<a href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer" class="tool-link-btn"><span>🌐</span><span>Saytni ochish</span><span>↗</span></a>` : ''}
@@ -8442,10 +9157,10 @@
 
               ${paid ? '' : `
               <div class="locked-blur-wrap">
+                ${renderCourseLockOverlay('Qolgan barcha kuchli AI vositalarni ko‘rish va ulardan foydalanishni o‘rganish uchun kursimizni sotib oling — kursda barchasi batafsil ko‘rsatilgan!')}
                 <div class="locked-blur-content" aria-hidden="true">
                   ${proHtml}
                 </div>
-                ${renderCourseLockOverlay('Qolgan barcha kuchli AI vositalarni ko‘rish va ulardan foydalanishni o‘rganish uchun kursimizni sotib oling — kursda barchasi batafsil ko‘rsatilgan!')}
               </div>`}
             </div>
           `;
@@ -8516,10 +9231,10 @@
 
               ${paid ? '' : `
               <div class="locked-blur-wrap">
+                ${renderCourseLockOverlay('Qolgan 90 ta eng kuchli sifat so‘zlari va maxfiy negativ promptlarni olish uchun kursimizni sotib oling — kursda barchasi batafsil ko‘rsatilgan!')}
                 <div class="locked-blur-content" aria-hidden="true">
                   ${proCheatHtml}
                 </div>
-                ${renderCourseLockOverlay('Qolgan 90 ta eng kuchli sifat so‘zlari va maxfiy negativ promptlarni olish uchun kursimizni sotib oling — kursda barchasi batafsil ko‘rsatilgan!')}
               </div>`}
             </div>
           `;
@@ -9247,6 +9962,26 @@
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
+                      <span class="setting-icon">📳</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_haptic || 'Vibratsiya (Taktil effekt)')}</span>
+                    </span>
+                    <button type="button" class="ios-switch${state.profile.hapticEnabled ? ' on' : ''}" id="setting-haptic-toggle" role="switch" aria-checked="${state.profile.hapticEnabled}" aria-label="Vibration"></button>
+                  </div>
+
+                  <div class="setting-row" style="${state.profile.hapticEnabled ? '' : 'opacity:0.48;pointer-events:none;'}">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">🎚️</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_haptic_level || 'Vibratsiya kuchi')}</span>
+                    </span>
+                    <div class="haptic-seg" id="haptic-intensity-seg">
+                      <button type="button" class="haptic-seg-btn${state.profile.hapticIntensity === 'low' ? ' active' : ''}" data-h-lvl="low">${escapeHtml(t.haptic_low || 'Past')}</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.hapticIntensity === 'medium' ? ' active' : ''}" data-h-lvl="medium">${escapeHtml(t.haptic_med || 'O‘rtacha')}</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.hapticIntensity === 'high' ? ' active' : ''}" data-h-lvl="high">${escapeHtml(t.haptic_high || 'Kuchli')}</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
                       <span class="setting-icon">🌐</span>
                       <span class="setting-title">${escapeHtml(t.prof_set_lang || 'Til va valyuta')}</span>
                     </span>
@@ -9283,6 +10018,23 @@
           document.getElementById('setting-theme-toggle').addEventListener('click', () => {
             haptic('selection');
             applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+          });
+
+          document.getElementById('setting-haptic-toggle').addEventListener('click', () => {
+            state.profile.hapticEnabled = !state.profile.hapticEnabled;
+            storage.set('aiuzbx_haptic_enabled', state.profile.hapticEnabled ? '1' : '0');
+            if (state.profile.hapticEnabled) haptic('medium', true);
+            renderProfileSubStage(false);
+          });
+
+          subEl.querySelectorAll('.haptic-seg-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const lvl = btn.getAttribute('data-h-lvl') || 'medium';
+              state.profile.hapticIntensity = lvl;
+              storage.set('aiuzbx_haptic_intensity', lvl);
+              haptic('impact', true);
+              renderProfileSubStage(false);
+            });
           });
 
           document.getElementById('setting-lang-select').addEventListener('change', (e) => {
@@ -9332,7 +10084,9 @@
         closeLogoutModal();
         storage.remove(USER_PROFILE_KEY);
         state.profile.level = 'root';
+        state.tools.level = 'root';
         renderProfileSubStage(false);
+        renderToolsSection(false);
         initProfile();
         updateProfileMeta();
         haptic('medium');
@@ -9660,7 +10414,7 @@
               saveUserProfile(res.name, res.phone || saved.phone, res.coursePaid);
               initProfile();
               updateProfileMeta();
-              if (state.activeTab === 3) renderToolsSection(false);
+              renderToolsSection(false);
             }
           } catch (_) {}
         }
