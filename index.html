@@ -3745,6 +3745,337 @@
       display: block;
     }
 
+    /* ========================================================================
+       HOME (ASOSIY): MAXSUS TAKLIF BANNER & ISHONCH KO‘RSATKICHLARI
+       ======================================================================== */
+    .home-offer-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(10, 122, 255, 0.92) 0%, rgba(30, 64, 175, 0.94) 55%, rgba(79, 70, 229, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 16px 34px rgba(10, 122, 255, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+    }
+    .home-offer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .home-offer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .home-offer-pct {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fbbf24;
+      color: #111827;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .home-offer-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .home-offer-sub {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 12px;
+    }
+    .home-offer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .home-offer-prices {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .home-offer-old {
+      font-size: 13px;
+      text-decoration: line-through;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 600;
+    }
+    .home-offer-new {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .home-offer-btn {
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      background: #ffffff;
+      color: #0051d5;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+      transition: transform 0.18s var(--spring);
+    }
+    .home-offer-btn:active {
+      transform: scale(0.96);
+    }
+
+    .home-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 0.14s ease-out;
+    }
+    .home-stat-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 15px 8px 13px;
+      text-align: center;
+      background: linear-gradient(155deg, var(--glass-bg-strong) 0%, rgba(10, 122, 255, 0.14) 100%);
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
+      border: 1.4px solid rgba(10, 122, 255, 0.36);
+      box-shadow: 0 10px 26px rgba(10, 122, 255, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s var(--spring);
+    }
+    .home-stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 3px;
+      border-radius: 0 0 6px 6px;
+      background: linear-gradient(90deg, #38bdf8, #0a7aff, #6366f1);
+      opacity: 0.92;
+    }
+    .home-stat-card.gold-stat {
+      border-color: rgba(245, 158, 11, 0.44);
+      background: linear-gradient(155deg, var(--glass-bg-strong) 0%, rgba(245, 158, 11, 0.14) 100%);
+      box-shadow: 0 10px 26px rgba(245, 158, 11, 0.18), inset 0 1.5px 1px rgba(255, 255, 255, 0.65);
+    }
+    .home-stat-card.gold-stat::before {
+      background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    }
+    .home-stats-row.scroll-boosted .home-stat-card {
+      border-color: rgba(10, 122, 255, 0.58);
+      box-shadow: 0 16px 34px rgba(10, 122, 255, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.75);
+    }
+    .home-stats-row.scroll-boosted .home-stat-card.gold-stat {
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.26), inset 0 1.5px 1px rgba(255, 255, 255, 0.75);
+    }
+    .home-stat-icon {
+      font-size: 18px;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .home-stat-num {
+      font-size: 22px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #0a7aff 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .home-stat-card.gold-stat .home-stat-num {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .home-stat-card.gold-stat {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .home-stat-card.gold-stat:active {
+      transform: scale(0.94);
+    }
+    .home-stat-card.gold-stat.star-pop #stat-num-rating {
+      animation: starNumPop 0.36s var(--spring);
+    }
+    @keyframes starNumPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+    .star-burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 16px;
+      line-height: 1;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.85));
+    }
+    .home-stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.28;
+    }
+
+    /* Header AI Agent Pill Button */
+    .header-agent-btn {
+      height: 40px;
+      padding: 0 10px 0 6px;
+      border-radius: 20px;
+      border: 1.2px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, rgba(10, 122, 255, 0.16), rgba(99, 102, 241, 0.18));
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      box-shadow: 0 4px 14px rgba(10, 122, 255, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      transition: transform 0.2s var(--spring), box-shadow 0.2s ease;
+      position: relative;
+    }
+    .header-agent-btn:active:not(:disabled) {
+      transform: scale(0.92);
+    }
+    .header-agent-btn:disabled,
+    .header-agent-btn.in-agent {
+      opacity: 0.45;
+      pointer-events: none;
+      cursor: default;
+      filter: grayscale(0.2);
+    }
+    .header-agent-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 6px rgba(10, 122, 255, 0.35));
+    }
+    .header-agent-tag {
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 900;
+    }
+
+    /* Fullscreen AI Intellect Launch Overlay */
+    .ai-launch-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(14, 34, 78, 0.84) 0%, rgba(5, 10, 24, 0.88) 100%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.42s ease, visibility 0.42s;
+    }
+    .ai-launch-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+    .ai-launch-core {
+      position: relative;
+      width: 124px;
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(0.28);
+      opacity: 0;
+    }
+    .ai-launch-overlay.active .ai-launch-core {
+      animation: aiCoreCenterIn 0.82s cubic-bezier(0.22, 1.18, 0.36, 1) forwards;
+    }
+    @keyframes aiCoreCenterIn {
+      0%   { transform: scale(0.28) translate3d(70px, -180px, 0) rotate(-18deg); opacity: 0; }
+      60%  { transform: scale(1.14) translate3d(0, 0, 0) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1.02) translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+    }
+    .ai-launch-ring {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.72);
+      box-shadow: 0 0 32px rgba(10, 122, 255, 0.62);
+      animation: aiRingPulse 1.5s ease-out infinite;
+    }
+    .ai-launch-ring.r2 {
+      inset: -30px;
+      border-color: rgba(99, 102, 241, 0.55);
+      animation-delay: 0.35s;
+    }
+    .ai-launch-ring.r3 {
+      inset: -48px;
+      border: 1.5px dashed rgba(34, 211, 238, 0.48);
+      animation-delay: 0.7s;
+    }
+    @keyframes aiRingPulse {
+      0%   { transform: scale(0.82) rotate(0deg); opacity: 0.95; }
+      100% { transform: scale(1.52) rotate(45deg); opacity: 0; }
+    }
+    .ai-launch-label {
+      margin-top: 22px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(56, 189, 248, 0.65);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.28s ease 0.18s, transform 0.28s ease 0.18s;
+    }
+    .ai-launch-overlay.active .ai-launch-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .ai-burst-spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9995;
+      line-height: 1;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9));
+    }
+
     @media (max-width: 360px) {
       .brand-sub { max-width: 135px; }
       .course-hero-title { font-size: 18.5px; }
@@ -3775,6 +4106,11 @@
       </div>
 
       <div class="header-actions">
+        <button class="header-agent-btn" id="header-agent-btn" type="button" aria-label="AIUZBX Agent">
+          <span class="header-agent-icon" id="header-agent-logo-slot"></span>
+          <span class="header-agent-tag">AI</span>
+        </button>
+
         <button class="icon-btn" id="lang-btn" type="button" aria-label="Language" aria-expanded="false">
           <span id="lang-btn-flag">🇺🇿</span>
           <span id="lang-btn-code">UZ</span>
@@ -3817,6 +4153,12 @@
           </button>
         </div>
 
+        <!-- Ishonch Ko‘rsatkichlari (3 ta shisha karta — kirgandan ko‘zga yarq etadi) -->
+        <div id="home-stats-slot"></div>
+
+        <!-- Maxsus Taklif Banneri (AIUZBX Mini Kurs -90%) -->
+        <div id="home-offer-slot"></div>
+
         <!-- Featured AIUZBX Agent Card on Home -->
         <button type="button" class="home-agent-card" id="home-open-agent-btn">
           <span class="tools-folder-left">
@@ -3833,41 +4175,6 @@
             <span class="tools-chevron">›</span>
           </span>
         </button>
-
-        <h2 class="section-heading" data-i18n="home_sections_title">Bo‘limlar</h2>
-        <div class="quick-grid">
-          <button class="quick-card" type="button" data-go-tab="1">
-            <div class="quick-icon">🎓</div>
-            <div>
-              <div class="quick-title" data-i18n="nav_courses">Kurslar</div>
-              <div class="quick-sub" data-i18n="quick_courses_desc">AI video va montaj bo‘yicha amaliy kurslar</div>
-            </div>
-          </button>
-
-          <button class="quick-card accent-card" type="button" data-go-tab="2">
-            <div class="quick-icon">＋</div>
-            <div>
-              <div class="quick-title" data-i18n="nav_order">Buyurtma</div>
-              <div class="quick-sub" data-i18n="quick_order_desc">15 soniyadan 8+ daqiqagacha maxsus AI video</div>
-            </div>
-          </button>
-
-          <button class="quick-card" type="button" data-go-tab="3">
-            <div class="quick-icon">✨</div>
-            <div>
-              <div class="quick-title" data-i18n="nav_soon">Foydali</div>
-              <div class="quick-sub" data-i18n="quick_soon_desc">Yangi AI vositalar va maxsus imkoniyatlar</div>
-            </div>
-          </button>
-
-          <button class="quick-card" type="button" data-go-tab="4">
-            <div class="quick-icon">👤</div>
-            <div>
-              <div class="quick-title" data-i18n="nav_profile">Profil</div>
-              <div class="quick-sub" data-i18n="quick_profile_desc">Shaxsiy ma’lumotlar, til va yordam</div>
-            </div>
-          </button>
-        </div>
 
         <div class="card glass">
           <h2 class="card-title" data-i18n="why_title">Nega aynan AIUZBX?</h2>
@@ -4619,6 +4926,17 @@
     </div>
   </div>
 
+  <!-- AI Intellect Launch Overlay -->
+  <div class="ai-launch-overlay" id="ai-launch-overlay" aria-hidden="true">
+    <div class="ai-launch-core" id="ai-launch-core">
+      <div class="ai-launch-ring"></div>
+      <div class="ai-launch-ring r2"></div>
+      <div class="ai-launch-ring r3"></div>
+      <div id="ai-launch-logo-slot"></div>
+    </div>
+    <div class="ai-launch-label">✦ AIUZBX AGENT ✦</div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -4720,6 +5038,10 @@
       document.getElementById('auth-logo-slot').innerHTML = createLogoSVG('auth', 52);
       const homeAgSlot = document.getElementById('home-agent-logo-slot');
       if (homeAgSlot) homeAgSlot.innerHTML = createAgentLogoSVG('hmag', 54);
+      const hdrAgSlot = document.getElementById('header-agent-logo-slot');
+      if (hdrAgSlot) hdrAgSlot.innerHTML = createAgentLogoSVG('hdrag', 28);
+      const launchAgSlot = document.getElementById('ai-launch-logo-slot');
+      if (launchAgSlot) launchAgSlot.innerHTML = createAgentLogoSVG('lnchag', 110);
 
       // Safe localStorage wrapper
       const storage = {
@@ -7577,6 +7899,176 @@
       /* ========================================================================
          7. APPLY LANGUAGE ACROSS ALL 5 TABS
          ======================================================================== */
+      const HOME_STAR_VOTES_KEY = 'aiuzbx_home_star_votes';
+
+      function getHomeStarVotes() {
+        const raw = Number(storage.get(HOME_STAR_VOTES_KEY, '0'));
+        return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 0;
+      }
+
+      function getHomeRatingValue() {
+        const votes = getHomeStarVotes();
+        const extra = Math.floor(votes / 50) * 0.1;
+        return Math.min(5.0, Number((4.5 + extra).toFixed(1)));
+      }
+
+      function spawnStarBurst(originEl) {
+        if (!originEl) return;
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const glyphs = ['⭐', '★', '✨', '🌟'];
+        const count = 16;
+
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'star-burst-particle';
+          el.textContent = glyphs[i % glyphs.length];
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          el.style.fontSize = (13 + Math.random() * 10) + 'px';
+          document.body.appendChild(el);
+
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+          const dist = 54 + Math.random() * 68;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - 18;
+          const rot = (Math.random() - 0.5) * 240;
+
+          el.animate(
+            [
+              { transform: 'translate3d(-50%, -50%, 0) scale(0.4) rotate(0deg)', opacity: 1 },
+              { transform: `translate3d(calc(-50% + ${dx}px), calc(-50% + ${dy}px), 0) scale(1.15) rotate(${rot}deg)`, opacity: 0 }
+            ],
+            {
+              duration: 620 + Math.random() * 220,
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'forwards'
+            }
+          ).onfinish = () => el.remove();
+        }
+      }
+
+      function renderHomeEnhancements() {
+        const offerSlot = document.getElementById('home-offer-slot');
+        if (offerSlot) {
+          offerSlot.innerHTML = `
+            <div class="home-offer-banner">
+              <div class="home-offer-top">
+                <span class="home-offer-badge">🔥 MAXSUS TAKLIF</span>
+                <span class="home-offer-pct">-90%</span>
+              </div>
+              <div class="home-offer-title">AIUZBX Mini Kurs</div>
+              <div class="home-offer-sub">20+ amaliy dars + 5 bonus • Umrbod kirish</div>
+              <div class="home-offer-bottom">
+                <div class="home-offer-prices">
+                  <span class="home-offer-old">${formatPrice(COURSE_OLD_PRICE_UZS)}</span>
+                  <span class="home-offer-new">${formatPrice(COURSE_PRICE_UZS)}</span>
+                </div>
+                <button type="button" class="home-offer-btn" id="home-offer-go-btn">Kursni ko‘rish →</button>
+              </div>
+            </div>
+          `;
+          const goBtn = document.getElementById('home-offer-go-btn');
+          if (goBtn) {
+            goBtn.addEventListener('click', () => {
+              haptic('medium');
+              switchTab(1);
+            });
+          }
+        }
+
+        const statsSlot = document.getElementById('home-stats-slot');
+        if (statsSlot) {
+          statsSlot.innerHTML = `
+            <div class="home-stats-row" id="home-stats-row">
+              <div class="home-stat-card">
+                <div class="home-stat-icon">🎬</div>
+                <div class="home-stat-num" id="stat-num-videos">150+</div>
+                <div class="home-stat-label">Videolar egalariga topshirildi</div>
+              </div>
+              <div class="home-stat-card">
+                <div class="home-stat-icon">🎓</div>
+                <div class="home-stat-num" id="stat-num-students">~50</div>
+                <div class="home-stat-label">O‘quvchi kursni tamomladi</div>
+              </div>
+              <button type="button" class="home-stat-card gold-stat" id="home-rating-btn" aria-label="Mijozlar bahosi">
+                <div class="home-stat-icon">⭐</div>
+                <div class="home-stat-num" id="stat-num-rating">4.5 ★</div>
+                <div class="home-stat-label">Mijozlar bahosi</div>
+              </button>
+            </div>
+          `;
+
+          const ratingBtn = document.getElementById('home-rating-btn');
+          const ratingValEl = document.getElementById('stat-num-rating');
+          if (ratingValEl) ratingValEl.textContent = getHomeRatingValue().toFixed(1) + ' ★';
+          if (ratingBtn) {
+            ratingBtn.addEventListener('click', () => {
+              const prevRating = getHomeRatingValue();
+              const nextVotes = getHomeStarVotes() + 1;
+              storage.set(HOME_STAR_VOTES_KEY, String(nextVotes));
+              const newRating = getHomeRatingValue();
+              if (ratingValEl) ratingValEl.textContent = newRating.toFixed(1) + ' ★';
+
+              ratingBtn.classList.remove('star-pop');
+              void ratingBtn.offsetWidth;
+              ratingBtn.classList.add('star-pop');
+
+              spawnStarBurst(ratingBtn);
+              haptic('success');
+
+              if (newRating > prevRating) {
+                showToast(`Rahmat! Baho ${newRating.toFixed(1)} ★ ga ko‘tarildi!`, 'success');
+              } else if (newRating < 5.0) {
+                const left = 50 - (nextVotes % 50);
+                showToast(`Rahmat! ⭐ (${left} ta ovozdan keyin ${(prevRating + 0.1).toFixed(1)} ★)`, 'success');
+              } else {
+                showToast('Rahmat! Eng yuqori 5.0 ★ baho!', 'success');
+              }
+            });
+          }
+
+          if (!window.__homeStatsCounted) {
+            window.__homeStatsCounted = true;
+            const vEl = document.getElementById('stat-num-videos');
+            const sEl = document.getElementById('stat-num-students');
+            const rEl = document.getElementById('stat-num-rating');
+            const start = performance.now();
+            const dur = 750;
+            function stepCount(now) {
+              const p = Math.min(1, (now - start) / dur);
+              const ease = 1 - Math.pow(1 - p, 3);
+              if (vEl) vEl.textContent = Math.round(150 * ease) + '+';
+              if (sEl) sEl.textContent = '~' + Math.round(50 * ease);
+              if (rEl) rEl.textContent = (getHomeRatingValue() * ease).toFixed(1) + ' ★';
+              if (p < 1) requestAnimationFrame(stepCount);
+            }
+            requestAnimationFrame(stepCount);
+          }
+
+          if (!window.__homeStatsScrollBound) {
+            window.__homeStatsScrollBound = true;
+            let statsTicking = false;
+            window.addEventListener('scroll', () => {
+              if (statsTicking) return;
+              statsTicking = true;
+              requestAnimationFrame(() => {
+                statsTicking = false;
+                const row = document.getElementById('home-stats-row');
+                if (!row || state.activeTab !== 0 || state.home.level !== 'root') return;
+                const y = Math.max(0, window.scrollY || 0);
+                // Smoothly scales up from 1.00 to 1.07 as user scrolls down
+                const progress = Math.min(1, y / 220);
+                const scale = 1 + progress * 0.07;
+                row.style.transform = `scale(${scale.toFixed(3)})`;
+                row.classList.toggle('scroll-boosted', progress > 0.15);
+              });
+            }, { passive: true });
+          }
+        }
+      }
+
       function applyLanguage() {
         const cfg = LANGUAGES[state.lang];
         const t = cfg.t;
@@ -7600,6 +8092,7 @@
         updateProfileMeta();
         renderProfileFaq();
         renderToolsSection();
+        renderHomeEnhancements();
         if (state.home.level === 'agent') renderHomeAgentStage(false);
         requestAnimationFrame(() => positionPill(state.activeTab, false));
       }
@@ -8137,6 +8630,7 @@
       }
 
       function renderHomeAgentStage(animate = false) {
+        if (typeof syncHeaderAgentBtnState === 'function') syncHeaderAgentBtnState();
         const rootEl = document.getElementById('home-root-view');
         const stage = document.getElementById('home-agent-stage');
         if (!rootEl || !stage) return;
@@ -8229,6 +8723,101 @@
       const homeOpenAgentBtn = document.getElementById('home-open-agent-btn');
       if (homeOpenAgentBtn) {
         homeOpenAgentBtn.addEventListener('click', () => goHomeLevel('agent'));
+      }
+
+      function syncHeaderAgentBtnState() {
+        const btn = document.getElementById('header-agent-btn');
+        if (!btn) return;
+        const insideAgent = state.activeTab === 0 && state.home.level === 'agent';
+        btn.disabled = insideAgent;
+        btn.classList.toggle('in-agent', insideAgent);
+      }
+
+      let aiLaunchRunning = false;
+      function spawnAiIntellectBurst(totalCount = 34, minDur = 1200, maxDur = 1650) {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        const symbols = ['✦', '✨', '⚡', '🔹', '💠', '★', '✸'];
+        const colors = ['#38bdf8', '#0a7aff', '#818cf8', '#22d3ee', '#ffffff', '#60a5fa'];
+
+        for (let i = 0; i < totalCount; i++) {
+          const el = document.createElement('span');
+          el.className = 'ai-burst-spark';
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = cx + 'px';
+          el.style.top = cy + 'px';
+          el.style.color = colors[i % colors.length];
+          el.style.fontSize = (14 + Math.random() * 16) + 'px';
+          document.body.appendChild(el);
+
+          const angle = (Math.PI * 2 * i) / totalCount + (Math.random() - 0.5) * 0.28;
+          const dist = 120 + Math.random() * Math.min(260, window.innerWidth * 0.55);
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist;
+          const rot = (Math.random() - 0.5) * 360;
+
+          el.animate(
+            [
+              { transform: 'translate3d(-50%, -50%, 0) scale(0.15) rotate(0deg)', opacity: 0 },
+              { transform: `translate3d(calc(-50% + ${dx * 0.38}px), calc(-50% + ${dy * 0.38}px), 0) scale(1.3) rotate(${rot * 0.45}deg)`, opacity: 1, offset: 0.30 },
+              { transform: `translate3d(calc(-50% + ${dx}px), calc(-50% + ${dy}px), 0) scale(0.55) rotate(${rot}deg)`, opacity: 0 }
+            ],
+            {
+              duration: minDur + Math.random() * (maxDur - minDur),
+              easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+              fill: 'forwards'
+            }
+          ).onfinish = () => el.remove();
+        }
+      }
+
+      function launchAgentWithIntellectEffect() {
+        if (aiLaunchRunning) return;
+        if (state.activeTab === 0 && state.home.level === 'agent') return;
+        const overlay = document.getElementById('ai-launch-overlay');
+        if (!overlay) {
+          switchTab(0);
+          goHomeLevel('agent');
+          return;
+        }
+        aiLaunchRunning = true;
+        closeLangDropdown();
+        haptic('medium');
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+
+        // Wave 1: Center icon settles, first rich wave of 36 AI sparks radiates outward
+        setTimeout(() => {
+          haptic('success');
+          spawnAiIntellectBurst(36, 1250, 1700);
+        }, 520);
+
+        // Wave 2: Secondary intellect burst for fuller, slower cinematic feel
+        setTimeout(() => {
+          haptic('light');
+          spawnAiIntellectBurst(22, 1100, 1500);
+        }, 900);
+
+        // Switch cleanly into AIUZBX Agent
+        setTimeout(() => {
+          if (state.activeTab !== 0) switchTab(0);
+          state.home.level = 'agent';
+          renderHomeAgentStage(true);
+          syncHeaderAgentBtnState();
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }, 1650);
+
+        // Gently fade out overlay
+        setTimeout(() => {
+          overlay.classList.remove('active');
+          overlay.setAttribute('aria-hidden', 'true');
+          aiLaunchRunning = false;
+        }, 2050);
+      }
+
+      const hdrAgentBtn = document.getElementById('header-agent-btn');
+      if (hdrAgentBtn) {
+        hdrAgentBtn.addEventListener('click', launchAgentWithIntellectEffect);
       }
 
       function goToolsLevel(level, platform = null, category = null, programId = null) {
@@ -10562,6 +11151,7 @@
         }
 
         state.activeTab = newIdx;
+        if (typeof syncHeaderAgentBtnState === 'function') syncHeaderAgentBtnState();
         const goingRight = newIdx > oldIdx;
 
         tabViews.forEach((v, i) => {
