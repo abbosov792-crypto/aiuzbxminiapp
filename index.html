@@ -3915,8 +3915,11 @@
       user-select: none;
       -webkit-user-select: none;
     }
-    .home-stat-card.gold-stat:active {
+    .home-stat-card.gold-stat:not(.already-voted):active {
       transform: scale(0.94);
+    }
+    .home-stat-card.gold-stat.already-voted {
+      cursor: default;
     }
     .home-stat-card.gold-stat.star-pop #stat-num-rating {
       animation: starNumPop 0.36s var(--spring);
@@ -5109,7 +5112,7 @@
       // Trigger on click (confirmed user gesture required by Android/Chrome navigator.vibrate)
       document.addEventListener('click', (e) => {
         const btn = e.target && e.target.closest ? e.target.closest('button, .course-capsule, .tool-link-btn, a.primary-btn') : null;
-        if (btn && !btn.disabled) {
+        if (btn && !btn.disabled && !btn.classList.contains('already-voted')) {
           haptic('impact');
         }
       }, true);
@@ -7900,6 +7903,7 @@
          7. APPLY LANGUAGE ACROSS ALL 5 TABS
          ======================================================================== */
       const HOME_STAR_VOTES_KEY = 'aiuzbx_home_star_votes';
+      const HOME_STAR_USER_VOTED_KEY = 'aiuzbx_home_star_voted';
 
       function getHomeStarVotes() {
         const raw = Number(storage.get(HOME_STAR_VOTES_KEY, '0'));
@@ -8004,7 +8008,17 @@
           const ratingValEl = document.getElementById('stat-num-rating');
           if (ratingValEl) ratingValEl.textContent = getHomeRatingValue().toFixed(1) + ' ★';
           if (ratingBtn) {
-            ratingBtn.addEventListener('click', () => {
+            if (storage.get(HOME_STAR_USER_VOTED_KEY, '0') === '1') {
+              ratingBtn.classList.add('already-voted');
+            }
+            ratingBtn.addEventListener('click', (e) => {
+              if (storage.get(HOME_STAR_USER_VOTED_KEY, '0') === '1') {
+                e.stopPropagation();
+                return;
+              }
+              storage.set(HOME_STAR_USER_VOTED_KEY, '1');
+              ratingBtn.classList.add('already-voted');
+
               const prevRating = getHomeRatingValue();
               const nextVotes = getHomeStarVotes() + 1;
               storage.set(HOME_STAR_VOTES_KEY, String(nextVotes));
