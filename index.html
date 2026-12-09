@@ -4084,6 +4084,141 @@
       .course-hero-title { font-size: 18.5px; }
       .course-price-now { font-size: 24px; }
     }
+
+    /* Home Otzivlar (2s Auto-Slider + Tap-to-Read Lightbox) */
+    .home-reviews-card {
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .home-reviews-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .home-reviews-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+    .home-reviews-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(10, 122, 255, 0.12);
+      border: 1px solid rgba(10, 122, 255, 0.28);
+      flex-shrink: 0;
+    }
+    .home-reviews-viewport {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 18px;
+      background: var(--chip-bg);
+      border: 1px solid var(--glass-border);
+      touch-action: pan-y;
+    }
+    .home-reviews-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .home-reviews-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .home-reviews-slide img {
+      width: 100%;
+      max-height: 340px;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+      cursor: zoom-in;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+    .home-reviews-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .home-reviews-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      background: var(--text-muted);
+      opacity: 0.35;
+      cursor: pointer;
+      transition: width 0.25s var(--smooth), opacity 0.25s ease, background 0.25s ease;
+    }
+    .home-reviews-dot.active {
+      width: 20px;
+      opacity: 1;
+      background: var(--accent);
+    }
+
+    /* Fullscreen Review Lightbox */
+    .review-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(4, 10, 24, 0.88);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      gap: 14px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      cursor: zoom-out;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .review-lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .review-lightbox img {
+      max-width: 94vw;
+      max-height: 82dvh;
+      object-fit: contain;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      transform: scale(0.92);
+      transition: transform 0.28s var(--spring);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .review-lightbox.open img {
+      transform: scale(1);
+    }
+    .review-lightbox-hint {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
   </style>
 </head>
 <body>
@@ -4161,6 +4296,9 @@
 
         <!-- Maxsus Taklif Banneri (AIUZBX Mini Kurs -90%) -->
         <div id="home-offer-slot"></div>
+
+        <!-- Mijozlar Otzivlari (Har 2 sekundda almashadigan rasmlar) -->
+        <div id="home-reviews-slot"></div>
 
         <!-- Featured AIUZBX Agent Card on Home -->
         <button type="button" class="home-agent-card" id="home-open-agent-btn">
@@ -11275,11 +11413,197 @@
       }, { passive: true });
 
       /* ========================================================================
+         10.5 HOME OTZIVLAR CAROUSEL (2S AUTO-SLIDE + TAP TO OPEN/CLOSE LIGHTBOX)
+         ======================================================================== */
+      let homeReviewImages = [];
+      let homeReviewIdx = 0;
+      let homeReviewTimer = null;
+      let homeReviewPaused = false;
+
+      const reviewLightboxEl = document.getElementById('review-lightbox');
+      const reviewLightboxImgEl = document.getElementById('review-lightbox-img');
+
+      function openReviewLightbox(src) {
+        if (!reviewLightboxEl || !reviewLightboxImgEl || !src) return;
+        homeReviewPaused = true;
+        reviewLightboxImgEl.src = src;
+        reviewLightboxEl.classList.add('open');
+        reviewLightboxEl.setAttribute('aria-hidden', 'false');
+        haptic('light');
+      }
+
+      function closeReviewLightbox() {
+        if (!reviewLightboxEl || !reviewLightboxEl.classList.contains('open')) return;
+        reviewLightboxEl.classList.remove('open');
+        reviewLightboxEl.setAttribute('aria-hidden', 'true');
+        homeReviewPaused = false;
+        startHomeReviewAutoplay();
+        haptic('light');
+      }
+
+      if (reviewLightboxEl) {
+        reviewLightboxEl.addEventListener('click', closeReviewLightbox);
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeReviewLightbox();
+      });
+
+      function updateHomeReviewSlide(animate = true) {
+        const track = document.getElementById('home-reviews-track');
+        if (!track) return;
+        track.style.transition = animate ? 'transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)' : 'none';
+        track.style.transform = `translate3d(-${homeReviewIdx * 100}%, 0, 0)`;
+        document.querySelectorAll('.home-reviews-dot').forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === homeReviewIdx);
+        });
+      }
+
+      function startHomeReviewAutoplay() {
+        clearInterval(homeReviewTimer);
+        if (homeReviewImages.length <= 1) return;
+        homeReviewTimer = setInterval(() => {
+          if (homeReviewPaused || state.activeTab !== 0 || state.home.level !== 'root') return;
+          homeReviewIdx = (homeReviewIdx + 1) % homeReviewImages.length;
+          updateHomeReviewSlide(true);
+        }, 2000);
+      }
+
+      function renderHomeReviewsCarousel() {
+        const slot = document.getElementById('home-reviews-slot');
+        if (!slot) return;
+
+        if (!homeReviewImages.length) {
+          slot.innerHTML = '';
+          return;
+        }
+
+        const slidesHtml = homeReviewImages.map((src, i) => `
+          <div class="home-reviews-slide" data-slide-idx="${i}">
+            <img src="${escapeHtml(src)}" alt="Mijoz otzivi ${i + 1}" loading="lazy" />
+          </div>
+        `).join('');
+
+        const dotsHtml = homeReviewImages.length > 1
+          ? homeReviewImages.map((_, i) => `<button type="button" class="home-reviews-dot${i === homeReviewIdx ? ' active' : ''}" data-rev-idx="${i}" aria-label="Otziv ${i + 1}"></button>`).join('')
+          : '';
+
+        slot.innerHTML = `
+          <div class="card glass home-reviews-card">
+            <div class="home-reviews-head">
+              <div class="home-reviews-title">💬 Mijozlar otzivlari</div>
+              
+            </div>
+            <div class="home-reviews-viewport" id="home-reviews-viewport">
+              <div class="home-reviews-track" id="home-reviews-track">${slidesHtml}</div>
+            </div>
+            ${dotsHtml ? `<div class="home-reviews-dots" id="home-reviews-dots">${dotsHtml}</div>` : ''}
+          </div>
+        `;
+
+        const vp = document.getElementById('home-reviews-viewport');
+        if (vp) {
+          let touchStartX = 0;
+          let touchStartY = 0;
+          let pointerMoved = false;
+          let tappedSlideIdx = null;
+
+          vp.addEventListener('pointerdown', (e) => {
+            homeReviewPaused = true;
+            touchStartX = e.clientX;
+            touchStartY = e.clientY;
+            pointerMoved = false;
+            const slideEl = e.target && e.target.closest ? e.target.closest('.home-reviews-slide') : null;
+            tappedSlideIdx = slideEl ? Number(slideEl.getAttribute('data-slide-idx')) : homeReviewIdx;
+          });
+
+          vp.addEventListener('pointermove', (e) => {
+            if (Math.abs(e.clientX - touchStartX) > 10 || Math.abs(e.clientY - touchStartY) > 10) {
+              pointerMoved = true;
+            }
+          });
+
+          vp.addEventListener('pointerup', (e) => {
+            const dx = e.clientX - touchStartX;
+            if (Math.abs(dx) > 36 && homeReviewImages.length > 1) {
+              if (dx < 0) homeReviewIdx = (homeReviewIdx + 1) % homeReviewImages.length;
+              else homeReviewIdx = (homeReviewIdx - 1 + homeReviewImages.length) % homeReviewImages.length;
+              updateHomeReviewSlide(true);
+              setTimeout(() => {
+                if (!reviewLightboxEl || !reviewLightboxEl.classList.contains('open')) {
+                  homeReviewPaused = false;
+                }
+              }, 1200);
+            } else if (!pointerMoved) {
+              const idx = (tappedSlideIdx !== null && homeReviewImages[tappedSlideIdx]) ? tappedSlideIdx : homeReviewIdx;
+              openReviewLightbox(homeReviewImages[idx]);
+            } else {
+              homeReviewPaused = false;
+            }
+          });
+
+          vp.addEventListener('pointercancel', () => {
+            if (!reviewLightboxEl || !reviewLightboxEl.classList.contains('open')) {
+              homeReviewPaused = false;
+            }
+          });
+        }
+
+        slot.querySelectorAll('.home-reviews-dot').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            homeReviewIdx = Number(dot.getAttribute('data-rev-idx')) || 0;
+            updateHomeReviewSlide(true);
+            startHomeReviewAutoplay();
+          });
+        });
+
+        updateHomeReviewSlide(false);
+        startHomeReviewAutoplay();
+      }
+
+      async function loadHomeReviews() {
+        renderHomeReviewsCarousel();
+        try {
+          const res = await fetch('/api/reviews');
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.images) && data.images.length > 0) {
+              homeReviewImages = data.images;
+              homeReviewIdx = 0;
+              renderHomeReviewsCarousel();
+              return;
+            }
+          }
+        } catch (_) {}
+
+        // Fallback if previewing locally without Vercel /api/reviews
+        try {
+          const ghRes = await fetch('https://api.github.com/repos/abbosov792-crypto/aiuzbxminiapp/contents/otzivlar');
+          if (ghRes.ok) {
+            const list = await ghRes.json();
+            if (Array.isArray(list)) {
+              const exts = /\.(jpg|jpeg|png|webp|gif|avif)$/i;
+              const imgs = list
+                .filter((it) => it && it.type === 'file' && exts.test(it.name || '') && it.download_url)
+                .sort((a, b) => (a.name || '').localeCompare(b.name || '', undefined, { numeric: true }))
+                .map((it) => it.download_url);
+              if (imgs.length > 0) {
+                homeReviewImages = imgs;
+                homeReviewIdx = 0;
+                renderHomeReviewsCarousel();
+              }
+            }
+          }
+        } catch (_) {}
+      }
+
+      /* ========================================================================
          11. INITIALIZE APP
          ======================================================================== */
       applyTheme(state.theme);
       initProfile();
       applyLanguage();
+      loadHomeReviews();
       requestAnimationFrame(() => positionPill(state.activeTab, false));
       (async function silentAutoVerify() {
         const saved = getSavedUserProfile();
@@ -11678,5 +12002,11 @@
       })();
     })();
   </script>
+  <!-- Fullscreen Review Lightbox (Tap to read, tap again to go back) -->
+  <div class="review-lightbox" id="review-lightbox" aria-hidden="true">
+    <img id="review-lightbox-img" src="" alt="Mijoz otzivi" />
+    <div class="review-lightbox-hint">Ortga qaytish uchun bosing</div>
+  </div>
+
 </body>
 </html>
