@@ -7530,6 +7530,7 @@
 
       async function sendToGoogleSheets(cleanName, cleanPhone) {
         if (!GOOGLE_SHEETS_URL || !GOOGLE_SHEETS_URL.startsWith('https://script.google.com/')) return;
+        const safePhone = /^[+=\-]/.test(String(cleanPhone || '')) ? "'" + cleanPhone : cleanPhone;
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 7000);
         try {
@@ -7540,7 +7541,7 @@
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               name: cleanName,
-              phone: cleanPhone,
+              phone: safePhone,
               date: new Date().toLocaleString('uz-UZ')
             })
           });
