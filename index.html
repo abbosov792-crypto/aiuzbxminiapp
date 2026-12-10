@@ -2529,6 +2529,52 @@
       gap: 9px;
     }
 
+    .profile-founder-note {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 14px 0 4px;
+    }
+
+    .profile-bg-watermark {
+      position: relative;
+      text-align: center;
+      font-size: clamp(68px, 21vw, 112px);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 0.85;
+      height: 0.62em;
+      overflow: hidden;
+      margin: 10px -6px -14px;
+      color: var(--text-primary);
+      opacity: 0.08;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.08) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.08) 100%);
+    }
+
+    .setting-row.col-setting {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 9px;
+    }
+
+    .setting-row.col-setting .haptic-seg {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    }
+
+    .setting-row.col-setting .haptic-seg-btn {
+      padding: 7px 4px;
+      font-size: 11.5px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
     .setting-row {
       display: flex;
       align-items: center;
@@ -4777,39 +4823,17 @@
            ==================================================================== -->
       <section class="tab-view" id="view-profile" data-tab="4">
         <div id="profile-root-view">
-          <button class="primary-btn" id="profile-edit-btn" type="button" style="margin-bottom:14px;">
-            <span id="profile-edit-icon">🔐</span>
-            <span id="profile-edit-label" data-i18n="auth_title">Kirish / Ro‘yxatdan o‘tish</span>
-          </button>
-
           <div class="card glass">
-            <div class="profile-head">
-              <div class="profile-avatar" id="profile-avatar">👤</div>
-              <div>
-                <h2 class="card-title" id="profile-name" style="margin-bottom:2px;">AIUZBX Mehmon</h2>
-                <div class="card-desc" id="profile-handle" style="margin-bottom:0;">Ro‘yxatdan o‘tilmagan</div>
+            <div class="profile-head" style="margin-bottom:0;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1;">
+                <div class="profile-avatar" id="profile-avatar">👤</div>
+                <div style="min-width:0;flex:1;">
+                  <h2 class="card-title" id="profile-name" style="margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">AIUZBX Mehmon</h2>
+                  <div class="card-desc" id="profile-handle" style="margin-bottom:0;">Ro‘yxatdan o‘tilmagan</div>
+                </div>
               </div>
-            </div>
-
-            <div class="profile-meta-list">
-              <div class="profile-meta-row">
-                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_phone">Telefon raqam</span>
-                <span style="font-weight:800;" id="profile-phone-val">—</span>
-              </div>
-              <div class="profile-meta-row">
-                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_lang">Til va valyuta</span>
-                <span style="font-weight:800;" id="profile-lang-val">O‘zbekcha (so‘m)</span>
-              </div>
-              <div class="profile-meta-row">
-                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_theme">Ko‘rinish rejimi</span>
-                <span style="font-weight:800;" id="profile-theme-val">Yorug‘ rejim</span>
-              </div>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:9px;">
-              <button class="primary-btn" id="profile-admin-btn" type="button">
-                <span>💬</span>
-                <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
+              <button class="icon-btn round" id="profile-edit-btn" type="button" aria-label="Ma’lumotlarni tahrirlash" style="flex-shrink:0;">
+                <span id="profile-edit-icon">🔐</span>
               </button>
             </div>
           </div>
@@ -4876,6 +4900,14 @@
             <h3 class="card-title" data-i18n="profile_faq_title">Profil bo‘yicha savollar</h3>
           </div>
           <div class="faq-list" id="profile-faq-list"></div>
+
+          <button class="primary-btn" id="profile-admin-btn" type="button" style="margin-top:6px;">
+            <span>💬</span>
+            <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
+          </button>
+
+          <p class="profile-founder-note">Web ilova asoschisi: Azizjon Abbasov • 2026</p>
+          <div class="profile-bg-watermark" aria-hidden="true">AIUZBX</div>
         </div>
 
         <!-- Profile Drill-Down Stage (Buyurtmalar tarixi / 5-bosqich detail / Saqlangan promptlar) -->
@@ -5330,57 +5362,64 @@
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
           if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
-          if (uiAudioCtx.state === 'suspended') {
-            uiAudioCtx.resume().catch(() => {});
-          }
 
-          const t0 = uiAudioCtx.currentTime;
-          if (kind === 'success') {
-            [587.33, 880].forEach((freq, idx) => {
-              const osc = uiAudioCtx.createOscillator();
-              const gain = uiAudioCtx.createGain();
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(freq, t0 + idx * 0.055);
-              gain.gain.setValueAtTime(0.0001, t0 + idx * 0.055);
-              gain.gain.exponentialRampToValueAtTime(0.038, t0 + idx * 0.055 + 0.01);
-              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.055 + 0.09);
-              osc.connect(gain);
-              gain.connect(uiAudioCtx.destination);
-              osc.start(t0 + idx * 0.055);
-              osc.stop(t0 + idx * 0.055 + 0.095);
-            });
-          } else if (kind === 'error') {
-            const osc = uiAudioCtx.createOscillator();
-            const gain = uiAudioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(220, t0);
-            osc.frequency.exponentialRampToValueAtTime(150, t0 + 0.07);
-            gain.gain.setValueAtTime(0.04, t0);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.08);
-            osc.connect(gain);
-            gain.connect(uiAudioCtx.destination);
-            osc.start(t0);
-            osc.stop(t0 + 0.085);
+          const scheduleTone = () => {
+            try {
+              const t0 = uiAudioCtx.currentTime;
+              if (kind === 'success') {
+                [587.33, 880].forEach((freq, idx) => {
+                  const osc = uiAudioCtx.createOscillator();
+                  const gain = uiAudioCtx.createGain();
+                  osc.type = 'sine';
+                  osc.frequency.setValueAtTime(freq, t0 + idx * 0.055);
+                  gain.gain.setValueAtTime(0.0001, t0 + idx * 0.055);
+                  gain.gain.exponentialRampToValueAtTime(0.042, t0 + idx * 0.055 + 0.01);
+                  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.055 + 0.09);
+                  osc.connect(gain);
+                  gain.connect(uiAudioCtx.destination);
+                  osc.start(t0 + idx * 0.055);
+                  osc.stop(t0 + idx * 0.055 + 0.095);
+                });
+              } else if (kind === 'error') {
+                const osc = uiAudioCtx.createOscillator();
+                const gain = uiAudioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, t0);
+                osc.frequency.exponentialRampToValueAtTime(150, t0 + 0.07);
+                gain.gain.setValueAtTime(0.044, t0);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.08);
+                osc.connect(gain);
+                gain.connect(uiAudioCtx.destination);
+                osc.start(t0);
+                osc.stop(t0 + 0.085);
+              } else {
+                // Ultra-soft iOS glass tap (18ms)
+                const osc = uiAudioCtx.createOscillator();
+                const gain = uiAudioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(640, t0);
+                osc.frequency.exponentialRampToValueAtTime(320, t0 + 0.018);
+                gain.gain.setValueAtTime(0.046, t0);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.02);
+                osc.connect(gain);
+                gain.connect(uiAudioCtx.destination);
+                osc.start(t0);
+                osc.stop(t0 + 0.022);
+              }
+            } catch (_) {}
+          };
+
+          if (uiAudioCtx.state === 'suspended') {
+            uiAudioCtx.resume().then(scheduleTone).catch(() => {});
           } else {
-            // Ultra-soft iOS glass tap (16ms)
-            const osc = uiAudioCtx.createOscillator();
-            const gain = uiAudioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(640, t0);
-            osc.frequency.exponentialRampToValueAtTime(320, t0 + 0.018);
-            gain.gain.setValueAtTime(0.042, t0);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.02);
-            osc.connect(gain);
-            gain.connect(uiAudioCtx.destination);
-            osc.start(t0);
-            osc.stop(t0 + 0.022);
+            scheduleTone();
           }
         } catch (_) {}
       }
 
       // Trigger haptic & subtle click sound ONLY on clickable elements
       document.addEventListener('click', (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest('button, .course-capsule, .tool-link-btn, a.primary-btn, .brand-box, .home-reviews-slide img') : null;
+        const btn = e.target && e.target.closest ? e.target.closest('button, .nav-item, .course-capsule, .tool-link-btn, a.primary-btn, .brand-box, .home-reviews-slide img, .setting-row[id], .faq-item summary') : null;
         if (btn && !btn.disabled && !btn.classList.contains('already-voted')) {
           haptic('impact');
           if (btn.id !== 'setting-sound-toggle') {
@@ -7264,6 +7303,11 @@
           level: 'root',
           selectedOrderId: null,
           snowEnabled: storage.get('aiuzbx_snow_enabled', '1') !== '0',
+          weatherType: storage.get('aiuzbx_weather_type', 'snow'),
+          weatherSpeed: storage.get('aiuzbx_weather_speed', 'medium'),
+          weatherDensity: storage.get('aiuzbx_weather_density', 'medium'),
+          weatherStyle: storage.get('aiuzbx_weather_style', 'wavy'),
+          weatherWind: storage.get('aiuzbx_weather_wind', 'none'),
           soundEnabled: storage.get('aiuzbx_sound_enabled', '1') !== '0',
           hapticEnabled: storage.get('aiuzbx_haptic_enabled', '1') !== '0',
           hapticIntensity: storage.get('aiuzbx_haptic_intensity', 'medium'),
@@ -11098,13 +11142,23 @@
         // SUB-VIEW 4: Sozlamalar (Settings drill-down)
         if (level === 'settings') {
           const isDark = state.theme === 'dark';
+          const saved = getSavedUserProfile();
+          const cfgNow = LANGUAGES[state.lang];
           const langOptions = Object.keys(LANGUAGES).map((key) => {
             const cfg = LANGUAGES[key];
-            return `<option value="${key}"${key === state.lang ? ' selected' : ''}>${cfg.flag} ${cfg.name}</option>`;
+            return `<option value="${key}"${key === state.lang ? ' selected' : ''}>${cfg.flag} ${cfg.name} (${cfg.currency})</option>`;
           }).join('');
           const swatchHtml = AVATAR_GRADIENTS.map((grad, idx) =>
             `<button type="button" class="avatar-swatch${idx === state.profile.avatarGradIdx ? ' active' : ''}" data-grad-idx="${idx}" style="background:${grad};" aria-label="Avatar color ${idx + 1}"></button>`
           ).join('');
+          const wTypeLabels = {
+            snow: { icon: '❄️', label: 'Qor' },
+            rain: { icon: '🌧️', label: 'Yomg‘ir' },
+            autumn: { icon: '🍂', label: 'Kuzgi barg' },
+            summer: { icon: '🌿', label: 'Yashil barg' }
+          };
+          const wMeta = wTypeLabels[state.profile.weatherType] || wTypeLabels.snow;
+          const wSummary = state.profile.snowEnabled ? `${wMeta.label} • Yoqilgan` : 'O‘chirilgan';
 
           subEl.innerHTML = `
             <div class="${animClass}">
@@ -11121,21 +11175,43 @@
                 <h3 class="card-title" style="margin-bottom:12px;">${escapeHtml(t.prof_settings_title || 'Sozlamalar')}</h3>
 
                 <div class="settings-list">
-                  <div class="setting-row">
+                  <div class="setting-row" id="setting-phone-row" style="cursor:pointer;">
                     <span class="setting-label-wrap">
-                      <span class="setting-icon">❄️</span>
-                      <span class="setting-title">${escapeHtml(t.prof_set_snow || 'Qor va Qorbobo effekti')}</span>
+                      <span class="setting-icon">📱</span>
+                      <span class="setting-title">${escapeHtml(t.profile_phone || 'Telefon raqam')}</span>
                     </span>
-                    <button type="button" class="ios-switch${state.profile.snowEnabled ? ' on' : ''}" id="setting-snow-toggle" role="switch" aria-checked="${state.profile.snowEnabled}" aria-label="Snow effect"></button>
+                    <span style="font-size:13px;font-weight:800;color:var(--text-primary);">${escapeHtml(saved && saved.phone ? saved.phone : '—')} ✏️</span>
                   </div>
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
-                      <span class="setting-icon">🌙</span>
-                      <span class="setting-title">${escapeHtml(t.prof_set_dark || 'Tungi rejim')}</span>
+                      <span class="setting-icon">🌐</span>
+                      <span class="setting-title">${escapeHtml(t.profile_lang || 'Til va valyuta')}</span>
+                    </span>
+                    <select id="setting-lang-select" class="setting-lang-select" aria-label="Language">${langOptions}</select>
+                  </div>
+
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">${isDark ? '🌙' : '☀️'}</span>
+                      <span>
+                        <div class="setting-title">${escapeHtml(t.profile_theme || 'Ko‘rinish rejimi')}</div>
+                        <div style="font-size:11.5px;color:var(--text-secondary);font-weight:600;">${escapeHtml(isDark ? t.theme_dark : t.theme_light)}</div>
+                      </span>
                     </span>
                     <button type="button" class="ios-switch${isDark ? ' on' : ''}" id="setting-theme-toggle" role="switch" aria-checked="${isDark}" aria-label="Dark mode"></button>
                   </div>
+
+                  <button type="button" class="setting-row" id="setting-weather-row" style="width:100%;text-align:left;border:none;font:inherit;cursor:pointer;">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">${wMeta.icon}</span>
+                      <span>
+                        <div class="setting-title">Tabiat effekti</div>
+                        <div style="font-size:11.5px;color:var(--text-secondary);font-weight:600;">${escapeHtml(wSummary)}</div>
+                      </span>
+                    </span>
+                    <span style="font-size:17px;font-weight:800;color:var(--text-secondary);">›</span>
+                  </button>
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
@@ -11167,14 +11243,6 @@
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
-                      <span class="setting-icon">🌐</span>
-                      <span class="setting-title">${escapeHtml(t.prof_set_lang || 'Til va valyuta')}</span>
-                    </span>
-                    <select id="setting-lang-select" class="setting-lang-select" aria-label="Language">${langOptions}</select>
-                  </div>
-
-                  <div class="setting-row">
-                    <span class="setting-label-wrap">
                       <span class="setting-icon">🎨</span>
                       <span class="setting-title">${escapeHtml(t.prof_set_avatar || 'Avatar rangi')}</span>
                     </span>
@@ -11193,11 +11261,13 @@
           document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('root'));
           subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
 
-          document.getElementById('setting-snow-toggle').addEventListener('click', () => {
-            state.profile.snowEnabled = !state.profile.snowEnabled;
-            storage.set('aiuzbx_snow_enabled', state.profile.snowEnabled ? '1' : '0');
-            applySnowVisibility();
-            haptic('selection');
+          document.getElementById('setting-phone-row').addEventListener('click', () => {
+            haptic('light');
+            openAuthModal(true);
+          });
+
+          document.getElementById('setting-weather-row').addEventListener('click', () => {
+            goProfileLevel('weather');
           });
 
           document.getElementById('setting-theme-toggle').addEventListener('click', () => {
@@ -11220,7 +11290,7 @@
             renderProfileSubStage(false);
           });
 
-          subEl.querySelectorAll('.haptic-seg-btn').forEach((btn) => {
+          subEl.querySelectorAll('#haptic-intensity-seg .haptic-seg-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               const lvl = btn.getAttribute('data-h-lvl') || 'medium';
               state.profile.hapticIntensity = lvl;
@@ -11251,6 +11321,152 @@
           document.getElementById('profile-logout-btn').addEventListener('click', () => {
             haptic('light');
             openLogoutModal();
+          });
+        } else if (level === 'weather') {
+          const wDisabled = state.profile.snowEnabled ? '' : 'opacity:0.48;pointer-events:none;';
+          subEl.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="prof-sub-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-prof-crumb="root">${escapeHtml(t.nav_profile || 'Profil')}</button>
+                  <span>›</span>
+                  <button type="button" class="crumb-btn" data-prof-crumb="settings">${escapeHtml(t.prof_settings_title || 'Sozlamalar')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">Tabiat effekti</span>
+                </div>
+              </div>
+
+              <div class="card glass">
+                <h3 class="card-title" style="margin-bottom:12px;">Tabiat effekti</h3>
+                <div class="settings-list">
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">✨</span>
+                      <span class="setting-title">Effektni yoqish</span>
+                    </span>
+                    <button type="button" class="ios-switch${state.profile.snowEnabled ? ' on' : ''}" id="setting-snow-toggle" role="switch" aria-checked="${state.profile.snowEnabled}" aria-label="Weather effect"></button>
+                  </div>
+
+                  <div class="setting-row col-setting" style="${wDisabled}">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">🌦️</span>
+                      <span class="setting-title">Yog‘ish turi</span>
+                    </span>
+                    <div class="haptic-seg">
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherType === 'snow' ? ' active' : ''}" data-w-type="snow">❄️ Qor</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherType === 'rain' ? ' active' : ''}" data-w-type="rain">🌧️ Yomg‘ir</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherType === 'autumn' ? ' active' : ''}" data-w-type="autumn">🍂 Kuzgi</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherType === 'summer' ? ' active' : ''}" data-w-type="summer">🌿 Yashil</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row col-setting" style="${wDisabled}">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">⚡</span>
+                      <span class="setting-title">Tezligi</span>
+                    </span>
+                    <div class="haptic-seg">
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherSpeed === 'slow' ? ' active' : ''}" data-w-speed="slow">Sekin</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherSpeed === 'medium' ? ' active' : ''}" data-w-speed="medium">O‘rtacha</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherSpeed === 'fast' ? ' active' : ''}" data-w-speed="fast">Tez</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row col-setting" style="${wDisabled}">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">📊</span>
+                      <span class="setting-title">Ko‘p / Kamligi</span>
+                    </span>
+                    <div class="haptic-seg">
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherDensity === 'low' ? ' active' : ''}" data-w-dens="low">Kam</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherDensity === 'medium' ? ' active' : ''}" data-w-dens="medium">O‘rtacha</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherDensity === 'high' ? ' active' : ''}" data-w-dens="high">Ko‘p</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row col-setting" style="${wDisabled}">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">🌀</span>
+                      <span class="setting-title">Yog‘ish usuli</span>
+                    </span>
+                    <div class="haptic-seg">
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherStyle === 'calm' ? ' active' : ''}" data-w-style="calm">Tinch</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherStyle === 'wavy' ? ' active' : ''}" data-w-style="wavy">To‘lqinli</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherStyle === 'storm' ? ' active' : ''}" data-w-style="storm">Shiddatli</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row col-setting" style="${wDisabled}">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">💨</span>
+                      <span class="setting-title">Shamol</span>
+                    </span>
+                    <div class="haptic-seg">
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherWind === 'none' ? ' active' : ''}" data-w-wind="none">Yo‘q</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherWind === 'left' ? ' active' : ''}" data-w-wind="left">Chapga ↙</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherWind === 'right' ? ' active' : ''}" data-w-wind="right">O‘ngga ↘</button>
+                      <button type="button" class="haptic-seg-btn${state.profile.weatherWind === 'strong' ? ' active' : ''}" data-w-wind="strong">Kuchli</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('settings'));
+          subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
+          subEl.querySelector('[data-prof-crumb="settings"]').addEventListener('click', () => goProfileLevel('settings'));
+
+          document.getElementById('setting-snow-toggle').addEventListener('click', () => {
+            state.profile.snowEnabled = !state.profile.snowEnabled;
+            storage.set('aiuzbx_snow_enabled', state.profile.snowEnabled ? '1' : '0');
+            applySnowVisibility();
+            haptic('selection');
+            renderProfileSubStage(false);
+          });
+
+          subEl.querySelectorAll('[data-w-type]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.profile.weatherType = btn.getAttribute('data-w-type') || 'snow';
+              storage.set('aiuzbx_weather_type', state.profile.weatherType);
+              if (window.__resetWeatherParticles) window.__resetWeatherParticles();
+              haptic('selection');
+              renderProfileSubStage(false);
+            });
+          });
+          subEl.querySelectorAll('[data-w-speed]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.profile.weatherSpeed = btn.getAttribute('data-w-speed') || 'medium';
+              storage.set('aiuzbx_weather_speed', state.profile.weatherSpeed);
+              haptic('selection');
+              renderProfileSubStage(false);
+            });
+          });
+          subEl.querySelectorAll('[data-w-dens]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.profile.weatherDensity = btn.getAttribute('data-w-dens') || 'medium';
+              storage.set('aiuzbx_weather_density', state.profile.weatherDensity);
+              if (window.__resetWeatherParticles) window.__resetWeatherParticles();
+              haptic('selection');
+              renderProfileSubStage(false);
+            });
+          });
+          subEl.querySelectorAll('[data-w-style]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.profile.weatherStyle = btn.getAttribute('data-w-style') || 'wavy';
+              storage.set('aiuzbx_weather_style', state.profile.weatherStyle);
+              haptic('selection');
+              renderProfileSubStage(false);
+            });
+          });
+          subEl.querySelectorAll('[data-w-wind]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.profile.weatherWind = btn.getAttribute('data-w-wind') || 'none';
+              storage.set('aiuzbx_weather_wind', state.profile.weatherWind);
+              haptic('selection');
+              renderProfileSubStage(false);
+            });
           });
         }
       }
@@ -11385,32 +11601,30 @@
         const phoneValEl = document.getElementById('profile-phone-val');
         const editBtnEl = document.getElementById('profile-edit-btn');
         const editIconEl = document.getElementById('profile-edit-icon');
-        const editLabelEl = document.getElementById('profile-edit-label');
 
         if (saved) {
           nameEl.textContent = saved.name;
           handleEl.textContent = saved.phone;
           avatarEl.textContent = saved.name.trim().charAt(0).toUpperCase() || '👤';
           if (phoneValEl) phoneValEl.textContent = saved.phone;
-          if (editBtnEl) editBtnEl.className = 'secondary-btn';
+          if (editBtnEl) editBtnEl.title = t.profile_edit_btn || 'Ma’lumotlarni tahrirlash';
           if (editIconEl) editIconEl.textContent = '✏️';
-          if (editLabelEl) editLabelEl.textContent = t.profile_edit_btn || 'Ma’lumotlarni tahrirlash';
         } else {
           nameEl.textContent = t.guest_name;
           handleEl.textContent = '@aiuzbxadmin';
           avatarEl.textContent = '👤';
           if (phoneValEl) phoneValEl.textContent = '—';
-          if (editBtnEl) editBtnEl.className = 'primary-btn';
+          if (editBtnEl) editBtnEl.title = t.auth_title || 'Kirish / Ro‘yxatdan o‘tish';
           if (editIconEl) editIconEl.textContent = '🔐';
-          if (editLabelEl) editLabelEl.textContent = t.auth_title || 'Kirish / Ro‘yxatdan o‘tish';
         }
       }
 
       function updateProfileMeta() {
         const cfg = LANGUAGES[state.lang];
-        document.getElementById('profile-lang-val').textContent = `${cfg.flag} ${cfg.name} (${cfg.currency})`;
-        document.getElementById('profile-theme-val').textContent =
-          state.theme === 'dark' ? cfg.t.theme_dark : cfg.t.theme_light;
+        const langValEl = document.getElementById('profile-lang-val');
+        const themeValEl = document.getElementById('profile-theme-val');
+        if (langValEl) langValEl.textContent = `${cfg.flag} ${cfg.name} (${cfg.currency})`;
+        if (themeValEl) themeValEl.textContent = state.theme === 'dark' ? cfg.t.theme_dark : cfg.t.theme_light;
         initProfile();
         updateProfileCounts();
         renderQuickSettings();
@@ -11466,6 +11680,8 @@
         positionPill(newIdx, true);
 
         if (newIdx === oldIdx && !fromScrub) {
+          haptic('selection');
+          playUiSound('tap');
           if (newIdx === 0 && state.home.level !== 'root') {
             goHomeLevel('root');
             return;
@@ -11497,7 +11713,10 @@
         });
 
         window.scrollTo({ top: 0, behavior: 'auto' });
-        if (!fromScrub) haptic('selection');
+        if (!fromScrub) {
+          haptic('selection');
+          playUiSound('tap');
+        }
       }
 
       document.getElementById('hero-order-btn').addEventListener('click', () => switchTab(2));
@@ -11553,6 +11772,7 @@
           lastScrubIdx = hoverIdx;
           navItems.forEach((btn, i) => btn.classList.toggle('active', i === hoverIdx));
           haptic('selection');
+          playUiSound('tap');
         }
       });
 
@@ -11834,25 +12054,92 @@
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        // Small, gentle background snowflakes (no shadowBlur -> zero mobile lag)
-        const FLAKE_COUNT = Math.max(26, Math.min(44, Math.floor((vw * vh) / 22000)));
+        const AUTUMN_COLORS = ['#f59e0b', '#ea580c', '#dc2626', '#d97706', '#b45309'];
+        const SUMMER_COLORS = ['#22c55e', '#10b981', '#4ade80', '#16a34a', '#84cc16'];
         const flakes = [];
+
+        function getTargetParticleCount() {
+          const dens = state.profile.weatherDensity || 'medium';
+          const isRain = state.profile.weatherType === 'rain';
+          if (dens === 'low') return isRain ? 34 : 22;
+          if (dens === 'high') return isRain ? 110 : 78;
+          return isRain ? 64 : 44;
+        }
+
         function makeFlake(randomY) {
-          const r = 0.9 + Math.random() * 1.5;
+          const wType = state.profile.weatherType || 'snow';
+          const r = wType === 'rain'
+            ? (10 + Math.random() * 12)
+            : (wType === 'autumn' || wType === 'summer')
+              ? (5.5 + Math.random() * 4.5)
+              : (1.2 + Math.random() * 2.6);
+          const palette = wType === 'autumn' ? AUTUMN_COLORS : SUMMER_COLORS;
           return {
             x: Math.random() * vw,
-            y: randomY ? Math.random() * vh : -8 - Math.random() * 20,
+            y: randomY ? Math.random() * vh : -16 - Math.random() * 40,
             r: r,
-            vy: 15 + r * 13 + Math.random() * 9,
-            vx: (Math.random() - 0.5) * 7,
-            swayAmp: 6 + Math.random() * 12,
-            swayFreq: 0.55 + Math.random() * 0.95,
+            vy: wType === 'rain' ? (260 + Math.random() * 140) : (18 + r * 8 + Math.random() * 12),
+            vx: (Math.random() - 0.5) * 8,
+            swayAmp: wType === 'rain' ? 2 : (8 + Math.random() * 16),
+            swayFreq: 0.65 + Math.random() * 1.1,
             phase: Math.random() * Math.PI * 2,
-            alpha: 0.38 + Math.random() * 0.48
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 2.2,
+            crystal: wType === 'snow' && Math.random() < 0.38,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: wType === 'rain' ? (0.32 + Math.random() * 0.36) : (0.55 + Math.random() * 0.38)
           };
         }
-        for (let i = 0; i < FLAKE_COUNT; i++) {
-          flakes.push(makeFlake(true));
+
+        function resetWeatherParticles() {
+          flakes.length = 0;
+          const cnt = getTargetParticleCount();
+          for (let i = 0; i < cnt; i++) flakes.push(makeFlake(true));
+        }
+        window.__resetWeatherParticles = resetWeatherParticles;
+        resetWeatherParticles();
+
+        function drawCrystalFlake(x, y, radius, rot, alpha, isDark) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          ctx.strokeStyle = isDark
+            ? `rgba(235, 248, 255, ${alpha.toFixed(2)})`
+            : `rgba(255, 255, 255, ${Math.min(0.95, alpha + 0.14).toFixed(2)})`;
+          ctx.lineWidth = Math.max(0.9, radius * 0.24);
+          ctx.lineCap = 'round';
+          for (let k = 0; k < 3; k++) {
+            const a = (k * Math.PI) / 3;
+            const dx = Math.cos(a) * radius;
+            const dy = Math.sin(a) * radius;
+            ctx.beginPath();
+            ctx.moveTo(-dx, -dy);
+            ctx.lineTo(dx, dy);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function drawLeaf(x, y, size, rot, phase, color, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rot);
+          const flutter = 0.45 + 0.55 * Math.abs(Math.cos(phase));
+          ctx.scale(1, flutter);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.moveTo(0, -size);
+          ctx.quadraticCurveTo(size * 0.85, -size * 0.25, 0, size);
+          ctx.quadraticCurveTo(-size * 0.85, -size * 0.25, 0, -size);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(0, -size * 0.7);
+          ctx.lineTo(0, size * 0.85);
+          ctx.stroke();
+          ctx.restore();
         }
 
         // Santa sleigh + 8 little reindeer state
@@ -12111,29 +12398,58 @@
 
           ctx.clearRect(0, 0, vw, vh);
 
-          // 1) Draw lightweight tiny background snowflakes
+          const wType = state.profile.weatherType || 'snow';
+          const spdMul = state.profile.weatherSpeed === 'slow' ? 0.55 : (state.profile.weatherSpeed === 'fast' ? 1.85 : 1.0);
+          const swayMul = state.profile.weatherStyle === 'calm' ? 0.35 : (state.profile.weatherStyle === 'storm' ? 2.3 : 1.35);
+          const windMap = { none: 0, left: -48, right: 48, strong: 115 };
+          const windVx = windMap[state.profile.weatherWind] || 0;
+
+          const targetCnt = getTargetParticleCount();
+          while (flakes.length < targetCnt) flakes.push(makeFlake(true));
+          if (flakes.length > targetCnt) flakes.length = targetCnt;
+
+          // 1) Draw weather particles (Snow / Rain / Autumn leaves / Green leaves)
           for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
-            f.phase += f.swayFreq * dt;
-            f.y += f.vy * dt;
-            f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
+            f.phase += f.swayFreq * dt * swayMul;
+            f.rot += f.rotSpeed * dt * swayMul;
+            f.y += f.vy * dt * spdMul;
+            f.x += (f.vx + windVx + Math.sin(f.phase) * f.swayAmp * swayMul) * dt * spdMul;
 
-            if (f.y > vh + 10) {
+            if (f.y > vh + 24) {
               flakes[i] = makeFlake(false);
               continue;
             }
-            if (f.x < -10) f.x = vw + 8;
-            else if (f.x > vw + 10) f.x = -8;
+            if (f.x < -24) f.x = vw + 18;
+            else if (f.x > vw + 24) f.x = -18;
 
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = isDark
-              ? `rgba(235, 246, 255, ${f.alpha.toFixed(2)})`
-              : `rgba(255, 255, 255, ${Math.min(0.92, f.alpha + 0.16).toFixed(2)})`;
-            ctx.fill();
+            if (wType === 'rain') {
+              const slant = (windVx * 0.045);
+              ctx.beginPath();
+              ctx.moveTo(f.x, f.y);
+              ctx.lineTo(f.x + slant, f.y + f.r);
+              ctx.strokeStyle = isDark
+                ? `rgba(147, 197, 253, ${f.alpha.toFixed(2)})`
+                : `rgba(10, 122, 255, ${(f.alpha * 0.72).toFixed(2)})`;
+              ctx.lineWidth = 1.25;
+              ctx.lineCap = 'round';
+              ctx.stroke();
+            } else if (wType === 'autumn' || wType === 'summer') {
+              drawLeaf(f.x, f.y, f.r, f.rot, f.phase, f.color, f.alpha);
+            } else if (f.crystal) {
+              drawCrystalFlake(f.x, f.y, f.r * 1.45, f.rot, f.alpha, isDark);
+            } else {
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fillStyle = isDark
+                ? `rgba(235, 246, 255, ${f.alpha.toFixed(2)})`
+                : `rgba(255, 255, 255, ${Math.min(0.95, f.alpha + 0.18).toFixed(2)})`;
+              ctx.fill();
+            }
           }
 
-          // 2) Update & draw flying Santa sleigh with 8 little reindeer
+          // 2) Update & draw flying Santa sleigh with 8 little reindeer (only in snow mode)
+          if (wType === 'snow') {
           if (!santa.active) {
             santa.cooldown -= dt;
             if (santa.cooldown <= 0) {
@@ -12164,6 +12480,7 @@
               santa.active = false;
               santa.cooldown = 42; // Flies across again every ~42 seconds
             }
+          }
           }
 
           // 3) Update & draw magic stardust sparkles
