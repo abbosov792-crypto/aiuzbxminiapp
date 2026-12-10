@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#cfdceb" />
-  <title>AIUZBX — Telegram Mini App</title>
+  <title>AIUZBX — Web App</title>
   <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <!-- Inter Font -->
@@ -4289,7 +4289,7 @@
         <div class="brand-logo-wrap" id="header-logo-slot"></div>
         <div class="brand-text">
           <div class="brand-title">AIUZBX</div>
-          <div class="brand-sub" data-i18n="brand_sub">AIUZBX — biz bilan barchasi tez va osonroq</div>
+          <div class="brand-sub" data-i18n="brand_sub">AI Olami</div>
         </div>
       </div>
 
@@ -4330,8 +4330,8 @@
           <div class="hero-top">
             <div class="hero-logo-wrap" id="hero-logo-slot"></div>
             <div>
-              <div class="step-badge" style="margin-bottom:6px;">AIUZBX • TELEGRAM MINI APP</div>
-              <h1 class="hero-headline" style="margin-bottom:0;" data-i18n="hero_title">AIUZBX — biz bilan barchasi tez va osonroq</h1>
+              <div class="step-badge" style="margin-bottom:6px;">AIUZBX • WEB APP</div>
+              <h1 class="hero-headline" style="margin-bottom:0;" data-i18n="hero_title">AIUZBX — biz bilan barchasi tez va oson</h1>
             </div>
           </div>
           <p class="hero-sub" data-i18n="hero_sub">Sun’iy intellekt asosidagi kino darajasidagi videolar, maxsus animatsion roliklar va amaliy AI kurslari bir ilovada.</p>
@@ -5312,14 +5312,80 @@
             else if (level === 'high') navigator.vibrate(65);
             else navigator.vibrate(35);
           }
+          if (type === 'success') playUiSound('success', force);
+          else if (type === 'error') playUiSound('error', force);
         } catch (_) {}
       }
 
-      // Trigger on click (confirmed user gesture required by Android/Chrome navigator.vibrate)
+      let uiAudioCtx = null;
+      let lastSoundTs = 0;
+
+      function playUiSound(kind = 'tap', force = false) {
+        try {
+          if (!force && typeof state !== 'undefined' && state.profile && !state.profile.soundEnabled) return;
+          const nowMs = Date.now();
+          if (kind === 'tap' && nowMs - lastSoundTs < 55) return;
+          lastSoundTs = nowMs;
+
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
+          if (uiAudioCtx.state === 'suspended') {
+            uiAudioCtx.resume().catch(() => {});
+          }
+
+          const t0 = uiAudioCtx.currentTime;
+          if (kind === 'success') {
+            [587.33, 880].forEach((freq, idx) => {
+              const osc = uiAudioCtx.createOscillator();
+              const gain = uiAudioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, t0 + idx * 0.055);
+              gain.gain.setValueAtTime(0.0001, t0 + idx * 0.055);
+              gain.gain.exponentialRampToValueAtTime(0.038, t0 + idx * 0.055 + 0.01);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.055 + 0.09);
+              osc.connect(gain);
+              gain.connect(uiAudioCtx.destination);
+              osc.start(t0 + idx * 0.055);
+              osc.stop(t0 + idx * 0.055 + 0.095);
+            });
+          } else if (kind === 'error') {
+            const osc = uiAudioCtx.createOscillator();
+            const gain = uiAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220, t0);
+            osc.frequency.exponentialRampToValueAtTime(150, t0 + 0.07);
+            gain.gain.setValueAtTime(0.04, t0);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.08);
+            osc.connect(gain);
+            gain.connect(uiAudioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.085);
+          } else {
+            // Ultra-soft iOS glass tap (16ms)
+            const osc = uiAudioCtx.createOscillator();
+            const gain = uiAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(640, t0);
+            osc.frequency.exponentialRampToValueAtTime(320, t0 + 0.018);
+            gain.gain.setValueAtTime(0.042, t0);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.02);
+            osc.connect(gain);
+            gain.connect(uiAudioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.022);
+          }
+        } catch (_) {}
+      }
+
+      // Trigger haptic & subtle click sound ONLY on clickable elements
       document.addEventListener('click', (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest('button, .course-capsule, .tool-link-btn, a.primary-btn') : null;
+        const btn = e.target && e.target.closest ? e.target.closest('button, .course-capsule, .tool-link-btn, a.primary-btn, .brand-box, .home-reviews-slide img') : null;
         if (btn && !btn.disabled && !btn.classList.contains('already-voted')) {
           haptic('impact');
+          if (btn.id !== 'setting-sound-toggle') {
+            playUiSound('tap');
+          }
         }
       }, true);
 
@@ -5330,8 +5396,8 @@
         uz: {
           code: 'UZ', flag: '🇺🇿', name: 'O‘zbekcha', currency: 'so‘m', rate: 1, prefix: false,
           t: {
-            brand_sub: 'AIUZBX — biz bilan barchasi tez va osonroq',
-            hero_title: 'AIUZBX — biz bilan barchasi tez va osonroq',
+            brand_sub: 'AI Olami',
+            hero_title: 'AIUZBX — biz bilan barchasi tez va oson',
             hero_sub: 'Sun’iy intellekt asosidagi kino darajasidagi videolar, maxsus animatsion roliklar va amaliy AI kurslari bir ilovada.',
             hero_cta: 'Video buyurtma berish',
             home_sections_title: 'Bo‘limlar',
@@ -5529,7 +5595,7 @@
         ru: {
           code: 'RU', flag: '🇷🇺', name: 'Русский', currency: '₽', rate: 0.0072, prefix: false,
           t: {
-            brand_sub: 'AIUZBX — с нами всё быстрее и проще',
+            brand_sub: 'Мир AI',
             hero_title: 'AIUZBX — с нами всё быстрее и проще',
             hero_sub: 'Кинематографичные AI-видео, уникальные анимационные ролики и практические курсы по нейросетям в одном приложении.',
             hero_cta: 'Заказать видео',
@@ -5728,7 +5794,7 @@
         kk: {
           code: 'KK', flag: '🇰🇿', name: 'Қазақша', currency: '₸', rate: 0.039, prefix: false,
           t: {
-            brand_sub: 'AIUZBX — бізбен бәрі жылдам әрі оңай',
+            brand_sub: 'AI Әлемі',
             hero_title: 'AIUZBX — бізбен бәрі жылдам әрі оңай',
             hero_sub: 'Жасанды интеллект негізіндегі кино деңгейіндегі бейнелер, ерекше роликтер және AI курстары бір қосымшада.',
             hero_cta: 'Бейнеге тапсырыс беру',
@@ -5927,7 +5993,7 @@
         tg: {
           code: 'TG', flag: '🇹🇯', name: 'Тоҷикӣ', currency: 'сомонӣ', rate: 0.00084, prefix: false,
           t: {
-            brand_sub: 'AIUZBX — бо мо ҳама чиз тезтар ва осонтар',
+            brand_sub: 'Олами AI',
             hero_title: 'AIUZBX — бо мо ҳама чиз тезтар ва осонтар',
             hero_sub: 'Видеоҳои сатҳи синамо бо зеҳни сунъӣ, роликҳои аниматсионӣ ва курсҳои амалии AI дар як барнома.',
             hero_cta: 'Фармоиши видео',
@@ -6126,9 +6192,9 @@
         en: {
           code: 'EN', flag: '🇺🇸', name: 'English', currency: '$', rate: 0.000078, prefix: true,
           t: {
-            brand_sub: 'AIUZBX — faster & easier with us',
+            brand_sub: 'AI World',
             hero_title: 'AIUZBX — faster & easier with us',
-            hero_sub: 'Cinematic AI videos, custom animated stories, and practical AI courses all in one Telegram Mini App.',
+            hero_sub: 'Cinematic AI videos, custom animated stories, and practical AI courses all in one Web App.',
             hero_cta: 'Order a Video',
             home_sections_title: 'Sections',
             nav_home: 'Home', nav_courses: 'Courses', nav_order: 'Order', nav_soon: 'Useful', nav_profile: 'Profile',
@@ -6325,7 +6391,7 @@
         ky: {
           code: 'KY', flag: '🇰🇬', name: 'Кыргызча', currency: 'сом', rate: 0.0068, prefix: false,
           t: {
-            brand_sub: 'AIUZBX — биз менен баары тез жана оңой',
+            brand_sub: 'AI Дүйнөсү',
             hero_title: 'AIUZBX — биз менен баары тез жана оңой',
             hero_sub: 'Жасалма интеллект негизиндеги кесипкөй видеолор, таасирдүү окуялар жана AI курстары бир тиркемеде.',
             hero_cta: 'Видеого буйрутма берүү',
@@ -6524,7 +6590,7 @@
         tk: {
           code: 'TK', flag: '🇹🇲', name: 'Türkmençe', currency: 'TMT', rate: 0.000273, prefix: false,
           t: {
-            brand_sub: 'AIUZBX — biz bilen hemme zat çalt we aňsat',
+            brand_sub: 'AI Dünýäsi',
             hero_title: 'AIUZBX — biz bilen hemme zat çalt we aňsat',
             hero_sub: 'Emeli aň esasyndaky hünärmen wideolar, täsirli hekaýalar we AI kurslary bir goşundyda.',
             hero_cta: 'Wideo sargyt etmek',
@@ -6736,6 +6802,7 @@
           prof_settings_badge: '⚙️ Sozlamalar',
           prof_settings_title: 'Tezkor sozlamalar',
           prof_set_snow: 'Qor va Qorbobo effekti',
+          prof_set_sound: 'Tovush effektlari',
           prof_set_haptic: 'Vibratsiya (Taktil effekt)',
           prof_set_haptic_level: 'Vibratsiya kuchi',
           haptic_low: 'Past',
@@ -6760,6 +6827,7 @@
           prof_settings_badge: '⚙️ Настройки',
           prof_settings_title: 'Быстрые настройки',
           prof_set_snow: 'Эффект снега и Санты',
+          prof_set_sound: 'Звуковые эффекты',
           prof_set_dark: 'Тёмная тема',
           prof_set_lang: 'Язык и валюта',
           prof_set_avatar: 'Цвет аватара',
@@ -6779,6 +6847,7 @@
           prof_settings_badge: '⚙️ Баптаулар',
           prof_settings_title: 'Жылдам баптаулар',
           prof_set_snow: 'Қар және Аяз ата эффекті',
+          prof_set_sound: 'Дыбыс эффектілері',
           prof_set_dark: 'Қараңғы режим',
           prof_set_lang: 'Тіл және валюта',
           prof_set_avatar: 'Аватар түсі',
@@ -6798,6 +6867,7 @@
           prof_settings_badge: '⚙️ Танзимот',
           prof_settings_title: 'Танзимоти зуд',
           prof_set_snow: 'Эффекти барф ва Бобои Барфӣ',
+          prof_set_sound: 'Эффектҳои садо',
           prof_set_dark: 'Реҷаи шабона',
           prof_set_lang: 'Забон ва асъор',
           prof_set_avatar: 'Ранги аватар',
@@ -6817,6 +6887,7 @@
           prof_settings_badge: '⚙️ Settings',
           prof_settings_title: 'Quick Settings',
           prof_set_snow: 'Snow & Santa Effect',
+          prof_set_sound: 'Sound Effects',
           prof_set_dark: 'Dark Mode',
           prof_set_lang: 'Language & Currency',
           prof_set_avatar: 'Avatar Color',
@@ -6836,6 +6907,7 @@
           prof_settings_badge: '⚙️ Жөндөөлөр',
           prof_settings_title: 'Тез жөндөөлөр',
           prof_set_snow: 'Кар жана Аяз ата эффекти',
+          prof_set_sound: 'Үн эффекттери',
           prof_set_dark: 'Караңгы режим',
           prof_set_lang: 'Тил жана валюта',
           prof_set_avatar: 'Аватар түсү',
@@ -6855,6 +6927,7 @@
           prof_settings_badge: '⚙️ Sazlamalar',
           prof_settings_title: 'Çalt sazlamalar',
           prof_set_snow: 'Gar we Aýazbaba effekti',
+          prof_set_sound: 'Ses effektleri',
           prof_set_dark: 'Garaňky düzgün',
           prof_set_lang: 'Dil we walýuta',
           prof_set_avatar: 'Awatar reňki',
@@ -7191,6 +7264,7 @@
           level: 'root',
           selectedOrderId: null,
           snowEnabled: storage.get('aiuzbx_snow_enabled', '1') !== '0',
+          soundEnabled: storage.get('aiuzbx_sound_enabled', '1') !== '0',
           hapticEnabled: storage.get('aiuzbx_haptic_enabled', '1') !== '0',
           hapticIntensity: storage.get('aiuzbx_haptic_intensity', 'medium'),
           avatarGradIdx: Number(storage.get('aiuzbx_avatar_grad', '0')) || 0
@@ -8109,8 +8183,10 @@
       /* ========================================================================
          7. APPLY LANGUAGE ACROSS ALL 5 TABS
          ======================================================================== */
-      const HOME_STAR_VOTES_KEY = 'aiuzbx_home_star_votes';
+      const HOME_STAR_VOTES_KEY = 'aiuzbx_global_star_votes_v2';
       const HOME_STAR_USER_VOTED_KEY = 'aiuzbx_home_star_voted';
+      const HOME_STAR_API_BASE = 'https://api.counterapi.dev/v1/aiuzbxminiapp/star_votes_v1';
+      let homeStarSyncStarted = false;
 
       function getHomeStarVotes() {
         const raw = Number(storage.get(HOME_STAR_VOTES_KEY, '0'));
@@ -8121,6 +8197,22 @@
         const votes = getHomeStarVotes();
         const extra = Math.floor(votes / 50) * 0.1;
         return Math.min(5.0, Number((4.5 + extra).toFixed(1)));
+      }
+
+      async function syncGlobalHomeRating() {
+        if (homeStarSyncStarted) return;
+        homeStarSyncStarted = true;
+        try {
+          const res = await fetch(HOME_STAR_API_BASE, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data.count === 'number' && Number.isFinite(data.count) && data.count >= 0) {
+              storage.set(HOME_STAR_VOTES_KEY, String(Math.floor(data.count)));
+              const el = document.getElementById('stat-num-rating');
+              if (el) el.textContent = getHomeRatingValue().toFixed(1) + ' ★';
+            }
+          }
+        } catch (err) { /* ignore offline/network errors */ }
       }
 
       function spawnStarBurst(originEl) {
@@ -8200,8 +8292,8 @@
               </div>
               <div class="home-stat-card">
                 <div class="home-stat-icon">🎓</div>
-                <div class="home-stat-num" id="stat-num-students">~50</div>
-                <div class="home-stat-label">O‘quvchi kursni tamomladi</div>
+                <div class="home-stat-num" id="stat-num-students">50+</div>
+                <div class="home-stat-label">o‘quvchi kursni tamomladi</div>
               </div>
               <button type="button" class="home-stat-card gold-stat" id="home-rating-btn" aria-label="Mijozlar bahosi">
                 <div class="home-stat-icon">⭐</div>
@@ -8214,6 +8306,7 @@
           const ratingBtn = document.getElementById('home-rating-btn');
           const ratingValEl = document.getElementById('stat-num-rating');
           if (ratingValEl) ratingValEl.textContent = getHomeRatingValue().toFixed(1) + ' ★';
+          syncGlobalHomeRating();
           if (ratingBtn) {
             if (storage.get(HOME_STAR_USER_VOTED_KEY, '0') === '1') {
               ratingBtn.classList.add('already-voted');
@@ -8226,7 +8319,6 @@
               storage.set(HOME_STAR_USER_VOTED_KEY, '1');
               ratingBtn.classList.add('already-voted');
 
-              const prevRating = getHomeRatingValue();
               const nextVotes = getHomeStarVotes() + 1;
               storage.set(HOME_STAR_VOTES_KEY, String(nextVotes));
               const newRating = getHomeRatingValue();
@@ -8238,15 +8330,18 @@
 
               spawnStarBurst(ratingBtn);
               haptic('success');
+              showToast('Ishonch bildirganing uchun raxmat', 'success');
 
-              if (newRating > prevRating) {
-                showToast(`Rahmat! Baho ${newRating.toFixed(1)} ★ ga ko‘tarildi!`, 'success');
-              } else if (newRating < 5.0) {
-                const left = 50 - (nextVotes % 50);
-                showToast(`Rahmat! ⭐ (${left} ta ovozdan keyin ${(prevRating + 0.1).toFixed(1)} ★)`, 'success');
-              } else {
-                showToast('Rahmat! Eng yuqori 5.0 ★ baho!', 'success');
-              }
+              fetch(HOME_STAR_API_BASE + '/up', { cache: 'no-store' })
+                .then((res) => (res.ok ? res.json() : null))
+                .then((data) => {
+                  if (data && typeof data.count === 'number' && Number.isFinite(data.count) && data.count >= 0) {
+                    storage.set(HOME_STAR_VOTES_KEY, String(Math.floor(data.count)));
+                    const el = document.getElementById('stat-num-rating');
+                    if (el) el.textContent = getHomeRatingValue().toFixed(1) + ' ★';
+                  }
+                })
+                .catch(() => {});
             });
           }
 
@@ -8261,7 +8356,7 @@
               const p = Math.min(1, (now - start) / dur);
               const ease = 1 - Math.pow(1 - p, 3);
               if (vEl) vEl.textContent = Math.round(150 * ease) + '+';
-              if (sEl) sEl.textContent = '~' + Math.round(50 * ease);
+              if (sEl) sEl.textContent = Math.round(50 * ease) + '+';
               if (rEl) rEl.textContent = (getHomeRatingValue() * ease).toFixed(1) + ' ★';
               if (p < 1) requestAnimationFrame(stepCount);
             }
@@ -11044,6 +11139,14 @@
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
+                      <span class="setting-icon">🔊</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_sound || 'Tovush effektlari')}</span>
+                    </span>
+                    <button type="button" class="ios-switch${state.profile.soundEnabled ? ' on' : ''}" id="setting-sound-toggle" role="switch" aria-checked="${state.profile.soundEnabled}" aria-label="Sound effects"></button>
+                  </div>
+
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
                       <span class="setting-icon">📳</span>
                       <span class="setting-title">${escapeHtml(t.prof_set_haptic || 'Vibratsiya (Taktil effekt)')}</span>
                     </span>
@@ -11100,6 +11203,14 @@
           document.getElementById('setting-theme-toggle').addEventListener('click', () => {
             haptic('selection');
             applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+          });
+
+          document.getElementById('setting-sound-toggle').addEventListener('click', () => {
+            state.profile.soundEnabled = !state.profile.soundEnabled;
+            storage.set('aiuzbx_sound_enabled', state.profile.soundEnabled ? '1' : '0');
+            if (state.profile.soundEnabled) playUiSound('success', true);
+            haptic('selection');
+            renderProfileSubStage(false);
           });
 
           document.getElementById('setting-haptic-toggle').addEventListener('click', () => {
