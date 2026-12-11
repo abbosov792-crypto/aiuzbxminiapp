@@ -2529,52 +2529,6 @@
       gap: 9px;
     }
 
-    .profile-founder-note {
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin: 14px 0 4px;
-    }
-
-    .profile-bg-watermark {
-      position: relative;
-      text-align: center;
-      font-size: clamp(68px, 21vw, 112px);
-      font-weight: 900;
-      letter-spacing: 0.04em;
-      line-height: 0.85;
-      height: 0.62em;
-      overflow: hidden;
-      margin: 10px -6px -14px;
-      color: var(--text-primary);
-      opacity: 0.08;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.08) 100%);
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.08) 100%);
-    }
-
-    .setting-row.col-setting {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 9px;
-    }
-
-    .setting-row.col-setting .haptic-seg {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-    }
-
-    .setting-row.col-setting .haptic-seg-btn {
-      padding: 7px 4px;
-      font-size: 11.5px;
-      text-align: center;
-      white-space: nowrap;
-    }
-
     .setting-row {
       display: flex;
       align-items: center;
@@ -3794,6 +3748,152 @@
     /* ========================================================================
        HOME (ASOSIY): MAXSUS TAKLIF BANNER & ISHONCH KO‘RSATKICHLARI
        ======================================================================== */
+    .custom-type-wrap {
+      margin-top: 12px;
+      display: none;
+    }
+    .custom-type-wrap.open {
+      display: block;
+      animation: tabInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .custom-type-input {
+      width: 100%;
+      min-height: 92px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(10, 122, 255, 0.32);
+      background: rgba(255, 255, 255, 0.86);
+      color: #0b1220;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .custom-type-input::placeholder {
+      color: rgba(11, 18, 32, 0.72);
+      font-weight: 600;
+    }
+    .custom-type-input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 0 4px rgba(10, 122, 255, 0.14);
+    }
+    [data-theme="dark"] .custom-type-input {
+      background: rgba(15, 23, 42, 0.78);
+      border-color: rgba(96, 165, 250, 0.34);
+      color: #f1f5f9;
+    }
+    [data-theme="dark"] .custom-type-input::placeholder {
+      color: rgba(226, 232, 240, 0.72);
+    }
+    .duration-grid .opt-btn {
+      overflow: hidden;
+    }
+    .opt-price-stack {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 3px 7px;
+      width: 100%;
+    }
+    .dur-old-price {
+      position: relative;
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(15, 23, 42, 0.72);
+      white-space: nowrap;
+    }
+    .dur-old-price::after {
+      content: '';
+      position: absolute;
+      left: -2px;
+      right: -2px;
+      top: 50%;
+      height: 2px;
+      background: #ef4444;
+      border-radius: 2px;
+      transform: translateY(-50%) rotate(-4deg);
+      pointer-events: none;
+    }
+    [data-theme="dark"] .dur-old-price {
+      color: rgba(241, 245, 249, 0.76);
+    }
+    .opt-btn.selected .dur-old-price {
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .opt-btn.selected .dur-old-price::after {
+      background: #fca5a5;
+    }
+    .avatar-char-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .avatar-char-current-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .avatar-random-btn {
+      border: 1px solid rgba(10, 122, 255, 0.28);
+      background: rgba(10, 122, 255, 0.10);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+    .avatar-random-btn:active {
+      transform: scale(0.95);
+    }
+    .avatar-char-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+      padding: 4px 2px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .avatar-char-btn {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      padding: 2px;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    [data-theme="dark"] .avatar-char-btn {
+      background: rgba(15, 23, 42, 0.55);
+    }
+    .avatar-char-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+      transform: scale(1.04);
+    }
+    .avatar-char-btn:active {
+      transform: scale(0.94);
+    }
+    .avatar-char-btn svg,
+    .profile-avatar svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: inherit;
+    }
     .home-offer-banner {
       position: relative;
       overflow: hidden;
@@ -4390,9 +4490,6 @@
         <!-- Ishonch Ko‘rsatkichlari (3 ta shisha karta — kirgandan ko‘zga yarq etadi) -->
         <div id="home-stats-slot"></div>
 
-        <!-- Maxsus Taklif Banneri (AIUZBX Mini Kurs -90%) -->
-        <div id="home-offer-slot"></div>
-
         <!-- Mijozlar Otzivlari (Har 2 sekundda almashadigan rasmlar) -->
         <div id="home-reviews-slot"></div>
 
@@ -4459,6 +4556,35 @@
            TAB 1: KURSLAR (AIUZBX MINI KURS FULL LANDING — LIQUID GLASS)
            ==================================================================== -->
       <section class="tab-view" id="view-courses" data-tab="1">
+        <div id="courses-root-view">
+          <div id="courses-offer-slot"></div>
+
+          <div class="tools-folder-list" style="margin-top:12px;">
+            <button type="button" class="tools-folder-card" id="open-mini-kurs-folder-btn">
+              <span class="tools-folder-left">
+                <span class="tools-folder-icon accent">🎓</span>
+                <span>
+                  <div class="tools-folder-title">AIUZBX mini kurs</div>
+                  <div class="tools-folder-sub">20+ amaliy dars + 5 bonus • Umrbod kirish</div>
+                </span>
+              </span>
+              <span class="tools-folder-right">
+                <span class="tools-chevron">›</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div id="courses-mini-stage" style="display:none;">
+          <div class="tools-nav-bar" id="courses-mini-nav-bar">
+            <button type="button" class="tools-back-btn" id="courses-mini-back-btn">← Kurslarga qaytish</button>
+            <div class="tools-breadcrumb">
+              <button type="button" class="crumb-btn" id="courses-crumb-root">Kurslar</button>
+              <span>›</span>
+              <span class="crumb-active">AIUZBX mini kurs</span>
+            </div>
+          </div>
+
         <div id="courses-container">
 
           <!-- 1) Continuous Liquid Glass Marquee Capsules (20+ amaliy darslar FIRST!) -->
@@ -4710,6 +4836,7 @@
             </button>
           </div>
         </div>
+        </div>
       </section>
 
       <!-- ====================================================================
@@ -4722,6 +4849,9 @@
           <h2 class="card-title" data-i18n="step_1_title">Qanday video yasatmoqchisiz?</h2>
           <p class="card-desc" data-i18n="step_1_desc">O‘zingizga mos video yo‘nalishini tanlang:</p>
           <div class="options-grid" id="video-types-grid"></div>
+          <div class="custom-type-wrap" id="custom-video-type-wrap">
+            <textarea class="custom-type-input" id="custom-video-type-input" rows="3" placeholder="Qanaqa video yasatmoqchisiz, shu yerga yozing"></textarea>
+          </div>
         </div>
 
         <!-- Step 2: Duration & Price -->
@@ -4823,17 +4953,39 @@
            ==================================================================== -->
       <section class="tab-view" id="view-profile" data-tab="4">
         <div id="profile-root-view">
+          <button class="primary-btn" id="profile-edit-btn" type="button" style="margin-bottom:14px;">
+            <span id="profile-edit-icon">🔐</span>
+            <span id="profile-edit-label" data-i18n="auth_title">Kirish / Ro‘yxatdan o‘tish</span>
+          </button>
+
           <div class="card glass">
-            <div class="profile-head" style="margin-bottom:0;justify-content:space-between;">
-              <div style="display:flex;align-items:center;gap:14px;min-width:0;flex:1;">
-                <div class="profile-avatar" id="profile-avatar">👤</div>
-                <div style="min-width:0;flex:1;">
-                  <h2 class="card-title" id="profile-name" style="margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">AIUZBX Mehmon</h2>
-                  <div class="card-desc" id="profile-handle" style="margin-bottom:0;">Ro‘yxatdan o‘tilmagan</div>
-                </div>
+            <div class="profile-head">
+              <div class="profile-avatar" id="profile-avatar">👤</div>
+              <div>
+                <h2 class="card-title" id="profile-name" style="margin-bottom:2px;">AIUZBX Mehmon</h2>
+                <div class="card-desc" id="profile-handle" style="margin-bottom:0;">Ro‘yxatdan o‘tilmagan</div>
               </div>
-              <button class="icon-btn round" id="profile-edit-btn" type="button" aria-label="Ma’lumotlarni tahrirlash" style="flex-shrink:0;">
-                <span id="profile-edit-icon">🔐</span>
+            </div>
+
+            <div class="profile-meta-list">
+              <div class="profile-meta-row">
+                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_phone">Telefon raqam</span>
+                <span style="font-weight:800;" id="profile-phone-val">—</span>
+              </div>
+              <div class="profile-meta-row">
+                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_lang">Til va valyuta</span>
+                <span style="font-weight:800;" id="profile-lang-val">O‘zbekcha (so‘m)</span>
+              </div>
+              <div class="profile-meta-row">
+                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_theme">Ko‘rinish rejimi</span>
+                <span style="font-weight:800;" id="profile-theme-val">Yorug‘ rejim</span>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <button class="primary-btn" id="profile-admin-btn" type="button">
+                <span>💬</span>
+                <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
               </button>
             </div>
           </div>
@@ -4900,14 +5052,6 @@
             <h3 class="card-title" data-i18n="profile_faq_title">Profil bo‘yicha savollar</h3>
           </div>
           <div class="faq-list" id="profile-faq-list"></div>
-
-          <button class="primary-btn" id="profile-admin-btn" type="button" style="margin-top:6px;">
-            <span>💬</span>
-            <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
-          </button>
-
-          <p class="profile-founder-note">Web ilova asoschisi: Azizjon Abbasov • 2026</p>
-          <div class="profile-bg-watermark" aria-hidden="true">AIUZBX</div>
         </div>
 
         <!-- Profile Drill-Down Stage (Buyurtmalar tarixi / 5-bosqich detail / Saqlangan promptlar) -->
@@ -5149,6 +5293,20 @@
     </div>
   </div>
 
+  <!-- Buyurtma New Year 10% Promo Notice Modal -->
+  <div class="modal-overlay" id="order-ny-promo-modal" aria-hidden="true" style="align-items:center;z-index:205;">
+    <div class="modal-sheet" style="max-width:420px;text-align:center;">
+      <div style="font-size:40px;margin-bottom:8px;">🎄</div>
+      <div class="step-badge" style="margin:0 auto 10px;">YANGI YIL AKSIYASI • -10%</div>
+      <h3 class="card-title" style="font-size:19px;line-height:1.35;">AIUZBX dan yangi yil aksiyasi: narxlarimizga 10 foizdan chegirma!</h3>
+      <p class="card-desc" style="margin-bottom:16px;">Barcha video davomiyliklari narxiga 10% chegirma qo‘llandi. Faqat ovoz qo‘shish narxi o‘zgarishsiz qoladi.</p>
+      <button type="button" class="primary-btn" id="order-ny-promo-ok-btn">
+        <span>✨</span>
+        <span>Ajoyib</span>
+      </button>
+    </div>
+  </div>
+
   <!-- AI Intellect Launch Overlay -->
   <div class="ai-launch-overlay" id="ai-launch-overlay" aria-hidden="true">
     <div class="ai-launch-core" id="ai-launch-core">
@@ -5362,64 +5520,57 @@
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
           if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
-
-          const scheduleTone = () => {
-            try {
-              const t0 = uiAudioCtx.currentTime;
-              if (kind === 'success') {
-                [587.33, 880].forEach((freq, idx) => {
-                  const osc = uiAudioCtx.createOscillator();
-                  const gain = uiAudioCtx.createGain();
-                  osc.type = 'sine';
-                  osc.frequency.setValueAtTime(freq, t0 + idx * 0.055);
-                  gain.gain.setValueAtTime(0.0001, t0 + idx * 0.055);
-                  gain.gain.exponentialRampToValueAtTime(0.042, t0 + idx * 0.055 + 0.01);
-                  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.055 + 0.09);
-                  osc.connect(gain);
-                  gain.connect(uiAudioCtx.destination);
-                  osc.start(t0 + idx * 0.055);
-                  osc.stop(t0 + idx * 0.055 + 0.095);
-                });
-              } else if (kind === 'error') {
-                const osc = uiAudioCtx.createOscillator();
-                const gain = uiAudioCtx.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(220, t0);
-                osc.frequency.exponentialRampToValueAtTime(150, t0 + 0.07);
-                gain.gain.setValueAtTime(0.044, t0);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.08);
-                osc.connect(gain);
-                gain.connect(uiAudioCtx.destination);
-                osc.start(t0);
-                osc.stop(t0 + 0.085);
-              } else {
-                // Ultra-soft iOS glass tap (18ms)
-                const osc = uiAudioCtx.createOscillator();
-                const gain = uiAudioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(640, t0);
-                osc.frequency.exponentialRampToValueAtTime(320, t0 + 0.018);
-                gain.gain.setValueAtTime(0.046, t0);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.02);
-                osc.connect(gain);
-                gain.connect(uiAudioCtx.destination);
-                osc.start(t0);
-                osc.stop(t0 + 0.022);
-              }
-            } catch (_) {}
-          };
-
           if (uiAudioCtx.state === 'suspended') {
-            uiAudioCtx.resume().then(scheduleTone).catch(() => {});
+            uiAudioCtx.resume().catch(() => {});
+          }
+
+          const t0 = uiAudioCtx.currentTime;
+          if (kind === 'success') {
+            [587.33, 880].forEach((freq, idx) => {
+              const osc = uiAudioCtx.createOscillator();
+              const gain = uiAudioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, t0 + idx * 0.055);
+              gain.gain.setValueAtTime(0.0001, t0 + idx * 0.055);
+              gain.gain.exponentialRampToValueAtTime(0.038, t0 + idx * 0.055 + 0.01);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + idx * 0.055 + 0.09);
+              osc.connect(gain);
+              gain.connect(uiAudioCtx.destination);
+              osc.start(t0 + idx * 0.055);
+              osc.stop(t0 + idx * 0.055 + 0.095);
+            });
+          } else if (kind === 'error') {
+            const osc = uiAudioCtx.createOscillator();
+            const gain = uiAudioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220, t0);
+            osc.frequency.exponentialRampToValueAtTime(150, t0 + 0.07);
+            gain.gain.setValueAtTime(0.04, t0);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.08);
+            osc.connect(gain);
+            gain.connect(uiAudioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.085);
           } else {
-            scheduleTone();
+            // Ultra-soft iOS glass tap (16ms)
+            const osc = uiAudioCtx.createOscillator();
+            const gain = uiAudioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(640, t0);
+            osc.frequency.exponentialRampToValueAtTime(320, t0 + 0.018);
+            gain.gain.setValueAtTime(0.042, t0);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.02);
+            osc.connect(gain);
+            gain.connect(uiAudioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 0.022);
           }
         } catch (_) {}
       }
 
       // Trigger haptic & subtle click sound ONLY on clickable elements
       document.addEventListener('click', (e) => {
-        const btn = e.target && e.target.closest ? e.target.closest('button, .nav-item, .course-capsule, .tool-link-btn, a.primary-btn, .brand-box, .home-reviews-slide img, .setting-row[id], .faq-item summary') : null;
+        const btn = e.target && e.target.closest ? e.target.closest('button, .course-capsule, .tool-link-btn, a.primary-btn, .brand-box, .home-reviews-slide img') : null;
         if (btn && !btn.disabled && !btn.classList.contains('already-voted')) {
           haptic('impact');
           if (btn.id !== 'setting-sound-toggle') {
@@ -5600,10 +5751,10 @@
               'Boshqa turdagi video yasatmoqchiman'
             ],
             durations: [
-              '15 soniyalik video', '30 soniyalik video', '45 soniyalik video', '60 soniyalik video',
-              '90 soniyalik video', '120 soniyalik video', '3 daqiqalik video', '4 daqiqalik video',
-              '5 daqiqalik video', '6 daqiqalik video', '7 daqiqalik video', '8 daqiqalik video',
-              '8 daqiqadan ko‘p video'
+              '15 sekund', '30 sekund', '45 sekund', '1 daqiqa',
+              '90 sekund', '2 daqiqa', '3 daqiqa', '4 daqiqa',
+              '5 daqiqa', '6 daqiqa', '7 daqiqa', '8 daqiqa',
+              '8 daqiqadan ko‘p'
             ],
             negotiable: 'Admin bilan kelishiladi',
             voice_yes: 'Ha, gapirsin', voice_yes_sub: 'Professional ovozlashtirish bilan',
@@ -5799,10 +5950,10 @@
               'Хочу заказать другой тип видео'
             ],
             durations: [
-              'Видео 15 секунд', 'Видео 30 секунд', 'Видео 45 секунд', 'Видео 60 секунд',
-              'Видео 90 секунд', 'Видео 120 секунд', 'Видео 3 минуты', 'Видео 4 минуты',
-              'Видео 5 минут', 'Видео 6 минут', 'Видео 7 минут', 'Видео 8 минут',
-              'Видео более 8 минут'
+              '15 секунд', '30 секунд', '45 секунд', '1 минута',
+              '90 секунд', '2 минуты', '3 минуты', '4 минуты',
+              '5 минут', '6 минут', '7 минут', '8 минут',
+              'Более 8 минут'
             ],
             negotiable: 'Договорная с админом',
             voice_yes: 'Да, с озвучкой', voice_yes_sub: 'Профессиональная озвучка',
@@ -5998,10 +6149,10 @@
               'Басқа түрдегі бейне жасатқым келеді'
             ],
             durations: [
-              '15 секундтық бейне', '30 секундтық бейне', '45 секундтық бейне', '60 секундтық бейне',
-              '90 секундтық бейне', '120 секундтық бейне', '3 минуттық бейне', '4 минуттық бейне',
-              '5 минуттық бейне', '6 минуттық бейне', '7 минуттық бейне', '8 минуттық бейне',
-              '8 минуттан ұзақ бейне'
+              '15 секунд', '30 секунд', '45 секунд', '1 минут',
+              '90 секунд', '2 минут', '3 минут', '4 минут',
+              '5 минут', '6 минут', '7 минут', '8 минут',
+              '8 минуттан ұзақ'
             ],
             negotiable: 'Админмен келісіледі',
             voice_yes: 'Иә, дыбысталсын', voice_yes_sub: 'Кәсіби дыбыстаумен',
@@ -6197,9 +6348,9 @@
               'Намуди дигари видео мехоҳам'
             ],
             durations: [
-              'Видеои 15 сония', 'Видеои 30 сония', 'Видеои 45 сония', 'Видеои 60 сония',
-              'Видеои 90 сония', 'Видеои 120 сония', 'Видеои 3 дақиқа', 'Видеои 4 дақиқа',
-              'Видеои 5 дақиқа', 'Видеои 6 дақиқа', 'Видеои 7 дақиқа', 'Видеои 8 дақиқа',
+              '15 сония', '30 сония', '45 сония', '1 дақиқа',
+              '90 сония', '2 дақиқа', '3 дақиқа', '4 дақиқа',
+              '5 дақиқа', '6 дақиқа', '7 дақиқа', '8 дақиқа',
               'Зиёда аз 8 дақиқа'
             ],
             negotiable: 'Бо админ мувофиқа мешавад',
@@ -6396,10 +6547,10 @@
               'Another type of video'
             ],
             durations: [
-              '15-second video', '30-second video', '45-second video', '60-second video',
-              '90-second video', '120-second video', '3-minute video', '4-minute video',
-              '5-minute video', '6-minute video', '7-minute video', '8-minute video',
-              '8+ minutes video'
+              '15 sec', '30 sec', '45 sec', '1 min',
+              '90 sec', '2 min', '3 min', '4 min',
+              '5 min', '6 min', '7 min', '8 min',
+              '8+ minutes'
             ],
             negotiable: 'Negotiable with admin',
             voice_yes: 'Yes, with voiceover', voice_yes_sub: 'Professional narration included',
@@ -6595,10 +6746,10 @@
               'Башка түрдөгү видео жасаткым келет'
             ],
             durations: [
-              '15 секунддук видео', '30 секунддук видео', '45 секунддук видео', '60 секунддук видео',
-              '90 секунддук видео', '120 секунддук видео', '3 мүнөттүк видео', '4 мүнөттүк видео',
-              '5 мүнөттүк видео', '6 мүнөттүк видео', '7 мүнөттүк видео', '8 мүнөттүк видео',
-              '8 мүнөттөн көп видео'
+              '15 секунд', '30 секунд', '45 секунд', '1 мүнөт',
+              '90 секунд', '2 мүнөт', '3 мүнөт', '4 мүнөт',
+              '5 мүнөт', '6 мүнөт', '7 мүнөт', '8 мүнөт',
+              '8 мүнөттөн көп'
             ],
             negotiable: 'Админ менен макулдашылат',
             voice_yes: 'Ооба, сүйлөсүн', voice_yes_sub: 'Кесипкөй үн коштоо менен',
@@ -6794,10 +6945,10 @@
               'Başga görnüşli wideo isleýärin'
             ],
             durations: [
-              '15 sekuntlyk wideo', '30 sekuntlyk wideo', '45 sekuntlyk wideo', '60 sekuntlyk wideo',
-              '90 sekuntlyk wideo', '120 sekuntlyk wideo', '3 minutlyk wideo', '4 minutlyk wideo',
-              '5 minutlyk wideo', '6 minutlyk wideo', '7 minutlyk wideo', '8 minutlyk wideo',
-              '8 minutdan köp wideo'
+              '15 sekunt', '30 sekunt', '45 sekunt', '1 minut',
+              '90 sekunt', '2 minut', '3 minut', '4 minut',
+              '5 minut', '6 minut', '7 minut', '8 minut',
+              '8 minutdan köp'
             ],
             negotiable: 'Admin bilen ylalaşylýar',
             voice_yes: 'Hawa, seslendirilsin', voice_yes_sub: 'Hünärmen seslendirme bilen',
@@ -7266,19 +7417,19 @@
       // Exact durations & UZS prices + minimum allowed deadline index
       // Deadlines: 0=2h, 1=5h, 2=1d, 3=5d, 4=7d, 5=10d, 6=Urgent (ALWAYS unlocked)
       const DURATIONS = [
-        { id: '15s',  price: 99000,   minDeadlineIdx: 0 },
-        { id: '30s',  price: 149000,  minDeadlineIdx: 0 },
-        { id: '45s',  price: 199000,  minDeadlineIdx: 1 },
-        { id: '60s',  price: 249000,  minDeadlineIdx: 1 },
-        { id: '90s',  price: 339000,  minDeadlineIdx: 2 },
-        { id: '120s', price: 499000,  minDeadlineIdx: 2 },
-        { id: '3m',   price: 749000,  minDeadlineIdx: 3 },
-        { id: '4m',   price: 999000,  minDeadlineIdx: 3 },
-        { id: '5m',   price: 1299000, minDeadlineIdx: 3 },
-        { id: '6m',   price: 1599000, minDeadlineIdx: 3 },
-        { id: '7m',   price: 1999000, minDeadlineIdx: 3 },
-        { id: '8m',   price: 2099000, minDeadlineIdx: 3 },
-        { id: '8m+',  price: null,    minDeadlineIdx: 3 }
+        { id: '15s',  oldPrice: 99000,   price: 89100,   minDeadlineIdx: 0 },
+        { id: '30s',  oldPrice: 149000,  price: 134100,  minDeadlineIdx: 0 },
+        { id: '45s',  oldPrice: 199000,  price: 179100,  minDeadlineIdx: 1 },
+        { id: '60s',  oldPrice: 249000,  price: 224100,  minDeadlineIdx: 1 },
+        { id: '90s',  oldPrice: 339000,  price: 305100,  minDeadlineIdx: 2 },
+        { id: '120s', oldPrice: 499000,  price: 449100,  minDeadlineIdx: 2 },
+        { id: '3m',   oldPrice: 749000,  price: 674100,  minDeadlineIdx: 3 },
+        { id: '4m',   oldPrice: 999000,  price: 899100,  minDeadlineIdx: 3 },
+        { id: '5m',   oldPrice: 1299000, price: 1169100, minDeadlineIdx: 3 },
+        { id: '6m',   oldPrice: 1599000, price: 1439100, minDeadlineIdx: 3 },
+        { id: '7m',   oldPrice: 1999000, price: 1799100, minDeadlineIdx: 3 },
+        { id: '8m',   oldPrice: 2099000, price: 1889100, minDeadlineIdx: 3 },
+        { id: '8m+',  oldPrice: null,    price: null,    minDeadlineIdx: 3 }
       ];
 
       const DEADLINE_EMOJIS = ['⚡', '⏱️', '📅', '🗓️', '📆', '🎯', '🔥'];
@@ -7295,6 +7446,7 @@
           level: 'root'
         },
         course: {
+          level: 'root',
           uzbekAck: false,
           openFaqIdx: 0
         },
@@ -7303,15 +7455,20 @@
           level: 'root',
           selectedOrderId: null,
           snowEnabled: storage.get('aiuzbx_snow_enabled', '1') !== '0',
-          weatherType: storage.get('aiuzbx_weather_type', 'snow'),
-          weatherSpeed: storage.get('aiuzbx_weather_speed', 'medium'),
-          weatherDensity: storage.get('aiuzbx_weather_density', 'medium'),
-          weatherStyle: storage.get('aiuzbx_weather_style', 'wavy'),
-          weatherWind: storage.get('aiuzbx_weather_wind', 'none'),
           soundEnabled: storage.get('aiuzbx_sound_enabled', '1') !== '0',
           hapticEnabled: storage.get('aiuzbx_haptic_enabled', '1') !== '0',
           hapticIntensity: storage.get('aiuzbx_haptic_intensity', 'medium'),
-          avatarGradIdx: Number(storage.get('aiuzbx_avatar_grad', '0')) || 0
+          avatarGradIdx: Number(storage.get('aiuzbx_avatar_grad', '0')) || 0,
+          avatarCharIdx: (() => {
+            const raw = storage.get('aiuzbx_avatar_char', '');
+            if (raw !== '' && !Number.isNaN(Number(raw))) {
+              const n = Number(raw);
+              if (n >= 0 && n < 50) return n;
+            }
+            const rnd = Math.floor(Math.random() * 50);
+            storage.set('aiuzbx_avatar_char', String(rnd));
+            return rnd;
+          })()
         },
         tools: {
           level: 'root',
@@ -7324,8 +7481,10 @@
           agentMessages: [],
           agentTyping: false
         },
+        orderPromoAck: false,
         order: {
           typeIdx: null,
+          customTypeText: '',
           durationIdx: null,
           voice: null,
           deadlineIdx: null,
@@ -8032,7 +8191,57 @@
         payTimerInterval = setInterval(tickPay, 1000);
       }
 
+      function goCoursesLevel(level = 'root') {
+        state.course.level = level;
+        const rootEl = document.getElementById('courses-root-view');
+        const miniEl = document.getElementById('courses-mini-stage');
+        const navBar = document.getElementById('courses-mini-nav-bar');
+        if (!rootEl || !miniEl) return;
+        if (level === 'mini') {
+          rootEl.style.display = 'none';
+          miniEl.style.display = 'block';
+          if (navBar && !coursePaymentViewEl.classList.contains('active')) {
+            navBar.style.display = 'flex';
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          if (coursePaymentViewEl.classList.contains('active')) {
+            clearInterval(payTimerInterval);
+            coursePaymentViewEl.classList.remove('active');
+            coursePaymentViewEl.setAttribute('aria-hidden', 'true');
+            coursesContainerEl.style.display = 'block';
+          }
+          miniEl.style.display = 'none';
+          rootEl.style.display = 'block';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      const openMiniKursBtn = document.getElementById('open-mini-kurs-folder-btn');
+      if (openMiniKursBtn) {
+        openMiniKursBtn.addEventListener('click', () => {
+          haptic('medium');
+          goCoursesLevel('mini');
+        });
+      }
+      const coursesMiniBackBtn = document.getElementById('courses-mini-back-btn');
+      if (coursesMiniBackBtn) {
+        coursesMiniBackBtn.addEventListener('click', () => {
+          haptic('selection');
+          goCoursesLevel('root');
+        });
+      }
+      const coursesCrumbRoot = document.getElementById('courses-crumb-root');
+      if (coursesCrumbRoot) {
+        coursesCrumbRoot.addEventListener('click', () => {
+          haptic('selection');
+          goCoursesLevel('root');
+        });
+      }
+
       function showCoursePaymentView() {
+        const navBar = document.getElementById('courses-mini-nav-bar');
+        if (navBar) navBar.style.display = 'none';
         coursesContainerEl.style.display = 'none';
         coursePaymentViewEl.classList.add('active');
         coursePaymentViewEl.setAttribute('aria-hidden', 'false');
@@ -8045,6 +8254,8 @@
         coursePaymentViewEl.classList.remove('active');
         coursePaymentViewEl.setAttribute('aria-hidden', 'true');
         coursesContainerEl.style.display = 'block';
+        const navBar = document.getElementById('courses-mini-nav-bar');
+        if (navBar) navBar.style.display = 'flex';
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -8297,10 +8508,10 @@
       }
 
       function renderHomeEnhancements() {
-        const offerSlot = document.getElementById('home-offer-slot');
-        if (offerSlot) {
-          offerSlot.innerHTML = `
-            <div class="home-offer-banner">
+        const coursesOfferSlot = document.getElementById('courses-offer-slot');
+        if (coursesOfferSlot) {
+          coursesOfferSlot.innerHTML = `
+            <div class="home-offer-banner" style="margin-top:0;">
               <div class="home-offer-top">
                 <span class="home-offer-badge">🔥 MAXSUS TAKLIF</span>
                 <span class="home-offer-pct">-90%</span>
@@ -8312,15 +8523,15 @@
                   <span class="home-offer-old">${formatPrice(COURSE_OLD_PRICE_UZS)}</span>
                   <span class="home-offer-new">${formatPrice(COURSE_PRICE_UZS)}</span>
                 </div>
-                <button type="button" class="home-offer-btn" id="home-offer-go-btn">Kursni ko‘rish →</button>
+                <button type="button" class="home-offer-btn" id="courses-offer-go-btn">Kursni ko‘rish →</button>
               </div>
             </div>
           `;
-          const goBtn = document.getElementById('home-offer-go-btn');
+          const goBtn = document.getElementById('courses-offer-go-btn');
           if (goBtn) {
             goBtn.addEventListener('click', () => {
               haptic('medium');
-              switchTab(1);
+              goCoursesLevel('mini');
             });
           }
         }
@@ -8487,6 +8698,37 @@
           typesGrid.appendChild(btn);
         });
 
+        const customBtn = document.createElement('button');
+        customBtn.type = 'button';
+        customBtn.className = 'opt-btn' + (state.order.typeIdx === 'custom' ? ' selected' : '');
+        customBtn.innerHTML = `
+          <span class="opt-left">
+            <span class="opt-emoji">✍️</span>
+            <span class="opt-label">${t.custom_type_btn || 'O‘zingiz yozing'}</span>
+          </span>
+          <span class="opt-price">${state.order.typeIdx === 'custom' ? '✓' : '›'}</span>
+        `;
+        customBtn.addEventListener('click', () => {
+          state.order.typeIdx = 'custom';
+          clearStepError('step-type');
+          haptic('selection');
+          renderOrderOptions();
+          updateOrderSummary();
+          const inp = document.getElementById('custom-video-type-input');
+          if (inp) setTimeout(() => inp.focus(), 60);
+        });
+        typesGrid.appendChild(customBtn);
+
+        const customWrap = document.getElementById('custom-video-type-wrap');
+        const customInput = document.getElementById('custom-video-type-input');
+        if (customWrap && customInput) {
+          customWrap.classList.toggle('open', state.order.typeIdx === 'custom');
+          customInput.placeholder = t.custom_type_placeholder || 'Qanaqa video yasatmoqchisiz, shu yerga yozing';
+          if (customInput.value !== state.order.customTypeText) {
+            customInput.value = state.order.customTypeText;
+          }
+        }
+
         const durGrid = document.getElementById('durations-grid');
         durGrid.innerHTML = '';
         DURATIONS.forEach((d, idx) => {
@@ -8494,9 +8736,12 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'opt-btn' + (isNegotiable ? ' full-span' : '') + (state.order.durationIdx === idx ? ' selected' : '');
+          const priceMarkup = isNegotiable
+            ? `<span class="opt-price">${t.negotiable}</span>`
+            : `<span class="opt-price-stack"><span class="dur-old-price">${formatPrice(d.oldPrice)}</span><span class="opt-price">${formatPrice(d.price)}</span></span>`;
           btn.innerHTML = `
             <span class="opt-label">${t.durations[idx]}</span>
-            <span class="opt-price">${isNegotiable ? t.negotiable : formatPrice(d.price)}</span>
+            ${priceMarkup}
           `;
           btn.addEventListener('click', () => {
             state.order.durationIdx = idx;
@@ -8621,8 +8866,10 @@
         document.getElementById('deposit-main-text').textContent = t.deposit_main.replace(/\{deposit\}/g, depFormatted);
         document.getElementById('deposit-included-text').textContent = t.deposit_included.replace(/\{deposit\}/g, depFormatted);
 
-        document.getElementById('sum-type-val').textContent =
-          state.order.typeIdx !== null ? t.types[state.order.typeIdx] : '—';
+        const selectedTypeLabel = state.order.typeIdx === 'custom'
+          ? (state.order.customTypeText.trim() || (t.custom_type_btn || 'O‘zingiz yozing'))
+          : (state.order.typeIdx !== null ? t.types[state.order.typeIdx] : '—');
+        document.getElementById('sum-type-val').textContent = selectedTypeLabel;
         document.getElementById('sum-duration-val').textContent =
           state.order.durationIdx !== null ? t.durations[state.order.durationIdx] : '—';
         document.getElementById('sum-voice-val').textContent =
@@ -8650,6 +8897,15 @@
         consentBtn.classList.toggle('checked', state.order.consent);
         consentBtn.setAttribute('aria-pressed', String(state.order.consent));
         consentCheck.textContent = state.order.consent ? '✓' : '';
+      }
+
+      const customTypeInputEl = document.getElementById('custom-video-type-input');
+      if (customTypeInputEl) {
+        customTypeInputEl.addEventListener('input', (e) => {
+          state.order.customTypeText = e.target.value;
+          clearStepError('step-type');
+          updateOrderSummary();
+        });
       }
 
       document.getElementById('consent-btn').addEventListener('click', () => {
@@ -8690,7 +8946,7 @@
         const lines = [
           t.msg_intro,
           '',
-          `• ${t.sum_type} ${t.types[state.order.typeIdx]}`,
+          `• ${t.sum_type} ${state.order.typeIdx === 'custom' ? state.order.customTypeText.trim() : t.types[state.order.typeIdx]}`,
           `• ${t.sum_duration} ${t.durations[state.order.durationIdx]}`,
           `• ${t.sum_voice} ${voiceStr}`,
           `• ${t.sum_deadline} ${t.deadlines[state.order.deadlineIdx]}`,
@@ -8741,6 +8997,12 @@
         const t = LANGUAGES[state.lang].t;
         if (state.order.typeIdx === null) {
           highlightStepError('step-type', t.missing_prefix + t.missing_type);
+          return;
+        }
+        if (state.order.typeIdx === 'custom' && !state.order.customTypeText.trim()) {
+          highlightStepError('step-type', t.missing_prefix + 'Qanaqa video yasatmoqchiligingizni yozing!');
+          const inp = document.getElementById('custom-video-type-input');
+          if (inp) setTimeout(() => inp.focus(), 120);
           return;
         }
         if (state.order.durationIdx === null) {
@@ -10768,6 +11030,7 @@
           num: list.length + 1,
           createdAt: new Date().toISOString(),
           typeIdx: state.order.typeIdx,
+          customTypeText: state.order.typeIdx === 'custom' ? state.order.customTypeText.trim() : '',
           durationIdx: state.order.durationIdx,
           voice: state.order.voice,
           deadlineIdx: state.order.deadlineIdx,
@@ -10840,6 +11103,155 @@
           sw.classList.toggle('on', state.profile.snowEnabled);
           sw.setAttribute('aria-checked', String(state.profile.snowEnabled));
         }
+      }
+
+      const CARTOON_AVATARS = [
+        { name: 'Grinch', bg: ['#14532d', '#22c55e'], skin: '#65a30d', hair: '#4d7c0f', hat: 'santa', eyes: 'yellow', mouth: 'smirk', extra: 'brows' },
+        { name: 'Shrek', bg: ['#365314', '#84cc16'], skin: '#84cc16', hair: 'none', ears: 'ogre', eyes: 'brown', mouth: 'grin', extra: 'none' },
+        { name: 'SpongeBob', bg: ['#0284c7', '#38bdf8'], skin: '#fde047', shape: 'square', eyes: 'bigblue', mouth: 'buck', extra: 'redtie' },
+        { name: 'Spider-Man', bg: ['#991b1b', '#ef4444'], skin: '#dc2626', mask: 'spider', eyes: 'spidey', mouth: 'none', extra: 'web' },
+        { name: 'Batman', bg: ['#0f172a', '#334155'], skin: '#fed7aa', mask: 'bat', ears: 'bat', eyes: 'white', mouth: 'stern', extra: 'none' },
+        { name: 'Naruto', bg: ['#ea580c', '#fbbf24'], skin: '#fed7aa', hair: 'spiky', hairCol: '#facc15', hat: 'headband', eyes: 'blue', mouth: 'grin', extra: 'whiskers' },
+        { name: 'Sonic', bg: ['#1d4ed8', '#38bdf8'], skin: '#2563eb', hair: 'spikes', hairCol: '#1d4ed8', ears: 'cat', eyes: 'green', mouth: 'smirk', extra: 'muzzle' },
+        { name: 'Pikachu', bg: ['#ca8a04', '#fde047'], skin: '#facc15', ears: 'pika', eyes: 'cute', mouth: 'cat', extra: 'cheeks' },
+        { name: 'Minion', bg: ['#0369a1', '#0ea5e9'], skin: '#fde047', hair: 'sprout', hairCol: '#1e293b', eyes: 'goggle', mouth: 'grin', extra: 'overall' },
+        { name: 'Stitch', bg: ['#1e3a8a', '#3b82f6'], skin: '#2563eb', ears: 'stitch', eyes: 'bigblack', mouth: 'grin', extra: 'bignose' },
+        { name: 'Deadpool', bg: ['#7f1d1d', '#dc2626'], skin: '#dc2626', mask: 'deadpool', eyes: 'spidey', mouth: 'none', extra: 'none' },
+        { name: 'Iron Man', bg: ['#7f1d1d', '#f59e0b'], skin: '#dc2626', mask: 'iron', eyes: 'glowcyan', mouth: 'none', extra: 'none' },
+        { name: 'Hulk', bg: ['#14532d', '#16a34a'], skin: '#22c55e', hair: 'messy', hairCol: '#14532d', eyes: 'angry', mouth: 'grit', extra: 'brows' },
+        { name: 'Joker', bg: ['#581c87', '#9333ea'], skin: '#f8fafc', hair: 'swept', hairCol: '#22c55e', eyes: 'dark', mouth: 'redgrin', extra: 'none' },
+        { name: 'Venom', bg: ['#09090b', '#27272a'], skin: '#18181b', eyes: 'venom', mouth: 'fangs', extra: 'none' },
+        { name: 'Gojo', bg: ['#1e1b4b', '#6366f1'], skin: '#fef2f2', hair: 'spiky', hairCol: '#f8fafc', mask: 'blindfold', eyes: 'none', mouth: 'smirk', extra: 'none' },
+        { name: 'Goku', bg: ['#c2410c', '#f97316'], skin: '#fed7aa', hair: 'goku', hairCol: '#0f172a', eyes: 'stern', mouth: 'smirk', extra: 'none' },
+        { name: 'Luffy', bg: ['#b91c1c', '#f59e0b'], skin: '#fed7aa', hat: 'straw', hair: 'messy', hairCol: '#0f172a', eyes: 'cute', mouth: 'biggrin', extra: 'scar' },
+        { name: 'Mario', bg: ['#b91c1c', '#ef4444'], skin: '#fed7aa', hat: 'mario', hair: 'short', hairCol: '#451a03', eyes: 'blue', mouth: 'mustache', extra: 'none' },
+        { name: 'Luigi', bg: ['#15803d', '#22c55e'], skin: '#fed7aa', hat: 'luigi', hair: 'short', hairCol: '#451a03', eyes: 'blue', mouth: 'mustache', extra: 'none' },
+        { name: 'Elsa', bg: ['#0369a1', '#7dd3fc'], skin: '#ffedd5', hair: 'long', hairCol: '#fef08a', eyes: 'bigblue', mouth: 'smile', extra: 'crown' },
+        { name: 'Olaf', bg: ['#0ea5e9', '#bae6fd'], skin: '#ffffff', hair: 'twig', hairCol: '#78350f', eyes: 'cute', mouth: 'buck', extra: 'carrot' },
+        { name: 'Simba', bg: ['#b45309', '#fbbf24'], skin: '#f59e0b', ears: 'lion', hair: 'mane', hairCol: '#b45309', eyes: 'brown', mouth: 'cat', extra: 'muzzle' },
+        { name: 'Panda Po', bg: ['#15803d', '#86efac'], skin: '#ffffff', ears: 'panda', eyes: 'panda', mouth: 'grin', extra: 'bignose' },
+        { name: 'Megamind', bg: ['#1e3a8a', '#60a5fa'], skin: '#3b82f6', hair: 'none', eyes: 'green', mouth: 'smirk', extra: 'goatee' },
+        { name: 'Gru', bg: ['#334155', '#64748b'], skin: '#fde68a', hair: 'none', eyes: 'stern', mouth: 'smirk', extra: 'scarf' },
+        { name: 'Baymax', bg: ['#dc2626', '#f87171'], skin: '#ffffff', eyes: 'baymax', mouth: 'none', extra: 'none' },
+        { name: 'Toothless', bg: ['#0f172a', '#10b981'], skin: '#1e293b', ears: 'dragon', eyes: 'biggreen', mouth: 'cat', extra: 'none' },
+        { name: 'Tom', bg: ['#334155', '#94a3b8'], skin: '#64748b', ears: 'cat', eyes: 'yellow', mouth: 'cat', extra: 'whiskers' },
+        { name: 'Jerry', bg: ['#92400e', '#f59e0b'], skin: '#b45309', ears: 'mouse', eyes: 'cute', mouth: 'smile', extra: 'whiskers' },
+        { name: 'Mickey', bg: ['#991b1b', '#f43f5e'], skin: '#18181b', ears: 'mickey', eyes: 'cute', mouth: 'grin', extra: 'muzzle' },
+        { name: 'Donald', bg: ['#1d4ed8', '#60a5fa'], skin: '#ffffff', hat: 'sailor', eyes: 'blue', mouth: 'beak', extra: 'none' },
+        { name: 'Bugs Bunny', bg: ['#475569', '#cbd5e1'], skin: '#94a3b8', ears: 'bunny', eyes: 'cute', mouth: 'buck', extra: 'whiskers' },
+        { name: 'Garfield', bg: ['#c2410c', '#fb923c'], skin: '#f97316', ears: 'cat', eyes: 'sleepy', mouth: 'cat', extra: 'whiskers' },
+        { name: 'Scooby', bg: ['#78350f', '#d97706'], skin: '#92400e', ears: 'floppy', eyes: 'cute', mouth: 'grin', extra: 'collar' },
+        { name: 'Patrick', bg: ['#be185d', '#f472b6'], skin: '#f472b6', hair: 'none', eyes: 'goofy', mouth: 'grin', extra: 'brows' },
+        { name: 'Squidward', bg: ['#0f766e', '#2dd4bf'], skin: '#5eead4', hair: 'none', eyes: 'sleepy', mouth: 'frown', extra: 'longnose' },
+        { name: 'Homer', bg: ['#0284c7', '#7dd3fc'], skin: '#fde047', hair: 'homer', hairCol: '#1e293b', eyes: 'bigwhite', mouth: 'beard', extra: 'none' },
+        { name: 'Bart', bg: ['#ea580c', '#fde047'], skin: '#fde047', hair: 'bart', hairCol: '#fde047', eyes: 'bigwhite', mouth: 'smirk', extra: 'none' },
+        { name: 'Rick', bg: ['#0e7490', '#22d3ee'], skin: '#e2e8f0', hair: 'rick', hairCol: '#67e8f9', eyes: 'sleepy', mouth: 'drool', extra: 'unibrow' },
+        { name: 'Morty', bg: ['#ca8a04', '#fde047'], skin: '#fed7aa', hair: 'round', hairCol: '#78350f', eyes: 'bigwhite', mouth: 'wavy', extra: 'none' },
+        { name: 'Finn', bg: ['#0284c7', '#38bdf8'], skin: '#fed7aa', hat: 'finn', ears: 'bear', eyes: 'dot', mouth: 'grin', extra: 'none' },
+        { name: 'Jake', bg: ['#d97706', '#fbbf24'], skin: '#f59e0b', ears: 'floppy', eyes: 'bigwhite', mouth: 'jowl', extra: 'none' },
+        { name: 'Totoro', bg: ['#3f6212', '#a3e635'], skin: '#64748b', ears: 'cat', eyes: 'cute', mouth: 'biggrin', extra: 'whiskers' },
+        { name: 'Tanjiro', bg: ['#065f46', '#10b981'], skin: '#fed7aa', hair: 'messy', hairCol: '#450a0a', eyes: 'dark', mouth: 'smile', extra: 'scar' },
+        { name: 'Zoro', bg: ['#14532d', '#4ade80'], skin: '#fed7aa', hair: 'spiky', hairCol: '#16a34a', eyes: 'stern', mouth: 'smirk', extra: 'scar' },
+        { name: 'Buzz', bg: ['#4c1d95', '#8b5cf6'], skin: '#fed7aa', hair: 'none', mask: 'purplehood', eyes: 'blue', mouth: 'smirk', extra: 'chin' },
+        { name: 'Woody', bg: ['#92400e', '#fbbf24'], skin: '#fed7aa', hat: 'cowboy', hair: 'short', hairCol: '#451a03', eyes: 'brown', mouth: 'grin', extra: 'none' },
+        { name: 'Wall-E', bg: ['#b45309', '#f59e0b'], skin: '#eab308', eyes: 'walle', mouth: 'none', extra: 'none' },
+        { name: 'Moana', bg: ['#0369a1', '#2dd4bf'], skin: '#d97706', hair: 'curly', hairCol: '#1e1b4b', eyes: 'brown', mouth: 'smile', extra: 'flower' }
+      ];
+
+      function renderCartoonAvatarSvg(idx) {
+        const c = CARTOON_AVATARS[Math.max(0, Math.min(CARTOON_AVATARS.length - 1, Number(idx) || 0))];
+        const gid = 'avbg_' + idx + '_' + Math.floor(Math.random() * 10000);
+        const bgGrad = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c.bg[0]}"/><stop offset="100%" stop-color="${c.bg[1]}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${gid})"/>`;
+
+        let ears = '';
+        if (c.ears === 'ogre') ears = `<path d="M16 42 L8 30 L24 38 Z M84 42 L92 30 L76 38 Z" fill="${c.skin}"/>`;
+        else if (c.ears === 'bat') ears = `<path d="M24 34 L22 10 L38 26 Z M76 34 L78 10 L62 26 Z" fill="#0f172a"/>`;
+        else if (c.ears === 'cat' || c.ears === 'lion') ears = `<path d="M22 36 L18 14 L40 26 Z M78 36 L82 14 L60 26 Z" fill="${c.skin}"/>`;
+        else if (c.ears === 'pika') ears = `<path d="M26 32 L14 6 L38 24 Z M74 32 L86 6 L62 24 Z" fill="${c.skin}"/><path d="M19 14 L14 6 L25 11 Z M81 14 L86 6 L75 11 Z" fill="#0f172a"/>`;
+        else if (c.ears === 'stitch') ears = `<ellipse cx="14" cy="46" rx="12" ry="20" transform="rotate(-24 14 46)" fill="#2563eb"/><ellipse cx="86" cy="46" rx="12" ry="20" transform="rotate(24 86 46)" fill="#2563eb"/><ellipse cx="15" cy="48" rx="6" ry="13" transform="rotate(-24 15 48)" fill="#f472b6"/><ellipse cx="85" cy="48" rx="6" ry="13" transform="rotate(24 85 48)" fill="#f472b6"/>`;
+        else if (c.ears === 'mickey' || c.ears === 'mouse') ears = `<circle cx="20" cy="22" r="14" fill="${c.skin}"/><circle cx="80" cy="22" r="14" fill="${c.skin}"/>`;
+        else if (c.ears === 'panda') ears = `<circle cx="22" cy="24" r="11" fill="#0f172a"/><circle cx="78" cy="24" r="11" fill="#0f172a"/>`;
+        else if (c.ears === 'bunny') ears = `<ellipse cx="36" cy="18" rx="7" ry="17" transform="rotate(-8 36 18)" fill="${c.skin}"/><ellipse cx="64" cy="18" rx="7" ry="17" transform="rotate(8 64 18)" fill="${c.skin}"/>`;
+        else if (c.ears === 'dragon') ears = `<path d="M24 34 L12 18 L34 26 Z M76 34 L88 18 L66 26 Z" fill="${c.skin}"/>`;
+        else if (c.ears === 'floppy') ears = `<ellipse cx="18" cy="56" rx="8" ry="18" fill="#451a03"/><ellipse cx="82" cy="56" rx="8" ry="18" fill="#451a03"/>`;
+        else if (c.ears === 'bear') ears = `<circle cx="25" cy="22" r="9" fill="#ffffff"/><circle cx="75" cy="22" r="9" fill="#ffffff"/>`;
+
+        let head = c.shape === 'square'
+          ? `<rect x="22" y="22" width="56" height="60" rx="10" fill="${c.skin}"/>`
+          : `<circle cx="50" cy="54" r="30" fill="${c.skin}"/>`;
+
+        if (c.hair === 'mane') head = `<circle cx="50" cy="54" r="35" fill="#92400e"/>` + head;
+        if (c.hair === 'long' || c.hair === 'curly') head = `<circle cx="50" cy="50" r="34" fill="${c.hairCol}"/>` + head;
+
+        let mask = '';
+        if (c.mask === 'bat') mask = `<path d="M20 54 A30 30 0 0 1 80 54 L76 62 L64 56 L36 56 L24 62 Z" fill="#0f172a"/>`;
+        else if (c.mask === 'iron') mask = `<path d="M26 32 L74 32 L78 58 L64 78 L36 78 L22 58 Z" fill="#facc15"/>`;
+        else if (c.mask === 'blindfold') mask = `<rect x="20" y="42" width="60" height="15" rx="4" fill="#0f172a"/>`;
+        else if (c.mask === 'purplehood') mask = `<path d="M20 56 A30 30 0 0 1 80 56 L80 84 L20 84 Z" fill="#6d28d9"/><circle cx="50" cy="54" r="22" fill="${c.skin}"/>`;
+        else if (c.mask === 'deadpool') mask = `<ellipse cx="38" cy="50" rx="8" ry="11" fill="#0f172a"/><ellipse cx="62" cy="50" rx="8" ry="11" fill="#0f172a"/>`;
+        else if (c.mask === 'spider') mask = `<path d="M50 24 L50 84 M20 54 L80 54 M28 32 L72 76 M72 32 L28 76" stroke="#7f1d1d" stroke-width="1.3" opacity="0.65"/>`;
+
+        let hair = '';
+        if (c.hair === 'spiky' || c.hair === 'goku') hair = `<path d="M22 44 L18 22 L34 30 L42 12 L52 28 L66 14 L72 32 L84 24 L78 44 Z" fill="${c.hairCol}"/>`;
+        else if (c.hair === 'spikes') hair = `<path d="M22 46 L10 34 L28 34 L18 18 L40 28 L56 16 L72 34 Z" fill="${c.hairCol}"/>`;
+        else if (c.hair === 'messy' || c.hair === 'short' || c.hair === 'swept' || c.hair === 'round') hair = `<path d="M21 48 C22 24, 78 24, 79 48 C68 34, 32 34, 21 48 Z" fill="${c.hairCol}"/>`;
+        else if (c.hair === 'bart') hair = `<path d="M24 34 L28 18 L36 28 L44 16 L52 28 L60 16 L68 28 L76 18 L76 34 Z" fill="${c.hairCol}"/>`;
+        else if (c.hair === 'rick') hair = `<path d="M18 46 L10 26 L28 30 L32 10 L48 24 L56 8 L66 26 L84 18 L78 36 L90 44 L76 48 C65 34, 35 34, 24 48 Z" fill="${c.hairCol}"/>`;
+        else if (c.hair === 'homer') hair = `<path d="M40 25 A8 8 0 0 1 52 25 M48 25 A8 8 0 0 1 60 25" stroke="#1e293b" stroke-width="2.5" fill="none"/>`;
+        else if (c.hair === 'sprout') hair = `<path d="M50 24 Q44 12 38 16 M50 24 Q56 12 62 16" stroke="#1e293b" stroke-width="2.5" fill="none"/>`;
+        else if (c.hair === 'twig') hair = `<path d="M50 24 L44 10 M50 24 L56 11" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>`;
+
+        let hat = '';
+        if (c.hat === 'santa') hat = `<path d="M22 36 C26 14, 64 10, 78 32 Z" fill="#dc2626"/><rect x="20" y="32" width="60" height="8" rx="4" fill="#ffffff"/><circle cx="78" cy="30" r="6" fill="#ffffff"/>`;
+        else if (c.hat === 'headband') hat = `<rect x="21" y="34" width="58" height="9" rx="3" fill="#1e293b"/><rect x="38" y="36" width="24" height="5" rx="1.5" fill="#cbd5e1"/>`;
+        else if (c.hat === 'straw') hat = `<ellipse cx="50" cy="30" rx="38" ry="8" fill="#fde047"/><path d="M28 30 C30 14, 70 14, 72 30 Z" fill="#facc15"/><rect x="28" y="25" width="44" height="4" fill="#dc2626"/>`;
+        else if (c.hat === 'mario' || c.hat === 'luigi') {
+          const hc = c.hat === 'mario' ? '#dc2626' : '#16a34a';
+          const hl = c.hat === 'mario' ? 'M' : 'L';
+          hat = `<path d="M22 36 C24 14, 76 14, 78 36 Z" fill="${hc}"/><ellipse cx="50" cy="36" rx="30" ry="6" fill="${hc}"/><circle cx="50" cy="24" r="7" fill="#ffffff"/><text x="50" y="27" text-anchor="middle" font-size="9" font-weight="900" fill="${hc}">${hl}</text>`;
+        } else if (c.hat === 'cowboy') hat = `<ellipse cx="50" cy="30" rx="38" ry="7" fill="#92400e"/><path d="M30 30 L34 14 L50 18 L66 14 L70 30 Z" fill="#b45309"/>`;
+        else if (c.hat === 'sailor') hat = `<path d="M30 28 C34 14, 66 14, 70 28 Z" fill="#2563eb"/><rect x="26" y="26" width="48" height="6" rx="3" fill="#ffffff"/>`;
+        else if (c.hat === 'finn') hat = `<path d="M20 58 A30 30 0 0 1 80 58 L80 82 L20 82 Z" fill="#ffffff"/><circle cx="50" cy="54" r="22" fill="${c.skin}"/>`;
+
+        let eyes = '';
+        if (c.eyes === 'spidey') eyes = `<path d="M28 46 Q38 42 44 54 Q34 58 28 46 Z M72 46 Q62 42 56 54 Q66 58 72 46 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>`;
+        else if (c.eyes === 'goggle') eyes = `<circle cx="39" cy="48" r="11" fill="#94a3b8"/><circle cx="61" cy="48" r="11" fill="#94a3b8"/><circle cx="39" cy="48" r="7" fill="#ffffff"/><circle cx="61" cy="48" r="7" fill="#ffffff"/><circle cx="39" cy="48" r="3" fill="#451a03"/><circle cx="61" cy="48" r="3" fill="#451a03"/>`;
+        else if (c.eyes === 'walle') eyes = `<rect x="24" y="34" width="22" height="18" rx="6" fill="#475569"/><rect x="54" y="34" width="22" height="18" rx="6" fill="#475569"/><circle cx="35" cy="43" r="5" fill="#0f172a"/><circle cx="65" cy="43" r="5" fill="#0f172a"/><circle cx="37" cy="41" r="2" fill="#38bdf8"/><circle cx="67" cy="41" r="2" fill="#38bdf8"/>`;
+        else if (c.eyes === 'baymax') eyes = `<circle cx="36" cy="52" r="4.5" fill="#0f172a"/><circle cx="64" cy="52" r="4.5" fill="#0f172a"/><line x1="36" y1="52" x2="64" y2="52" stroke="#0f172a" stroke-width="2.5"/>`;
+        else if (c.eyes === 'glowcyan') eyes = `<rect x="30" y="47" width="14" height="5" rx="2" fill="#38bdf8"/><rect x="56" y="47" width="14" height="5" rx="2" fill="#38bdf8"/>`;
+        else if (c.eyes === 'venom') eyes = `<path d="M26 42 Q38 40 46 54 Q32 56 26 42 Z M74 42 Q62 40 54 54 Q68 56 74 42 Z" fill="#ffffff"/>`;
+        else if (c.eyes === 'panda') eyes = `<ellipse cx="38" cy="50" rx="8" ry="10" transform="rotate(-15 38 50)" fill="#0f172a"/><ellipse cx="62" cy="50" rx="8" ry="10" transform="rotate(15 62 50)" fill="#0f172a"/><circle cx="39" cy="49" r="3" fill="#ffffff"/><circle cx="61" cy="49" r="3" fill="#ffffff"/>`;
+        else if (c.eyes === 'biggreen' || c.eyes === 'bigblue' || c.eyes === 'bigwhite') {
+          const iris = c.eyes === 'biggreen' ? '#22c55e' : (c.eyes === 'bigblue' ? '#3b82f6' : '#0f172a');
+          eyes = `<circle cx="39" cy="50" r="8" fill="#ffffff"/><circle cx="61" cy="50" r="8" fill="#ffffff"/><circle cx="39" cy="50" r="4.2" fill="${iris}"/><circle cx="61" cy="50" r="4.2" fill="${iris}"/><circle cx="40" cy="48" r="1.5" fill="#ffffff"/><circle cx="62" cy="48" r="1.5" fill="#ffffff"/>`;
+        } else if (c.eyes === 'yellow') eyes = `<ellipse cx="39" cy="50" rx="6" ry="5" fill="#fef08a"/><ellipse cx="61" cy="50" rx="6" ry="5" fill="#fef08a"/><circle cx="39" cy="50" r="2.5" fill="#0f172a"/><circle cx="61" cy="50" r="2.5" fill="#0f172a"/>`;
+        else if (c.eyes !== 'none') eyes = `<circle cx="39" cy="50" r="4.2" fill="#0f172a"/><circle cx="61" cy="50" r="4.2" fill="#0f172a"/><circle cx="40.5" cy="48.5" r="1.4" fill="#ffffff"/><circle cx="62.5" cy="48.5" r="1.4" fill="#ffffff"/>`;
+
+        let extra = '';
+        if (c.extra === 'cheeks') extra += `<circle cx="29" cy="60" r="5" fill="#ef4444" opacity="0.85"/><circle cx="71" cy="60" r="5" fill="#ef4444" opacity="0.85"/>`;
+        if (c.extra === 'whiskers') extra += `<path d="M24 56 L34 58 M24 62 L34 61 M76 56 L66 58 M76 62 L66 61" stroke="#475569" stroke-width="1.6"/>`;
+        if (c.extra === 'carrot') extra += `<polygon points="50,53 70,58 50,62" fill="#f97316"/>`;
+        if (c.extra === 'redtie') extra += `<polygon points="50,76 45,86 55,86" fill="#ef4444"/>`;
+        if (c.extra === 'brows') extra += `<path d="M31 41 L45 45 M69 41 L55 45" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>`;
+        if (c.extra === 'scar') extra += `<path d="M31 44 L36 56" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/>`;
+        if (c.extra === 'crown') extra += `<polygon points="36,24 42,14 50,22 58,14 64,24" fill="#fde047"/>`;
+        if (c.extra === 'flower') extra += `<circle cx="72" cy="34" r="6" fill="#f43f5e"/><circle cx="72" cy="34" r="2.2" fill="#fde047"/>`;
+        if (c.extra === 'bignose') extra += `<ellipse cx="50" cy="57" rx="6" ry="4" fill="#0f172a"/>`;
+        if (c.extra === 'longnose') extra += `<ellipse cx="50" cy="61" rx="5" ry="11" fill="#2dd4bf"/>`;
+
+        let mouth = '';
+        if (c.mouth === 'grin' || c.mouth === 'biggrin') mouth = `<path d="M37 64 Q50 75 63 64 Z" fill="#ffffff"/>`;
+        else if (c.mouth === 'smirk') mouth = `<path d="M40 66 Q52 70 62 62" stroke="#0f172a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+        else if (c.mouth === 'buck') mouth = `<path d="M38 64 Q50 72 62 64" stroke="#0f172a" stroke-width="2.2" fill="none"/><rect x="45" y="67" width="4" height="5" fill="#ffffff"/><rect x="51" y="67" width="4" height="5" fill="#ffffff"/>`;
+        else if (c.mouth === 'redgrin') mouth = `<path d="M35 63 Q50 76 65 63" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+        else if (c.mouth === 'fangs') mouth = `<path d="M34 62 Q50 78 66 62 L62 72 L56 66 L50 74 L44 66 L38 72 Z" fill="#ffffff"/>`;
+        else if (c.mouth === 'mustache') mouth = `<path d="M36 63 Q43 58 50 63 Q57 58 64 63" stroke="#1e293b" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+        else if (c.mouth === 'beak') mouth = `<ellipse cx="50" cy="64" rx="12" ry="5" fill="#f97316"/>`;
+        else if (c.mouth === 'frown') mouth = `<path d="M40 70 Q50 64 60 70" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+        else if (c.mouth === 'smile' || c.mouth === 'cat') mouth = `<path d="M40 64 Q50 71 60 64" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+        else if (c.mouth === 'stern' || c.mouth === 'grit') mouth = `<line x1="40" y1="67" x2="60" y2="67" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>`;
+
+        return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${c.name}">${bgGrad}${ears}${head}${mask}${hair}${hat}${eyes}${extra}${mouth}</svg>`;
       }
 
       function applyAvatarGradient() {
@@ -10934,8 +11346,10 @@
           const listMarkup = orders.length === 0
             ? `<div class="card glass prompt-empty">${escapeHtml(t.prof_orders_empty)}</div>`
             : `<div class="tools-folder-list">${orders.map((ord) => {
-                const emoji = TYPE_EMOJIS[ord.typeIdx] || '🎬';
-                const typeLabel = (t.types && t.types[ord.typeIdx]) ? t.types[ord.typeIdx] : 'Video';
+                const emoji = ord.typeIdx === 'custom' ? '✍️' : (TYPE_EMOJIS[ord.typeIdx] || '🎬');
+                const typeLabel = ord.typeIdx === 'custom'
+                  ? (ord.customTypeText || 'O‘zingiz yozing')
+                  : ((t.types && t.types[ord.typeIdx]) ? t.types[ord.typeIdx] : 'Video');
                 const ordTitle = (t.prof_order_num || '{n}-buyurtma').replace('{n}', String(ord.num || 1));
                 const dtStr = formatOrderDate(ord.createdAt);
                 return `
@@ -10986,7 +11400,9 @@
           }
 
           const ordTitle = (t.prof_order_num || '{n}-buyurtma').replace('{n}', String(ord.num || 1));
-          const typeLabel = (t.types && t.types[ord.typeIdx]) ? `${TYPE_EMOJIS[ord.typeIdx] || '🎬'} ${t.types[ord.typeIdx]}` : '—';
+          const typeLabel = ord.typeIdx === 'custom'
+            ? `✍️ ${ord.customTypeText || 'O‘zingiz yozing'}`
+            : ((t.types && t.types[ord.typeIdx]) ? `${TYPE_EMOJIS[ord.typeIdx] || '🎬'} ${t.types[ord.typeIdx]}` : '—');
           const durLabel = (t.durations && t.durations[ord.durationIdx]) ? t.durations[ord.durationIdx] : '—';
           const voiceLabel = ord.voice === 'yes'
             ? `🎙️ ${t.voice_yes} (+${formatPrice(VOICE_EXTRA_UZS)})`
@@ -11142,23 +11558,13 @@
         // SUB-VIEW 4: Sozlamalar (Settings drill-down)
         if (level === 'settings') {
           const isDark = state.theme === 'dark';
-          const saved = getSavedUserProfile();
-          const cfgNow = LANGUAGES[state.lang];
           const langOptions = Object.keys(LANGUAGES).map((key) => {
             const cfg = LANGUAGES[key];
-            return `<option value="${key}"${key === state.lang ? ' selected' : ''}>${cfg.flag} ${cfg.name} (${cfg.currency})</option>`;
+            return `<option value="${key}"${key === state.lang ? ' selected' : ''}>${cfg.flag} ${cfg.name}</option>`;
           }).join('');
           const swatchHtml = AVATAR_GRADIENTS.map((grad, idx) =>
             `<button type="button" class="avatar-swatch${idx === state.profile.avatarGradIdx ? ' active' : ''}" data-grad-idx="${idx}" style="background:${grad};" aria-label="Avatar color ${idx + 1}"></button>`
           ).join('');
-          const wTypeLabels = {
-            snow: { icon: '❄️', label: 'Qor' },
-            rain: { icon: '🌧️', label: 'Yomg‘ir' },
-            autumn: { icon: '🍂', label: 'Kuzgi barg' },
-            summer: { icon: '🌿', label: 'Yashil barg' }
-          };
-          const wMeta = wTypeLabels[state.profile.weatherType] || wTypeLabels.snow;
-          const wSummary = state.profile.snowEnabled ? `${wMeta.label} • Yoqilgan` : 'O‘chirilgan';
 
           subEl.innerHTML = `
             <div class="${animClass}">
@@ -11175,43 +11581,21 @@
                 <h3 class="card-title" style="margin-bottom:12px;">${escapeHtml(t.prof_settings_title || 'Sozlamalar')}</h3>
 
                 <div class="settings-list">
-                  <div class="setting-row" id="setting-phone-row" style="cursor:pointer;">
+                  <div class="setting-row">
                     <span class="setting-label-wrap">
-                      <span class="setting-icon">📱</span>
-                      <span class="setting-title">${escapeHtml(t.profile_phone || 'Telefon raqam')}</span>
+                      <span class="setting-icon">❄️</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_snow || 'Qor va Qorbobo effekti')}</span>
                     </span>
-                    <span style="font-size:13px;font-weight:800;color:var(--text-primary);">${escapeHtml(saved && saved.phone ? saved.phone : '—')} ✏️</span>
+                    <button type="button" class="ios-switch${state.profile.snowEnabled ? ' on' : ''}" id="setting-snow-toggle" role="switch" aria-checked="${state.profile.snowEnabled}" aria-label="Snow effect"></button>
                   </div>
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
-                      <span class="setting-icon">🌐</span>
-                      <span class="setting-title">${escapeHtml(t.profile_lang || 'Til va valyuta')}</span>
-                    </span>
-                    <select id="setting-lang-select" class="setting-lang-select" aria-label="Language">${langOptions}</select>
-                  </div>
-
-                  <div class="setting-row">
-                    <span class="setting-label-wrap">
-                      <span class="setting-icon">${isDark ? '🌙' : '☀️'}</span>
-                      <span>
-                        <div class="setting-title">${escapeHtml(t.profile_theme || 'Ko‘rinish rejimi')}</div>
-                        <div style="font-size:11.5px;color:var(--text-secondary);font-weight:600;">${escapeHtml(isDark ? t.theme_dark : t.theme_light)}</div>
-                      </span>
+                      <span class="setting-icon">🌙</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_dark || 'Tungi rejim')}</span>
                     </span>
                     <button type="button" class="ios-switch${isDark ? ' on' : ''}" id="setting-theme-toggle" role="switch" aria-checked="${isDark}" aria-label="Dark mode"></button>
                   </div>
-
-                  <button type="button" class="setting-row" id="setting-weather-row" style="width:100%;text-align:left;border:none;font:inherit;cursor:pointer;">
-                    <span class="setting-label-wrap">
-                      <span class="setting-icon">${wMeta.icon}</span>
-                      <span>
-                        <div class="setting-title">Tabiat effekti</div>
-                        <div style="font-size:11.5px;color:var(--text-secondary);font-weight:600;">${escapeHtml(wSummary)}</div>
-                      </span>
-                    </span>
-                    <span style="font-size:17px;font-weight:800;color:var(--text-secondary);">›</span>
-                  </button>
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
@@ -11243,6 +11627,34 @@
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
+                      <span class="setting-icon">🌐</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_lang || 'Til va valyuta')}</span>
+                    </span>
+                    <select id="setting-lang-select" class="setting-lang-select" aria-label="Language">${langOptions}</select>
+                  </div>
+
+                  <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+                    <div class="avatar-char-toolbar">
+                      <span class="setting-label-wrap">
+                        <span class="setting-icon">🎭</span>
+                        <span>
+                          <span class="setting-title" style="display:block;">Profil rasmi (50 ta multik)</span>
+                          <span class="avatar-char-current-name" id="settings-avatar-char-name">${escapeHtml(CARTOON_AVATARS[state.profile.avatarCharIdx]?.name || 'Grinch')}</span>
+                        </span>
+                      </span>
+                      <button type="button" class="avatar-random-btn" id="avatar-random-char-btn">🎲 Tasodifiy</button>
+                    </div>
+                    <div class="avatar-char-grid" id="avatar-char-grid">
+                      ${CARTOON_AVATARS.map((ch, cIdx) => `
+                        <button type="button" class="avatar-char-btn${cIdx === state.profile.avatarCharIdx ? ' active' : ''}" data-char-idx="${cIdx}" title="${escapeHtml(ch.name)}" aria-label="${escapeHtml(ch.name)}">
+                          ${renderCartoonAvatarSvg(cIdx)}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
                       <span class="setting-icon">🎨</span>
                       <span class="setting-title">${escapeHtml(t.prof_set_avatar || 'Avatar rangi')}</span>
                     </span>
@@ -11261,13 +11673,11 @@
           document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('root'));
           subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
 
-          document.getElementById('setting-phone-row').addEventListener('click', () => {
-            haptic('light');
-            openAuthModal(true);
-          });
-
-          document.getElementById('setting-weather-row').addEventListener('click', () => {
-            goProfileLevel('weather');
+          document.getElementById('setting-snow-toggle').addEventListener('click', () => {
+            state.profile.snowEnabled = !state.profile.snowEnabled;
+            storage.set('aiuzbx_snow_enabled', state.profile.snowEnabled ? '1' : '0');
+            applySnowVisibility();
+            haptic('selection');
           });
 
           document.getElementById('setting-theme-toggle').addEventListener('click', () => {
@@ -11290,7 +11700,7 @@
             renderProfileSubStage(false);
           });
 
-          subEl.querySelectorAll('#haptic-intensity-seg .haptic-seg-btn').forEach((btn) => {
+          subEl.querySelectorAll('.haptic-seg-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               const lvl = btn.getAttribute('data-h-lvl') || 'medium';
               state.profile.hapticIntensity = lvl;
@@ -11309,6 +11719,39 @@
             applyLanguage();
           });
 
+          const charNameEl = document.getElementById('settings-avatar-char-name');
+          const selectAvatarChar = (newCharIdx) => {
+            const safeIdx = Math.max(0, Math.min(CARTOON_AVATARS.length - 1, Number(newCharIdx) || 0));
+            state.profile.avatarCharIdx = safeIdx;
+            storage.set('aiuzbx_avatar_char', String(safeIdx));
+            const avEl = document.getElementById('profile-avatar');
+            if (avEl) avEl.innerHTML = renderCartoonAvatarSvg(safeIdx);
+            if (charNameEl) charNameEl.textContent = CARTOON_AVATARS[safeIdx].name;
+            subEl.querySelectorAll('.avatar-char-btn').forEach((b) => {
+              b.classList.toggle('active', Number(b.getAttribute('data-char-idx')) === safeIdx);
+            });
+            haptic('selection');
+          };
+
+          subEl.querySelectorAll('.avatar-char-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              selectAvatarChar(btn.getAttribute('data-char-idx'));
+            });
+          });
+
+          const rndCharBtn = document.getElementById('avatar-random-char-btn');
+          if (rndCharBtn) {
+            rndCharBtn.addEventListener('click', () => {
+              let nextIdx = Math.floor(Math.random() * CARTOON_AVATARS.length);
+              if (CARTOON_AVATARS.length > 1 && nextIdx === state.profile.avatarCharIdx) {
+                nextIdx = (nextIdx + 1) % CARTOON_AVATARS.length;
+              }
+              selectAvatarChar(nextIdx);
+              const activeBtn = subEl.querySelector(`.avatar-char-btn[data-char-idx="${nextIdx}"]`);
+              if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            });
+          }
+
           subEl.querySelectorAll('.avatar-swatch').forEach((btn) => {
             btn.addEventListener('click', () => {
               state.profile.avatarGradIdx = Number(btn.getAttribute('data-grad-idx')) || 0;
@@ -11321,152 +11764,6 @@
           document.getElementById('profile-logout-btn').addEventListener('click', () => {
             haptic('light');
             openLogoutModal();
-          });
-        } else if (level === 'weather') {
-          const wDisabled = state.profile.snowEnabled ? '' : 'opacity:0.48;pointer-events:none;';
-          subEl.innerHTML = `
-            <div class="${animClass}">
-              <div class="tools-nav-bar">
-                <button type="button" class="tools-back-btn" id="prof-sub-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
-                <div class="tools-breadcrumb">
-                  <button type="button" class="crumb-btn" data-prof-crumb="root">${escapeHtml(t.nav_profile || 'Profil')}</button>
-                  <span>›</span>
-                  <button type="button" class="crumb-btn" data-prof-crumb="settings">${escapeHtml(t.prof_settings_title || 'Sozlamalar')}</button>
-                  <span>›</span>
-                  <span class="crumb-active">Tabiat effekti</span>
-                </div>
-              </div>
-
-              <div class="card glass">
-                <h3 class="card-title" style="margin-bottom:12px;">Tabiat effekti</h3>
-                <div class="settings-list">
-                  <div class="setting-row">
-                    <span class="setting-label-wrap">
-                      <span class="setting-icon">✨</span>
-                      <span class="setting-title">Effektni yoqish</span>
-                    </span>
-                    <button type="button" class="ios-switch${state.profile.snowEnabled ? ' on' : ''}" id="setting-snow-toggle" role="switch" aria-checked="${state.profile.snowEnabled}" aria-label="Weather effect"></button>
-                  </div>
-
-                  <div class="setting-row col-setting" style="${wDisabled}">
-                    <span class="setting-label-wrap">
-                      <span class="setting-icon">🌦️</span>
-                      <span class="setting-title">Yog‘ish turi</span>
-                    </span>
-                    <div class="haptic-seg">
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherType === 'snow' ? ' active' : ''}" data-w-type="snow">❄️ Qor</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherType === 'rain' ? ' active' : ''}" data-w-type="rain">🌧️ Yomg‘ir</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherType === 'autumn' ? ' active' : ''}" data-w-type="autumn">🍂 Kuzgi</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherType === 'summer' ? ' active' : ''}" data-w-type="summer">🌿 Yashil</button>
-                    </div>
-                  </div>
-
-                  <div class="setting-row col-setting" style="${wDisabled}">
-                    <span class="setting-label-wrap">
-                      <span class="setting-icon">⚡</span>
-                      <span class="setting-title">Tezligi</span>
-                    </span>
-                    <div class="haptic-seg">
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherSpeed === 'slow' ? ' active' : ''}" data-w-speed="slow">Sekin</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherSpeed === 'medium' ? ' active' : ''}" data-w-speed="medium">O‘rtacha</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherSpeed === 'fast' ? ' active' : ''}" data-w-speed="fast">Tez</button>
-                    </div>
-                  </div>
-
-                  <div class="setting-row col-setting" style="${wDisabled}">
-                    <span class="setting-label-wrap">
-                      <span class="setting-icon">📊</span>
-                      <span class="setting-title">Ko‘p / Kamligi</span>
-                    </span>
-                    <div class="haptic-seg">
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherDensity === 'low' ? ' active' : ''}" data-w-dens="low">Kam</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherDensity === 'medium' ? ' active' : ''}" data-w-dens="medium">O‘rtacha</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherDensity === 'high' ? ' active' : ''}" data-w-dens="high">Ko‘p</button>
-                    </div>
-                  </div>
-
-                  <div class="setting-row col-setting" style="${wDisabled}">
-                    <span class="setting-label-wrap">
-                      <span class="setting-icon">🌀</span>
-                      <span class="setting-title">Yog‘ish usuli</span>
-                    </span>
-                    <div class="haptic-seg">
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherStyle === 'calm' ? ' active' : ''}" data-w-style="calm">Tinch</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherStyle === 'wavy' ? ' active' : ''}" data-w-style="wavy">To‘lqinli</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherStyle === 'storm' ? ' active' : ''}" data-w-style="storm">Shiddatli</button>
-                    </div>
-                  </div>
-
-                  <div class="setting-row col-setting" style="${wDisabled}">
-                    <span class="setting-label-wrap">
-                      <span class="setting-icon">💨</span>
-                      <span class="setting-title">Shamol</span>
-                    </span>
-                    <div class="haptic-seg">
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherWind === 'none' ? ' active' : ''}" data-w-wind="none">Yo‘q</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherWind === 'left' ? ' active' : ''}" data-w-wind="left">Chapga ↙</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherWind === 'right' ? ' active' : ''}" data-w-wind="right">O‘ngga ↘</button>
-                      <button type="button" class="haptic-seg-btn${state.profile.weatherWind === 'strong' ? ' active' : ''}" data-w-wind="strong">Kuchli</button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-
-          document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('settings'));
-          subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
-          subEl.querySelector('[data-prof-crumb="settings"]').addEventListener('click', () => goProfileLevel('settings'));
-
-          document.getElementById('setting-snow-toggle').addEventListener('click', () => {
-            state.profile.snowEnabled = !state.profile.snowEnabled;
-            storage.set('aiuzbx_snow_enabled', state.profile.snowEnabled ? '1' : '0');
-            applySnowVisibility();
-            haptic('selection');
-            renderProfileSubStage(false);
-          });
-
-          subEl.querySelectorAll('[data-w-type]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              state.profile.weatherType = btn.getAttribute('data-w-type') || 'snow';
-              storage.set('aiuzbx_weather_type', state.profile.weatherType);
-              if (window.__resetWeatherParticles) window.__resetWeatherParticles();
-              haptic('selection');
-              renderProfileSubStage(false);
-            });
-          });
-          subEl.querySelectorAll('[data-w-speed]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              state.profile.weatherSpeed = btn.getAttribute('data-w-speed') || 'medium';
-              storage.set('aiuzbx_weather_speed', state.profile.weatherSpeed);
-              haptic('selection');
-              renderProfileSubStage(false);
-            });
-          });
-          subEl.querySelectorAll('[data-w-dens]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              state.profile.weatherDensity = btn.getAttribute('data-w-dens') || 'medium';
-              storage.set('aiuzbx_weather_density', state.profile.weatherDensity);
-              if (window.__resetWeatherParticles) window.__resetWeatherParticles();
-              haptic('selection');
-              renderProfileSubStage(false);
-            });
-          });
-          subEl.querySelectorAll('[data-w-style]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              state.profile.weatherStyle = btn.getAttribute('data-w-style') || 'wavy';
-              storage.set('aiuzbx_weather_style', state.profile.weatherStyle);
-              haptic('selection');
-              renderProfileSubStage(false);
-            });
-          });
-          subEl.querySelectorAll('[data-w-wind]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              state.profile.weatherWind = btn.getAttribute('data-w-wind') || 'none';
-              storage.set('aiuzbx_weather_wind', state.profile.weatherWind);
-              haptic('selection');
-              renderProfileSubStage(false);
-            });
           });
         }
       }
@@ -11587,6 +11884,16 @@
         });
       }
 
+      const profAvatarBtn = document.getElementById('profile-avatar');
+      if (profAvatarBtn) {
+        profAvatarBtn.style.cursor = 'pointer';
+        profAvatarBtn.title = 'Profil rasmini o‘zgartirish';
+        profAvatarBtn.addEventListener('click', () => {
+          haptic('selection');
+          goProfileLevel('settings');
+        });
+      }
+
       document.getElementById('profile-edit-btn').addEventListener('click', () => {
         haptic('light');
         openAuthModal(true);
@@ -11601,30 +11908,32 @@
         const phoneValEl = document.getElementById('profile-phone-val');
         const editBtnEl = document.getElementById('profile-edit-btn');
         const editIconEl = document.getElementById('profile-edit-icon');
+        const editLabelEl = document.getElementById('profile-edit-label');
 
         if (saved) {
           nameEl.textContent = saved.name;
           handleEl.textContent = saved.phone;
-          avatarEl.textContent = saved.name.trim().charAt(0).toUpperCase() || '👤';
+          avatarEl.innerHTML = renderCartoonAvatarSvg(state.profile.avatarCharIdx);
           if (phoneValEl) phoneValEl.textContent = saved.phone;
-          if (editBtnEl) editBtnEl.title = t.profile_edit_btn || 'Ma’lumotlarni tahrirlash';
+          if (editBtnEl) editBtnEl.className = 'secondary-btn';
           if (editIconEl) editIconEl.textContent = '✏️';
+          if (editLabelEl) editLabelEl.textContent = t.profile_edit_btn || 'Ma’lumotlarni tahrirlash';
         } else {
           nameEl.textContent = t.guest_name;
           handleEl.textContent = '@aiuzbxadmin';
-          avatarEl.textContent = '👤';
+          avatarEl.innerHTML = renderCartoonAvatarSvg(state.profile.avatarCharIdx);
           if (phoneValEl) phoneValEl.textContent = '—';
-          if (editBtnEl) editBtnEl.title = t.auth_title || 'Kirish / Ro‘yxatdan o‘tish';
+          if (editBtnEl) editBtnEl.className = 'primary-btn';
           if (editIconEl) editIconEl.textContent = '🔐';
+          if (editLabelEl) editLabelEl.textContent = t.auth_title || 'Kirish / Ro‘yxatdan o‘tish';
         }
       }
 
       function updateProfileMeta() {
         const cfg = LANGUAGES[state.lang];
-        const langValEl = document.getElementById('profile-lang-val');
-        const themeValEl = document.getElementById('profile-theme-val');
-        if (langValEl) langValEl.textContent = `${cfg.flag} ${cfg.name} (${cfg.currency})`;
-        if (themeValEl) themeValEl.textContent = state.theme === 'dark' ? cfg.t.theme_dark : cfg.t.theme_light;
+        document.getElementById('profile-lang-val').textContent = `${cfg.flag} ${cfg.name} (${cfg.currency})`;
+        document.getElementById('profile-theme-val').textContent =
+          state.theme === 'dark' ? cfg.t.theme_dark : cfg.t.theme_light;
         initProfile();
         updateProfileCounts();
         renderQuickSettings();
@@ -11670,20 +11979,44 @@
         navPill.style.transform = `translate3d(${m.left}px, 0, 0)`;
       }
 
+      const orderNyPromoModal = document.getElementById('order-ny-promo-modal');
+      const orderNyPromoOkBtn = document.getElementById('order-ny-promo-ok-btn');
+      if (orderNyPromoOkBtn && orderNyPromoModal) {
+        orderNyPromoOkBtn.addEventListener('click', () => {
+          state.orderPromoAck = true;
+          orderNyPromoModal.classList.remove('open');
+          orderNyPromoModal.setAttribute('aria-hidden', 'true');
+          haptic('success');
+          if (typeof playUiSound === 'function') playUiSound('success');
+          switchTab(2, false);
+        });
+      }
+
       function switchTab(newIdx, fromScrub = false) {
         closeLangDropdown();
         newIdx = Math.max(0, Math.min(navItems.length - 1, Number(newIdx)));
         const oldIdx = state.activeTab;
+
+        if (newIdx === 2 && !state.orderPromoAck && orderNyPromoModal) {
+          navItems.forEach((btn, i) => btn.classList.toggle('active', i === oldIdx));
+          positionPill(oldIdx, true);
+          orderNyPromoModal.classList.add('open');
+          orderNyPromoModal.setAttribute('aria-hidden', 'false');
+          haptic('medium');
+          return;
+        }
 
         tabAnimatingUntil = performance.now() + 260;
         navItems.forEach((btn, i) => btn.classList.toggle('active', i === newIdx));
         positionPill(newIdx, true);
 
         if (newIdx === oldIdx && !fromScrub) {
-          haptic('selection');
-          playUiSound('tap');
           if (newIdx === 0 && state.home.level !== 'root') {
             goHomeLevel('root');
+            return;
+          }
+          if (newIdx === 1 && state.course.level !== 'root') {
+            goCoursesLevel('root');
             return;
           }
           if (newIdx === 3 && state.tools.level !== 'root') {
@@ -11713,10 +12046,7 @@
         });
 
         window.scrollTo({ top: 0, behavior: 'auto' });
-        if (!fromScrub) {
-          haptic('selection');
-          playUiSound('tap');
-        }
+        if (!fromScrub) haptic('selection');
       }
 
       document.getElementById('hero-order-btn').addEventListener('click', () => switchTab(2));
@@ -11772,7 +12102,6 @@
           lastScrubIdx = hoverIdx;
           navItems.forEach((btn, i) => btn.classList.toggle('active', i === hoverIdx));
           haptic('selection');
-          playUiSound('tap');
         }
       });
 
@@ -12054,92 +12383,25 @@
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        const AUTUMN_COLORS = ['#f59e0b', '#ea580c', '#dc2626', '#d97706', '#b45309'];
-        const SUMMER_COLORS = ['#22c55e', '#10b981', '#4ade80', '#16a34a', '#84cc16'];
+        // Small, gentle background snowflakes (no shadowBlur -> zero mobile lag)
+        const FLAKE_COUNT = Math.max(26, Math.min(44, Math.floor((vw * vh) / 22000)));
         const flakes = [];
-
-        function getTargetParticleCount() {
-          const dens = state.profile.weatherDensity || 'medium';
-          const isRain = state.profile.weatherType === 'rain';
-          if (dens === 'low') return isRain ? 34 : 22;
-          if (dens === 'high') return isRain ? 110 : 78;
-          return isRain ? 64 : 44;
-        }
-
         function makeFlake(randomY) {
-          const wType = state.profile.weatherType || 'snow';
-          const r = wType === 'rain'
-            ? (10 + Math.random() * 12)
-            : (wType === 'autumn' || wType === 'summer')
-              ? (5.5 + Math.random() * 4.5)
-              : (1.2 + Math.random() * 2.6);
-          const palette = wType === 'autumn' ? AUTUMN_COLORS : SUMMER_COLORS;
+          const r = 0.9 + Math.random() * 1.5;
           return {
             x: Math.random() * vw,
-            y: randomY ? Math.random() * vh : -16 - Math.random() * 40,
+            y: randomY ? Math.random() * vh : -8 - Math.random() * 20,
             r: r,
-            vy: wType === 'rain' ? (260 + Math.random() * 140) : (18 + r * 8 + Math.random() * 12),
-            vx: (Math.random() - 0.5) * 8,
-            swayAmp: wType === 'rain' ? 2 : (8 + Math.random() * 16),
-            swayFreq: 0.65 + Math.random() * 1.1,
+            vy: 15 + r * 13 + Math.random() * 9,
+            vx: (Math.random() - 0.5) * 7,
+            swayAmp: 6 + Math.random() * 12,
+            swayFreq: 0.55 + Math.random() * 0.95,
             phase: Math.random() * Math.PI * 2,
-            rot: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 2.2,
-            crystal: wType === 'snow' && Math.random() < 0.38,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            alpha: wType === 'rain' ? (0.32 + Math.random() * 0.36) : (0.55 + Math.random() * 0.38)
+            alpha: 0.38 + Math.random() * 0.48
           };
         }
-
-        function resetWeatherParticles() {
-          flakes.length = 0;
-          const cnt = getTargetParticleCount();
-          for (let i = 0; i < cnt; i++) flakes.push(makeFlake(true));
-        }
-        window.__resetWeatherParticles = resetWeatherParticles;
-        resetWeatherParticles();
-
-        function drawCrystalFlake(x, y, radius, rot, alpha, isDark) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(rot);
-          ctx.strokeStyle = isDark
-            ? `rgba(235, 248, 255, ${alpha.toFixed(2)})`
-            : `rgba(255, 255, 255, ${Math.min(0.95, alpha + 0.14).toFixed(2)})`;
-          ctx.lineWidth = Math.max(0.9, radius * 0.24);
-          ctx.lineCap = 'round';
-          for (let k = 0; k < 3; k++) {
-            const a = (k * Math.PI) / 3;
-            const dx = Math.cos(a) * radius;
-            const dy = Math.sin(a) * radius;
-            ctx.beginPath();
-            ctx.moveTo(-dx, -dy);
-            ctx.lineTo(dx, dy);
-            ctx.stroke();
-          }
-          ctx.restore();
-        }
-
-        function drawLeaf(x, y, size, rot, phase, color, alpha) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(rot);
-          const flutter = 0.45 + 0.55 * Math.abs(Math.cos(phase));
-          ctx.scale(1, flutter);
-          ctx.globalAlpha = alpha;
-          ctx.fillStyle = color;
-          ctx.beginPath();
-          ctx.moveTo(0, -size);
-          ctx.quadraticCurveTo(size * 0.85, -size * 0.25, 0, size);
-          ctx.quadraticCurveTo(-size * 0.85, -size * 0.25, 0, -size);
-          ctx.fill();
-          ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-          ctx.lineWidth = 0.8;
-          ctx.beginPath();
-          ctx.moveTo(0, -size * 0.7);
-          ctx.lineTo(0, size * 0.85);
-          ctx.stroke();
-          ctx.restore();
+        for (let i = 0; i < FLAKE_COUNT; i++) {
+          flakes.push(makeFlake(true));
         }
 
         // Santa sleigh + 8 little reindeer state
@@ -12398,58 +12660,29 @@
 
           ctx.clearRect(0, 0, vw, vh);
 
-          const wType = state.profile.weatherType || 'snow';
-          const spdMul = state.profile.weatherSpeed === 'slow' ? 0.55 : (state.profile.weatherSpeed === 'fast' ? 1.85 : 1.0);
-          const swayMul = state.profile.weatherStyle === 'calm' ? 0.35 : (state.profile.weatherStyle === 'storm' ? 2.3 : 1.35);
-          const windMap = { none: 0, left: -48, right: 48, strong: 115 };
-          const windVx = windMap[state.profile.weatherWind] || 0;
-
-          const targetCnt = getTargetParticleCount();
-          while (flakes.length < targetCnt) flakes.push(makeFlake(true));
-          if (flakes.length > targetCnt) flakes.length = targetCnt;
-
-          // 1) Draw weather particles (Snow / Rain / Autumn leaves / Green leaves)
+          // 1) Draw lightweight tiny background snowflakes
           for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
-            f.phase += f.swayFreq * dt * swayMul;
-            f.rot += f.rotSpeed * dt * swayMul;
-            f.y += f.vy * dt * spdMul;
-            f.x += (f.vx + windVx + Math.sin(f.phase) * f.swayAmp * swayMul) * dt * spdMul;
+            f.phase += f.swayFreq * dt;
+            f.y += f.vy * dt;
+            f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
 
-            if (f.y > vh + 24) {
+            if (f.y > vh + 10) {
               flakes[i] = makeFlake(false);
               continue;
             }
-            if (f.x < -24) f.x = vw + 18;
-            else if (f.x > vw + 24) f.x = -18;
+            if (f.x < -10) f.x = vw + 8;
+            else if (f.x > vw + 10) f.x = -8;
 
-            if (wType === 'rain') {
-              const slant = (windVx * 0.045);
-              ctx.beginPath();
-              ctx.moveTo(f.x, f.y);
-              ctx.lineTo(f.x + slant, f.y + f.r);
-              ctx.strokeStyle = isDark
-                ? `rgba(147, 197, 253, ${f.alpha.toFixed(2)})`
-                : `rgba(10, 122, 255, ${(f.alpha * 0.72).toFixed(2)})`;
-              ctx.lineWidth = 1.25;
-              ctx.lineCap = 'round';
-              ctx.stroke();
-            } else if (wType === 'autumn' || wType === 'summer') {
-              drawLeaf(f.x, f.y, f.r, f.rot, f.phase, f.color, f.alpha);
-            } else if (f.crystal) {
-              drawCrystalFlake(f.x, f.y, f.r * 1.45, f.rot, f.alpha, isDark);
-            } else {
-              ctx.beginPath();
-              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              ctx.fillStyle = isDark
-                ? `rgba(235, 246, 255, ${f.alpha.toFixed(2)})`
-                : `rgba(255, 255, 255, ${Math.min(0.95, f.alpha + 0.18).toFixed(2)})`;
-              ctx.fill();
-            }
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark
+              ? `rgba(235, 246, 255, ${f.alpha.toFixed(2)})`
+              : `rgba(255, 255, 255, ${Math.min(0.92, f.alpha + 0.16).toFixed(2)})`;
+            ctx.fill();
           }
 
-          // 2) Update & draw flying Santa sleigh with 8 little reindeer (only in snow mode)
-          if (wType === 'snow') {
+          // 2) Update & draw flying Santa sleigh with 8 little reindeer
           if (!santa.active) {
             santa.cooldown -= dt;
             if (santa.cooldown <= 0) {
@@ -12480,7 +12713,6 @@
               santa.active = false;
               santa.cooldown = 42; // Flies across again every ~42 seconds
             }
-          }
           }
 
           // 3) Update & draw magic stardust sparkles
