@@ -136,7 +136,7 @@
       overflow-x: hidden;
       transition: background 0.35s ease, color 0.25s ease;
       position: relative;
-      padding-bottom: calc(var(--nav-h) + 22px + env(safe-area-inset-bottom, 0px) * 0.5);
+      padding-bottom: calc(var(--nav-h) + 86px + env(safe-area-inset-bottom, 0px) * 0.5);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -3750,11 +3750,7 @@
        ======================================================================== */
     .custom-type-wrap {
       margin-top: 12px;
-      display: none;
-    }
-    .custom-type-wrap.open {
       display: block;
-      animation: tabInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .custom-type-input {
       width: 100%;
@@ -3829,51 +3825,27 @@
     .opt-btn.selected .dur-old-price::after {
       background: #fca5a5;
     }
-    .avatar-char-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
     .avatar-char-current-name {
       font-size: 12px;
       font-weight: 700;
       color: var(--accent);
     }
-    .avatar-random-btn {
-      border: 1px solid rgba(10, 122, 255, 0.28);
-      background: rgba(10, 122, 255, 0.10);
-      color: var(--accent);
-      border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 12px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: transform 0.14s ease, background 0.18s ease;
-    }
-    .avatar-random-btn:active {
-      transform: scale(0.95);
-    }
     .avatar-char-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      max-height: 230px;
-      overflow-y: auto;
-      padding: 4px 2px;
-      -webkit-overflow-scrolling: touch;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 2px;
     }
     .avatar-char-btn {
       position: relative;
       aspect-ratio: 1 / 1;
-      border-radius: 14px;
+      border-radius: 16px;
       border: 2px solid transparent;
-      padding: 2px;
-      background: rgba(255, 255, 255, 0.5);
+      padding: 0;
+      background: transparent;
       cursor: pointer;
       overflow: hidden;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.10);
       transition: transform 0.15s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
     [data-theme="dark"] .avatar-char-btn {
@@ -3893,6 +3865,173 @@
       height: 100%;
       display: block;
       border-radius: inherit;
+    }
+    .price-strike,
+    .home-offer-old {
+      position: relative;
+      display: inline-block;
+      text-decoration: none !important;
+      opacity: 0.86;
+      font-weight: 700;
+    }
+    .price-strike::after,
+    .home-offer-old::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 50%;
+      height: 2.5px;
+      background: linear-gradient(90deg, #ef4444, #f97316);
+      border-radius: 999px;
+      transform: translateY(-50%) rotate(-7deg);
+      box-shadow: 0 1px 4px rgba(239, 68, 68, 0.35);
+      pointer-events: none;
+    }
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 0 !important;
+    }
+    .profile-head-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .profile-edit-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(10, 122, 255, 0.10);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.18s ease;
+    }
+    .profile-edit-icon-btn:active {
+      transform: scale(0.92);
+    }
+    .founder-footer {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      opacity: 0.82;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+    .app-bottom-watermark {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--nav-h) + 12px + max(6px, calc(env(safe-area-inset-bottom, 0px) - 16px)));
+      z-index: 2;
+      width: 100%;
+      text-align: center;
+      font-size: clamp(46px, 14vw, 80px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+      margin: 0;
+      color: rgba(15, 23, 42, 0.14);
+    }
+    [data-theme="dark"] .app-bottom-watermark {
+      color: rgba(241, 245, 249, 0.15);
+    }
+    .courses-coming-card {
+      margin-top: 12px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .promo-countdown-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(10, 122, 255, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      box-shadow: 0 10px 26px rgba(10, 122, 255, 0.10);
+    }
+    .promo-countdown-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .promo-countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+    }
+    .promo-countdown-date {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .promo-countdown-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .promo-countdown-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 11px;
+      line-height: 1.4;
+    }
+    .promo-timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+    .promo-timer-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      border-radius: 13px;
+      padding: 7px 4px;
+      text-align: center;
+    }
+    [data-theme="dark"] .promo-timer-box {
+      background: rgba(15, 23, 42, 0.65);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .promo-timer-num {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .promo-timer-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
     .home-offer-banner {
       position: relative;
@@ -4427,6 +4566,7 @@
 
   <!-- Background Tiny Snowfall & Flying Santa with 8 Reindeer -->
   <canvas id="bg-snow-canvas" aria-hidden="true"></canvas>
+  <div class="app-bottom-watermark" id="app-bottom-watermark" aria-hidden="true">AIUZBX</div>
 
   <!-- Sticky Top Liquid Glass Header -->
   <div class="top-header-wrap">
@@ -4559,6 +4699,19 @@
         <div id="courses-root-view">
           <div id="courses-offer-slot"></div>
 
+          <div class="promo-countdown-card" id="courses-countdown-card" style="margin-top:12px;">
+            <div class="promo-countdown-top">
+              <span class="promo-countdown-badge">⏳ 25-DEKABRGACHA • -80%</span>
+              <span class="promo-countdown-date">Chegirma tugashiga</span>
+            </div>
+            <div class="promo-timer-grid">
+              <div class="promo-timer-box"><div class="promo-timer-num" id="cr-cd-days">00</div><div class="promo-timer-lbl">Kun</div></div>
+              <div class="promo-timer-box"><div class="promo-timer-num" id="cr-cd-hours">00</div><div class="promo-timer-lbl">Soat</div></div>
+              <div class="promo-timer-box"><div class="promo-timer-num" id="cr-cd-mins">00</div><div class="promo-timer-lbl">Daqiqa</div></div>
+              <div class="promo-timer-box"><div class="promo-timer-num" id="cr-cd-secs">00</div><div class="promo-timer-lbl">Soniya</div></div>
+            </div>
+          </div>
+
           <div class="tools-folder-list" style="margin-top:12px;">
             <button type="button" class="tools-folder-card" id="open-mini-kurs-folder-btn">
               <span class="tools-folder-left">
@@ -4573,6 +4726,9 @@
               </span>
             </button>
           </div>
+
+          <div class="card glass courses-coming-card">🚀 Yangi kurslarimiz tez orada qo‘shiladi</div>
+
         </div>
 
         <div id="courses-mini-stage" style="display:none;">
@@ -4619,7 +4775,7 @@
                   <h2 class="course-hero-title">AIUZBX<br><span class="course-title-accent">MINI KURS</span></h2>
                 </div>
               </div>
-              <span class="discount-badge">-90%</span>
+              <span class="discount-badge">-80%</span>
             </div>
 
             <!-- 3-Column Stats Pills -->
@@ -4642,7 +4798,7 @@
             <div class="course-price-panel">
               <div class="course-price-top">
                 <span class="course-price-kicker" data-i18n="course_orig_price_label">Asosiy narx</span>
-                <span class="price-strike" id="course-hero-old-price">999 000 so‘m</span>
+                <span class="price-strike" id="course-hero-old-price">499 000 so‘m</span>
               </div>
 
               <div class="course-price-main-row">
@@ -4652,7 +4808,7 @@
                 </div>
               </div>
 
-              <span class="course-lifetime-pill" data-i18n="course_lifetime_badge">∞ Umrbod kirish • Yangiliklar tekin</span>
+              <span class="course-lifetime-pill">⏳ 25-dekabrgacha amal qiladi • Umrbod kirish</span>
             </div>
 
             <!-- Hero CTAs -->
@@ -4688,8 +4844,8 @@
             <div class="step-badge" data-i18n="course_offer_badge">🚀 Maxsus taklif</div>
             <h3 class="card-title" style="font-size:20px;" data-i18n="course_offer_title">O‘z g‘oyalaringizni professional rasm va videolarga aylantiring!</h3>
             <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 6px;">
-              <span class="price-strike" id="course-offer-old-price" style="font-size:16px;">999 000 so‘m</span>
-              <span class="discount-badge">-90%</span>
+              <span class="price-strike" id="course-offer-old-price" style="font-size:16px;">499 000 so‘m</span>
+              <span class="discount-badge">-80%</span>
             </div>
             <div class="course-price-now" id="course-offer-new-price" style="font-size:25px;margin-bottom:4px;">99 000 so‘m</div>
 
@@ -4726,7 +4882,7 @@
         <div id="course-payment-view" aria-hidden="true">
           <div class="pay-top-bar">
             <button type="button" class="tools-back-btn" id="pay-back-btn">← Kursga qaytish</button>
-            <span class="discount-badge">-90%</span>
+            <span class="discount-badge">-80%</span>
           </div>
 
           <div class="card glass" style="padding:16px;">
@@ -4764,7 +4920,7 @@
               <div class="pay-kicker">To‘lov summasi</div>
               <div class="pay-price-row">
                 <span class="pay-price-main">99 000 so‘m</span>
-                <span class="price-strike" style="font-size:13px;">999 000</span>
+                <span class="price-strike" style="font-size:13px;">499 000</span>
               </div>
             </div>
             <button type="button" class="pay-mini-copy-btn" id="pay-copy-amount-btn">Nusxalash</button>
@@ -4843,6 +4999,22 @@
            TAB 2: BUYURTMA (VIDEO ORDER — 100% PRESERVED)
            ==================================================================== -->
       <section class="tab-view" id="view-order" data-tab="2">
+        <!-- Yangi yil aksiyasi sekundomeri (25-dekabrgacha) -->
+        <div class="promo-countdown-card" id="order-countdown-card">
+          <div class="promo-countdown-top">
+            <span class="promo-countdown-badge">🎄 YANGI YIL AKSIYASI • -10%</span>
+            <span class="promo-countdown-date">25-dekabrgacha</span>
+          </div>
+          <div class="promo-countdown-title">Yangi yilga maxsus bayram chegirmasi!</div>
+          <div class="promo-countdown-sub">25-dekabrgacha barcha video buyurtmalariga 10% chegirma amal qiladi.</div>
+          <div class="promo-timer-grid" id="order-ny-timer">
+            <div class="promo-timer-box"><div class="promo-timer-num" id="ny-cd-days">00</div><div class="promo-timer-lbl">Kun</div></div>
+            <div class="promo-timer-box"><div class="promo-timer-num" id="ny-cd-hours">00</div><div class="promo-timer-lbl">Soat</div></div>
+            <div class="promo-timer-box"><div class="promo-timer-num" id="ny-cd-mins">00</div><div class="promo-timer-lbl">Daqiqa</div></div>
+            <div class="promo-timer-box"><div class="promo-timer-num" id="ny-cd-secs">00</div><div class="promo-timer-lbl">Soniya</div></div>
+          </div>
+        </div>
+
         <!-- Step 1: Video Type -->
         <div class="card glass" id="step-type">
           <div class="step-badge" data-i18n="step_1_badge">1-bosqich</div>
@@ -4953,39 +5125,15 @@
            ==================================================================== -->
       <section class="tab-view" id="view-profile" data-tab="4">
         <div id="profile-root-view">
-          <button class="primary-btn" id="profile-edit-btn" type="button" style="margin-bottom:14px;">
-            <span id="profile-edit-icon">🔐</span>
-            <span id="profile-edit-label" data-i18n="auth_title">Kirish / Ro‘yxatdan o‘tish</span>
-          </button>
-
           <div class="card glass">
             <div class="profile-head">
               <div class="profile-avatar" id="profile-avatar">👤</div>
-              <div>
+              <div class="profile-head-info">
                 <h2 class="card-title" id="profile-name" style="margin-bottom:2px;">AIUZBX Mehmon</h2>
                 <div class="card-desc" id="profile-handle" style="margin-bottom:0;">Ro‘yxatdan o‘tilmagan</div>
               </div>
-            </div>
-
-            <div class="profile-meta-list">
-              <div class="profile-meta-row">
-                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_phone">Telefon raqam</span>
-                <span style="font-weight:800;" id="profile-phone-val">—</span>
-              </div>
-              <div class="profile-meta-row">
-                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_lang">Til va valyuta</span>
-                <span style="font-weight:800;" id="profile-lang-val">O‘zbekcha (so‘m)</span>
-              </div>
-              <div class="profile-meta-row">
-                <span style="color:var(--text-secondary);font-weight:600;" data-i18n="profile_theme">Ko‘rinish rejimi</span>
-                <span style="font-weight:800;" id="profile-theme-val">Yorug‘ rejim</span>
-              </div>
-            </div>
-
-            <div style="display:flex;flex-direction:column;gap:9px;">
-              <button class="primary-btn" id="profile-admin-btn" type="button">
-                <span>💬</span>
-                <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
+              <button class="profile-edit-icon-btn" id="profile-edit-btn" type="button" aria-label="Ma’lumotlarni tahrirlash">
+                <span id="profile-edit-icon">✏️</span>
               </button>
             </div>
           </div>
@@ -5052,6 +5200,13 @@
             <h3 class="card-title" data-i18n="profile_faq_title">Profil bo‘yicha savollar</h3>
           </div>
           <div class="faq-list" id="profile-faq-list"></div>
+
+          <button class="primary-btn" id="profile-admin-btn" type="button" style="margin-top:16px;">
+            <span>💬</span>
+            <span data-i18n="contact_admin">Admin bilan bog‘lanish (@aiuzbxadmin)</span>
+          </button>
+
+          <div class="founder-footer">Web ilova asoschisi: Azizjon Abbasov • 2026</div>
         </div>
 
         <!-- Profile Drill-Down Stage (Buyurtmalar tarixi / 5-bosqich detail / Saqlangan promptlar) -->
@@ -5155,10 +5310,10 @@
 
         <div class="reg-price-strip">
           <div>
-            <span class="price-strike" id="reg-old-price" style="font-size:12.5px;display:block;">999 000 so‘m</span>
+            <span class="price-strike" id="reg-old-price" style="font-size:12.5px;display:block;">499 000 so‘m</span>
             <span id="reg-new-price" style="font-size:19px;font-weight:900;color:var(--accent);">99 000 so‘m</span>
           </div>
-          <span class="discount-badge" style="padding:5px 11px;font-size:12px;">-90%</span>
+          <span class="discount-badge" style="padding:5px 11px;font-size:12px;">-80%</span>
         </div>
 
         <form id="course-reg-form" novalidate>
@@ -5297,9 +5452,9 @@
   <div class="modal-overlay" id="order-ny-promo-modal" aria-hidden="true" style="align-items:center;z-index:205;">
     <div class="modal-sheet" style="max-width:420px;text-align:center;">
       <div style="font-size:40px;margin-bottom:8px;">🎄</div>
-      <div class="step-badge" style="margin:0 auto 10px;">YANGI YIL AKSIYASI • -10%</div>
-      <h3 class="card-title" style="font-size:19px;line-height:1.35;">AIUZBX dan yangi yil aksiyasi: narxlarimizga 10 foizdan chegirma!</h3>
-      <p class="card-desc" style="margin-bottom:16px;">Barcha video davomiyliklari narxiga 10% chegirma qo‘llandi. Faqat ovoz qo‘shish narxi o‘zgarishsiz qoladi.</p>
+      <div class="step-badge" style="margin:0 auto 10px;">25-DEKABRGACHA • -10% CHEGIRMA</div>
+      <h3 class="card-title" style="font-size:19px;line-height:1.35;">AIUZBX dan 25-dekabrgacha Yangi yil aksiyasi: barcha narxlarimizga 10% chegirma!</h3>
+      <p class="card-desc" style="margin-bottom:16px;">Bayramona taklifdan 25-dekabrgacha foydalanib qoling.</p>
       <button type="button" class="primary-btn" id="order-ny-promo-ok-btn">
         <span>✨</span>
         <span>Ajoyib</span>
@@ -5347,7 +5502,7 @@
       const APP_SHARE_URL = 'https://aiuzbxminiapp.vercel.app';
       const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwv7GD5Rqtk6hH_5-NTDodWKtK9NKxhMRjYR8UUVxN8Jwhmo2yJr_thgMyf1jfEtA5X/exec';
       const COURSE_PRICE_UZS = 99000;
-      const COURSE_OLD_PRICE_UZS = 999000;
+      const COURSE_OLD_PRICE_UZS = 499000;
       const VOICE_EXTRA_UZS = 50000;
       const DEPOSIT_UZS = 100000;
 
@@ -5520,10 +5675,7 @@
           const AudioCtx = window.AudioContext || window.webkitAudioContext;
           if (!AudioCtx) return;
           if (!uiAudioCtx) uiAudioCtx = new AudioCtx();
-          if (uiAudioCtx.state === 'suspended') {
-            uiAudioCtx.resume().catch(() => {});
-          }
-
+          const scheduleTone = () => {
           const t0 = uiAudioCtx.currentTime;
           if (kind === 'success') {
             [587.33, 880].forEach((freq, idx) => {
@@ -5564,6 +5716,12 @@
             gain.connect(uiAudioCtx.destination);
             osc.start(t0);
             osc.stop(t0 + 0.022);
+          }
+          };
+          if (uiAudioCtx.state === 'suspended') {
+            uiAudioCtx.resume().then(scheduleTone).catch(() => {});
+          } else {
+            scheduleTone();
           }
         } catch (_) {}
       }
@@ -5747,8 +5905,7 @@
               'Ertak qahramonlari bilan video yasash',
               'Mahsulot reklamasi',
               'O‘tmishga qaytish videosi',
-              'O‘zim haqimda video',
-              'Boshqa turdagi video yasatmoqchiman'
+              'O‘zim haqimda video'
             ],
             durations: [
               '15 sekund', '30 sekund', '45 sekund', '1 daqiqa',
@@ -5946,8 +6103,7 @@
               'Видео со сказочными персонажами',
               'Реклама товара / продукта',
               'Видео «Возвращение в прошлое»',
-              'Видео о себе',
-              'Хочу заказать другой тип видео'
+              'Видео о себе'
             ],
             durations: [
               '15 секунд', '30 секунд', '45 секунд', '1 минута',
@@ -6145,8 +6301,7 @@
               'Ертегі кейіпкерлерімен бейне жасау',
               'Тауар / өнім жарнамасы',
               'Өткенге оралу бейнесі',
-              'Өзім туралы бейне',
-              'Басқа түрдегі бейне жасатқым келеді'
+              'Өзім туралы бейне'
             ],
             durations: [
               '15 секунд', '30 секунд', '45 секунд', '1 минут',
@@ -6344,8 +6499,7 @@
               'Видео бо қаҳрамонони афсонавӣ',
               'Рекламаи маҳсулот',
               'Видеои бозгашт ба гузашта',
-              'Видео дар бораи худам',
-              'Намуди дигари видео мехоҳам'
+              'Видео дар бораи худам'
             ],
             durations: [
               '15 сония', '30 сония', '45 сония', '1 дақиқа',
@@ -6543,8 +6697,7 @@
               'Fairytale characters video',
               'Product commercial',
               'Back to the past video',
-              'Video about myself',
-              'Another type of video'
+              'Video about myself'
             ],
             durations: [
               '15 sec', '30 sec', '45 sec', '1 min',
@@ -6742,8 +6895,7 @@
               'Жомок каармандары менен видео жасоо',
               'Продукция жарнамасы',
               'Өткөнгө кайтуу видеосу',
-              'Өзүм жөнүндө видео',
-              'Башка түрдөгү видео жасаткым келет'
+              'Өзүм жөнүндө видео'
             ],
             durations: [
               '15 секунд', '30 секунд', '45 секунд', '1 мүнөт',
@@ -6941,8 +7093,7 @@
               'Erteki gahrymanlary bilen wideo',
               'Haryt mahabaty',
               'Geçmişe dolanmak wideosy',
-              'Özüm hakda wideo',
-              'Başga görnüşli wideo isleýärin'
+              'Özüm hakda wideo'
             ],
             durations: [
               '15 sekunt', '30 sekunt', '45 sekunt', '1 minut',
@@ -7412,7 +7563,7 @@
         }
       });
 
-      const TYPE_EMOJIS = ['💑', '🧚', '🛍️', '⏳', '🌟', '🎬'];
+      const TYPE_EMOJIS = ['💑', '🧚', '🛍️', '⏳', '🌟'];
 
       // Exact durations & UZS prices + minimum allowed deadline index
       // Deadlines: 0=2h, 1=5h, 2=1d, 3=5d, 4=7d, 5=10d, 6=Urgent (ALWAYS unlocked)
@@ -7455,6 +7606,11 @@
           level: 'root',
           selectedOrderId: null,
           snowEnabled: storage.get('aiuzbx_snow_enabled', '1') !== '0',
+          weatherType: storage.get('aiuzbx_weather_type', 'snow'),
+          weatherSpeed: storage.get('aiuzbx_weather_speed', 'medium'),
+          weatherDensity: storage.get('aiuzbx_weather_density', 'medium'),
+          weatherStyle: storage.get('aiuzbx_weather_style', 'wavy'),
+          weatherWind: storage.get('aiuzbx_weather_wind', 'none'),
           soundEnabled: storage.get('aiuzbx_sound_enabled', '1') !== '0',
           hapticEnabled: storage.get('aiuzbx_haptic_enabled', '1') !== '0',
           hapticIntensity: storage.get('aiuzbx_haptic_intensity', 'medium'),
@@ -8507,17 +8663,47 @@
         }
       }
 
+      function startOrderNyCountdown() {
+        const sets = [
+          ['ny-cd-days', 'ny-cd-hours', 'ny-cd-mins', 'ny-cd-secs'],
+          ['cr-cd-days', 'cr-cd-hours', 'cr-cd-mins', 'cr-cd-secs']
+        ];
+        const targetMs = new Date('2026-12-25T23:59:59+05:00').getTime();
+        const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+        const tick = () => {
+          const diff = Math.max(0, targetMs - Date.now());
+          const days = pad(Math.floor(diff / 86400000));
+          const hours = pad(Math.floor((diff % 86400000) / 3600000));
+          const mins = pad(Math.floor((diff % 3600000) / 60000));
+          const secs = pad(Math.floor((diff % 60000) / 1000));
+          sets.forEach(([dId, hId, mId, sId]) => {
+            const dEl = document.getElementById(dId);
+            const hEl = document.getElementById(hId);
+            const mEl = document.getElementById(mId);
+            const sEl = document.getElementById(sId);
+            if (dEl) dEl.textContent = days;
+            if (hEl) hEl.textContent = hours;
+            if (mEl) mEl.textContent = mins;
+            if (sEl) sEl.textContent = secs;
+          });
+        };
+        tick();
+        if (window._nyCdInterval) clearInterval(window._nyCdInterval);
+        window._nyCdInterval = setInterval(tick, 1000);
+      }
+      startOrderNyCountdown();
+
       function renderHomeEnhancements() {
         const coursesOfferSlot = document.getElementById('courses-offer-slot');
         if (coursesOfferSlot) {
           coursesOfferSlot.innerHTML = `
             <div class="home-offer-banner" style="margin-top:0;">
               <div class="home-offer-top">
-                <span class="home-offer-badge">🔥 MAXSUS TAKLIF</span>
-                <span class="home-offer-pct">-90%</span>
+                <span class="home-offer-badge">⏳ 25-DEKABRGACHA</span>
+                <span class="home-offer-pct">-80%</span>
               </div>
               <div class="home-offer-title">AIUZBX Mini Kurs</div>
-              <div class="home-offer-sub">20+ amaliy dars + 5 bonus • Umrbod kirish</div>
+              <div class="home-offer-sub">20+ amaliy dars + 5 bonus • 25-dekabrgacha chegirma</div>
               <div class="home-offer-bottom">
                 <div class="home-offer-prices">
                   <span class="home-offer-old">${formatPrice(COURSE_OLD_PRICE_UZS)}</span>
@@ -8903,6 +9089,10 @@
       if (customTypeInputEl) {
         customTypeInputEl.addEventListener('input', (e) => {
           state.order.customTypeText = e.target.value;
+          if (state.order.customTypeText.trim() && state.order.typeIdx !== 'custom') {
+            state.order.typeIdx = 'custom';
+            renderOrderOptions();
+          }
           clearStepError('step-type');
           updateOrderSummary();
         });
@@ -11251,7 +11441,7 @@
         else if (c.mouth === 'smile' || c.mouth === 'cat') mouth = `<path d="M40 64 Q50 71 60 64" stroke="#0f172a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
         else if (c.mouth === 'stern' || c.mouth === 'grit') mouth = `<line x1="40" y1="67" x2="60" y2="67" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>`;
 
-        return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${c.name}">${bgGrad}${ears}${head}${mask}${hair}${hat}${eyes}${extra}${mouth}</svg>`;
+        return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${c.name}">${bgGrad}<g transform="translate(50 53) scale(0.86) translate(-50 -53)">${ears}${head}${mask}${hair}${hat}${eyes}${extra}${mouth}</g></svg>`;
       }
 
       function applyAvatarGradient() {
@@ -11581,21 +11771,43 @@
                 <h3 class="card-title" style="margin-bottom:12px;">${escapeHtml(t.prof_settings_title || 'Sozlamalar')}</h3>
 
                 <div class="settings-list">
+                  <button type="button" class="setting-row" id="setting-phone-row" style="width:100%;text-align:left;cursor:pointer;">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">📱</span>
+                      <span>
+                        <span class="setting-title" style="display:block;">${escapeHtml(t.profile_phone || 'Telefon raqam')}</span>
+                        <span class="avatar-char-current-name">${escapeHtml(getSavedUserProfile()?.phone || 'Kiritilmagan')}</span>
+                      </span>
+                    </span>
+                    <span class="tools-chevron">›</span>
+                  </button>
+
                   <div class="setting-row">
                     <span class="setting-label-wrap">
-                      <span class="setting-icon">❄️</span>
-                      <span class="setting-title">${escapeHtml(t.prof_set_snow || 'Qor va Qorbobo effekti')}</span>
+                      <span class="setting-icon">🌐</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_lang || 'Til va valyuta')}</span>
                     </span>
-                    <button type="button" class="ios-switch${state.profile.snowEnabled ? ' on' : ''}" id="setting-snow-toggle" role="switch" aria-checked="${state.profile.snowEnabled}" aria-label="Snow effect"></button>
+                    <select id="setting-lang-select" class="setting-lang-select" aria-label="Language">${langOptions}</select>
                   </div>
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
                       <span class="setting-icon">🌙</span>
-                      <span class="setting-title">${escapeHtml(t.prof_set_dark || 'Tungi rejim')}</span>
+                      <span class="setting-title">${escapeHtml(t.prof_set_dark || 'Ko‘rinish rejimi')}</span>
                     </span>
                     <button type="button" class="ios-switch${isDark ? ' on' : ''}" id="setting-theme-toggle" role="switch" aria-checked="${isDark}" aria-label="Dark mode"></button>
                   </div>
+
+                  <button type="button" class="setting-row" id="setting-weather-row" style="width:100%;text-align:left;cursor:pointer;">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">❄️</span>
+                      <span>
+                        <span class="setting-title" style="display:block;">Tabiat effekti</span>
+                        <span class="avatar-char-current-name">${state.profile.snowEnabled ? ({ snow: 'Qor', rain: 'Yomg‘ir', autumn: 'Kuzgi barg', spring: 'Yashil barg' }[state.profile.weatherType] || 'Qor') : 'O‘chirilgan'}</span>
+                      </span>
+                    </span>
+                    <span class="tools-chevron">›</span>
+                  </button>
 
                   <div class="setting-row">
                     <span class="setting-label-wrap">
@@ -11625,41 +11837,20 @@
                     </div>
                   </div>
 
-                  <div class="setting-row">
+                  <button type="button" class="setting-row" id="setting-avatar-row" style="width:100%;text-align:left;cursor:pointer;">
                     <span class="setting-label-wrap">
-                      <span class="setting-icon">🌐</span>
-                      <span class="setting-title">${escapeHtml(t.prof_set_lang || 'Til va valyuta')}</span>
-                    </span>
-                    <select id="setting-lang-select" class="setting-lang-select" aria-label="Language">${langOptions}</select>
-                  </div>
-
-                  <div class="setting-row" style="flex-direction:column;align-items:stretch;">
-                    <div class="avatar-char-toolbar">
-                      <span class="setting-label-wrap">
-                        <span class="setting-icon">🎭</span>
-                        <span>
-                          <span class="setting-title" style="display:block;">Profil rasmi (50 ta multik)</span>
-                          <span class="avatar-char-current-name" id="settings-avatar-char-name">${escapeHtml(CARTOON_AVATARS[state.profile.avatarCharIdx]?.name || 'Grinch')}</span>
-                        </span>
+                      <span class="setting-icon">🎭</span>
+                      <span>
+                        <span class="setting-title" style="display:block;">Profil rasmi</span>
+                        <span class="avatar-char-current-name">${escapeHtml(CARTOON_AVATARS[state.profile.avatarCharIdx]?.name || 'Grinch')}</span>
                       </span>
-                      <button type="button" class="avatar-random-btn" id="avatar-random-char-btn">🎲 Tasodifiy</button>
-                    </div>
-                    <div class="avatar-char-grid" id="avatar-char-grid">
-                      ${CARTOON_AVATARS.map((ch, cIdx) => `
-                        <button type="button" class="avatar-char-btn${cIdx === state.profile.avatarCharIdx ? ' active' : ''}" data-char-idx="${cIdx}" title="${escapeHtml(ch.name)}" aria-label="${escapeHtml(ch.name)}">
-                          ${renderCartoonAvatarSvg(cIdx)}
-                        </button>
-                      `).join('')}
-                    </div>
-                  </div>
-
-                  <div class="setting-row">
-                    <span class="setting-label-wrap">
-                      <span class="setting-icon">🎨</span>
-                      <span class="setting-title">${escapeHtml(t.prof_set_avatar || 'Avatar rangi')}</span>
                     </span>
-                    <div class="avatar-swatches" id="avatar-swatches">${swatchHtml}</div>
-                  </div>
+                    <span style="display:flex;align-items:center;gap:8px;">
+                      <span style="width:32px;height:32px;border-radius:50%;overflow:hidden;display:inline-block;">${renderCartoonAvatarSvg(state.profile.avatarCharIdx)}</span>
+                      <span class="tools-chevron">›</span>
+                    </span>
+                  </button>
+
                 </div>
 
                 <button type="button" class="danger-soft-btn" id="profile-logout-btn">
@@ -11673,12 +11864,21 @@
           document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('root'));
           subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
 
-          document.getElementById('setting-snow-toggle').addEventListener('click', () => {
-            state.profile.snowEnabled = !state.profile.snowEnabled;
-            storage.set('aiuzbx_snow_enabled', state.profile.snowEnabled ? '1' : '0');
-            applySnowVisibility();
-            haptic('selection');
-          });
+          const phoneRowBtn = document.getElementById('setting-phone-row');
+          if (phoneRowBtn) {
+            phoneRowBtn.addEventListener('click', () => {
+              haptic('light');
+              openAuthModal(true);
+            });
+          }
+
+          const weatherRowBtn = document.getElementById('setting-weather-row');
+          if (weatherRowBtn) {
+            weatherRowBtn.addEventListener('click', () => {
+              haptic('selection');
+              goProfileLevel('weather');
+            });
+          }
 
           document.getElementById('setting-theme-toggle').addEventListener('click', () => {
             haptic('selection');
@@ -11700,7 +11900,7 @@
             renderProfileSubStage(false);
           });
 
-          subEl.querySelectorAll('.haptic-seg-btn').forEach((btn) => {
+          subEl.querySelectorAll('#haptic-intensity-seg .haptic-seg-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
               const lvl = btn.getAttribute('data-h-lvl') || 'medium';
               state.profile.hapticIntensity = lvl;
@@ -11719,51 +11919,196 @@
             applyLanguage();
           });
 
-          const charNameEl = document.getElementById('settings-avatar-char-name');
-          const selectAvatarChar = (newCharIdx) => {
-            const safeIdx = Math.max(0, Math.min(CARTOON_AVATARS.length - 1, Number(newCharIdx) || 0));
-            state.profile.avatarCharIdx = safeIdx;
-            storage.set('aiuzbx_avatar_char', String(safeIdx));
-            const avEl = document.getElementById('profile-avatar');
-            if (avEl) avEl.innerHTML = renderCartoonAvatarSvg(safeIdx);
-            if (charNameEl) charNameEl.textContent = CARTOON_AVATARS[safeIdx].name;
-            subEl.querySelectorAll('.avatar-char-btn').forEach((b) => {
-              b.classList.toggle('active', Number(b.getAttribute('data-char-idx')) === safeIdx);
-            });
-            haptic('selection');
-          };
-
-          subEl.querySelectorAll('.avatar-char-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              selectAvatarChar(btn.getAttribute('data-char-idx'));
-            });
-          });
-
-          const rndCharBtn = document.getElementById('avatar-random-char-btn');
-          if (rndCharBtn) {
-            rndCharBtn.addEventListener('click', () => {
-              let nextIdx = Math.floor(Math.random() * CARTOON_AVATARS.length);
-              if (CARTOON_AVATARS.length > 1 && nextIdx === state.profile.avatarCharIdx) {
-                nextIdx = (nextIdx + 1) % CARTOON_AVATARS.length;
-              }
-              selectAvatarChar(nextIdx);
-              const activeBtn = subEl.querySelector(`.avatar-char-btn[data-char-idx="${nextIdx}"]`);
-              if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          const avatarRowBtn = document.getElementById('setting-avatar-row');
+          if (avatarRowBtn) {
+            avatarRowBtn.addEventListener('click', () => {
+              haptic('selection');
+              goProfileLevel('avatar');
             });
           }
-
-          subEl.querySelectorAll('.avatar-swatch').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              state.profile.avatarGradIdx = Number(btn.getAttribute('data-grad-idx')) || 0;
-              storage.set('aiuzbx_avatar_grad', String(state.profile.avatarGradIdx));
-              applyAvatarGradient();
-              haptic('selection');
-            });
-          });
 
           document.getElementById('profile-logout-btn').addEventListener('click', () => {
             haptic('light');
             openLogoutModal();
+          });
+          return;
+        }
+
+        // SUB-VIEW 5: Profil rasmi (Dedicated Avatar Picker)
+        if (level === 'avatar') {
+          subEl.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="prof-sub-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-prof-crumb="root">${escapeHtml(t.nav_profile || 'Profil')}</button>
+                  <span>›</span>
+                  <button type="button" class="crumb-btn" data-prof-crumb="settings">${escapeHtml(t.prof_settings_title || 'Sozlamalar')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">Profil rasmi</span>
+                </div>
+              </div>
+
+              <div class="card glass">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+                  <h3 class="card-title" style="margin-bottom:0;">Profil rasmi</h3>
+                  <span class="avatar-char-current-name" id="avatar-page-current-name">${escapeHtml(CARTOON_AVATARS[state.profile.avatarCharIdx]?.name || 'Grinch')}</span>
+                </div>
+                <div class="avatar-char-grid" id="avatar-char-grid">
+                  ${CARTOON_AVATARS.map((ch, cIdx) => `
+                    <button type="button" class="avatar-char-btn${cIdx === state.profile.avatarCharIdx ? ' active' : ''}" data-char-idx="${cIdx}" title="${escapeHtml(ch.name)}" aria-label="${escapeHtml(ch.name)}">
+                      ${renderCartoonAvatarSvg(cIdx)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('settings'));
+          subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
+          subEl.querySelector('[data-prof-crumb="settings"]').addEventListener('click', () => goProfileLevel('settings'));
+
+          const nameEl = document.getElementById('avatar-page-current-name');
+          subEl.querySelectorAll('.avatar-char-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const safeIdx = Math.max(0, Math.min(CARTOON_AVATARS.length - 1, Number(btn.getAttribute('data-char-idx')) || 0));
+              state.profile.avatarCharIdx = safeIdx;
+              storage.set('aiuzbx_avatar_char', String(safeIdx));
+              const avEl = document.getElementById('profile-avatar');
+              if (avEl) avEl.innerHTML = renderCartoonAvatarSvg(safeIdx);
+              if (nameEl) nameEl.textContent = CARTOON_AVATARS[safeIdx].name;
+              subEl.querySelectorAll('.avatar-char-btn').forEach((b) => {
+                b.classList.toggle('active', Number(b.getAttribute('data-char-idx')) === safeIdx);
+              });
+              haptic('selection');
+            });
+          });
+          return;
+        }
+
+        // SUB-VIEW 6: Tabiat effekti (Weather sub-page)
+        if (level === 'weather') {
+          const wt = state.profile.weatherType;
+          const ws = state.profile.weatherSpeed;
+          const wd = state.profile.weatherDensity;
+          const wst = state.profile.weatherStyle;
+          const ww = state.profile.weatherWind;
+          subEl.innerHTML = `
+            <div class="${animClass}">
+              <div class="tools-nav-bar">
+                <button type="button" class="tools-back-btn" id="prof-sub-back-btn">← ${escapeHtml(t.tools_back_btn || 'Orqaga')}</button>
+                <div class="tools-breadcrumb">
+                  <button type="button" class="crumb-btn" data-prof-crumb="root">${escapeHtml(t.nav_profile || 'Profil')}</button>
+                  <span>›</span>
+                  <button type="button" class="crumb-btn" data-prof-crumb="settings">${escapeHtml(t.prof_settings_title || 'Sozlamalar')}</button>
+                  <span>›</span>
+                  <span class="crumb-active">Tabiat effekti</span>
+                </div>
+              </div>
+
+              <div class="card glass">
+                <div class="settings-list">
+                  <div class="setting-row">
+                    <span class="setting-label-wrap">
+                      <span class="setting-icon">✨</span>
+                      <span class="setting-title">Tabiat effekti</span>
+                    </span>
+                    <button type="button" class="ios-switch${state.profile.snowEnabled ? ' on' : ''}" id="weather-enable-toggle" role="switch" aria-checked="${state.profile.snowEnabled}"></button>
+                  </div>
+
+                  <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+                    <span class="setting-label-wrap" style="margin-bottom:8px;">
+                      <span class="setting-icon">🌦️</span>
+                      <span class="setting-title">Yog‘ish turi</span>
+                    </span>
+                    <div class="haptic-seg${state.profile.snowEnabled ? '' : ' disabled'}" data-w-group="type">
+                      <button type="button" class="haptic-seg-btn${wt === 'snow' ? ' active' : ''}" data-w-val="snow">❄️ Qor</button>
+                      <button type="button" class="haptic-seg-btn${wt === 'rain' ? ' active' : ''}" data-w-val="rain">🌧️ Yomg‘ir</button>
+                      <button type="button" class="haptic-seg-btn${wt === 'autumn' ? ' active' : ''}" data-w-val="autumn">🍂 Kuzgi</button>
+                      <button type="button" class="haptic-seg-btn${wt === 'spring' ? ' active' : ''}" data-w-val="spring">🌿 Yashil</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+                    <span class="setting-label-wrap" style="margin-bottom:8px;">
+                      <span class="setting-icon">⚡</span>
+                      <span class="setting-title">Tezligi</span>
+                    </span>
+                    <div class="haptic-seg${state.profile.snowEnabled ? '' : ' disabled'}" data-w-group="speed">
+                      <button type="button" class="haptic-seg-btn${ws === 'slow' ? ' active' : ''}" data-w-val="slow">Sekin</button>
+                      <button type="button" class="haptic-seg-btn${ws === 'medium' ? ' active' : ''}" data-w-val="medium">O‘rtacha</button>
+                      <button type="button" class="haptic-seg-btn${ws === 'fast' ? ' active' : ''}" data-w-val="fast">Tez</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+                    <span class="setting-label-wrap" style="margin-bottom:8px;">
+                      <span class="setting-icon">📊</span>
+                      <span class="setting-title">Ko‘p / Kamligi</span>
+                    </span>
+                    <div class="haptic-seg${state.profile.snowEnabled ? '' : ' disabled'}" data-w-group="density">
+                      <button type="button" class="haptic-seg-btn${wd === 'low' ? ' active' : ''}" data-w-val="low">Kam</button>
+                      <button type="button" class="haptic-seg-btn${wd === 'medium' ? ' active' : ''}" data-w-val="medium">O‘rtacha</button>
+                      <button type="button" class="haptic-seg-btn${wd === 'high' ? ' active' : ''}" data-w-val="high">Ko‘p</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+                    <span class="setting-label-wrap" style="margin-bottom:8px;">
+                      <span class="setting-icon">🌀</span>
+                      <span class="setting-title">Yog‘ish usuli</span>
+                    </span>
+                    <div class="haptic-seg${state.profile.snowEnabled ? '' : ' disabled'}" data-w-group="style">
+                      <button type="button" class="haptic-seg-btn${wst === 'calm' ? ' active' : ''}" data-w-val="calm">Tinch</button>
+                      <button type="button" class="haptic-seg-btn${wst === 'wavy' ? ' active' : ''}" data-w-val="wavy">To‘lqinli</button>
+                      <button type="button" class="haptic-seg-btn${wst === 'intense' ? ' active' : ''}" data-w-val="intense">Shiddatli</button>
+                    </div>
+                  </div>
+
+                  <div class="setting-row" style="flex-direction:column;align-items:stretch;">
+                    <span class="setting-label-wrap" style="margin-bottom:8px;">
+                      <span class="setting-icon">💨</span>
+                      <span class="setting-title">Shamol</span>
+                    </span>
+                    <div class="haptic-seg${state.profile.snowEnabled ? '' : ' disabled'}" data-w-group="wind">
+                      <button type="button" class="haptic-seg-btn${ww === 'none' ? ' active' : ''}" data-w-val="none">Yo‘q</button>
+                      <button type="button" class="haptic-seg-btn${ww === 'left' ? ' active' : ''}" data-w-val="left">Chapga ↙</button>
+                      <button type="button" class="haptic-seg-btn${ww === 'right' ? ' active' : ''}" data-w-val="right">O‘ngga ↘</button>
+                      <button type="button" class="haptic-seg-btn${ww === 'strong' ? ' active' : ''}" data-w-val="strong">Kuchli</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          document.getElementById('prof-sub-back-btn').addEventListener('click', () => goProfileLevel('settings'));
+          subEl.querySelector('[data-prof-crumb="root"]').addEventListener('click', () => goProfileLevel('root'));
+          subEl.querySelector('[data-prof-crumb="settings"]').addEventListener('click', () => goProfileLevel('settings'));
+
+          document.getElementById('weather-enable-toggle').addEventListener('click', () => {
+            state.profile.snowEnabled = !state.profile.snowEnabled;
+            storage.set('aiuzbx_snow_enabled', state.profile.snowEnabled ? '1' : '0');
+            applySnowVisibility();
+            if (typeof window.rebuildWeatherParticles === 'function') window.rebuildWeatherParticles();
+            haptic('selection');
+            renderProfileSubStage(false);
+          });
+
+          subEl.querySelectorAll('[data-w-group] .haptic-seg-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const grp = btn.closest('[data-w-group]').getAttribute('data-w-group');
+              const val = btn.getAttribute('data-w-val');
+              if (grp === 'type') { state.profile.weatherType = val; storage.set('aiuzbx_weather_type', val); }
+              else if (grp === 'speed') { state.profile.weatherSpeed = val; storage.set('aiuzbx_weather_speed', val); }
+              else if (grp === 'density') { state.profile.weatherDensity = val; storage.set('aiuzbx_weather_density', val); }
+              else if (grp === 'style') { state.profile.weatherStyle = val; storage.set('aiuzbx_weather_style', val); }
+              else if (grp === 'wind') { state.profile.weatherWind = val; storage.set('aiuzbx_weather_wind', val); }
+              if (typeof window.rebuildWeatherParticles === 'function') window.rebuildWeatherParticles();
+              haptic('selection');
+              renderProfileSubStage(false);
+            });
           });
         }
       }
@@ -11890,7 +12235,7 @@
         profAvatarBtn.title = 'Profil rasmini o‘zgartirish';
         profAvatarBtn.addEventListener('click', () => {
           haptic('selection');
-          goProfileLevel('settings');
+          goProfileLevel('avatar');
         });
       }
 
@@ -11915,25 +12260,22 @@
           handleEl.textContent = saved.phone;
           avatarEl.innerHTML = renderCartoonAvatarSvg(state.profile.avatarCharIdx);
           if (phoneValEl) phoneValEl.textContent = saved.phone;
-          if (editBtnEl) editBtnEl.className = 'secondary-btn';
           if (editIconEl) editIconEl.textContent = '✏️';
-          if (editLabelEl) editLabelEl.textContent = t.profile_edit_btn || 'Ma’lumotlarni tahrirlash';
         } else {
           nameEl.textContent = t.guest_name;
           handleEl.textContent = '@aiuzbxadmin';
           avatarEl.innerHTML = renderCartoonAvatarSvg(state.profile.avatarCharIdx);
           if (phoneValEl) phoneValEl.textContent = '—';
-          if (editBtnEl) editBtnEl.className = 'primary-btn';
           if (editIconEl) editIconEl.textContent = '🔐';
-          if (editLabelEl) editLabelEl.textContent = t.auth_title || 'Kirish / Ro‘yxatdan o‘tish';
         }
       }
 
       function updateProfileMeta() {
         const cfg = LANGUAGES[state.lang];
-        document.getElementById('profile-lang-val').textContent = `${cfg.flag} ${cfg.name} (${cfg.currency})`;
-        document.getElementById('profile-theme-val').textContent =
-          state.theme === 'dark' ? cfg.t.theme_dark : cfg.t.theme_light;
+        const langValEl = document.getElementById('profile-lang-val');
+        const themeValEl = document.getElementById('profile-theme-val');
+        if (langValEl) langValEl.textContent = `${cfg.flag} ${cfg.name} (${cfg.currency})`;
+        if (themeValEl) themeValEl.textContent = state.theme === 'dark' ? cfg.t.theme_dark : cfg.t.theme_light;
         initProfile();
         updateProfileCounts();
         renderQuickSettings();
@@ -12032,6 +12374,8 @@
         }
 
         state.activeTab = newIdx;
+        const wmEl = document.getElementById('app-bottom-watermark');
+        if (wmEl) wmEl.style.display = (newIdx === 2 ? 'none' : 'block');
         if (typeof syncHeaderAgentBtnState === 'function') syncHeaderAgentBtnState();
         const goingRight = newIdx > oldIdx;
 
@@ -12046,7 +12390,7 @@
         });
 
         window.scrollTo({ top: 0, behavior: 'auto' });
-        if (!fromScrub) haptic('selection');
+        if (!fromScrub) { haptic('selection'); playUiSound('tap'); }
       }
 
       document.getElementById('hero-order-btn').addEventListener('click', () => switchTab(2));
@@ -12383,26 +12727,45 @@
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
-        // Small, gentle background snowflakes (no shadowBlur -> zero mobile lag)
-        const FLAKE_COUNT = Math.max(26, Math.min(44, Math.floor((vw * vh) / 22000)));
         const flakes = [];
+        function getWeatherConfig() {
+          const densityMul = state.profile.weatherDensity === 'low' ? 0.55 : (state.profile.weatherDensity === 'high' ? 1.85 : 1.0);
+          const speedMul = state.profile.weatherSpeed === 'slow' ? 0.6 : (state.profile.weatherSpeed === 'fast' ? 1.7 : 1.0);
+          const windX = state.profile.weatherWind === 'left' ? -38 : (state.profile.weatherWind === 'right' ? 38 : (state.profile.weatherWind === 'strong' ? 88 : 0));
+          const swayMul = state.profile.weatherStyle === 'calm' ? 0.35 : (state.profile.weatherStyle === 'intense' ? 1.85 : 1.0);
+          return { densityMul, speedMul, windX, swayMul };
+        }
         function makeFlake(randomY) {
-          const r = 0.9 + Math.random() * 1.5;
+          const { speedMul, windX, swayMul } = getWeatherConfig();
+          const wt = state.profile.weatherType || 'snow';
+          const r = wt === 'rain' ? (1.1 + Math.random() * 1.2) : (wt === 'autumn' || wt === 'spring' ? (3.8 + Math.random() * 3.4) : (1.2 + Math.random() * 2.2));
+          const baseVy = wt === 'rain' ? (240 + Math.random() * 140) : (18 + r * 11 + Math.random() * 10);
           return {
             x: Math.random() * vw,
-            y: randomY ? Math.random() * vh : -8 - Math.random() * 20,
+            y: randomY ? Math.random() * vh : -14 - Math.random() * 24,
             r: r,
-            vy: 15 + r * 13 + Math.random() * 9,
-            vx: (Math.random() - 0.5) * 7,
-            swayAmp: 6 + Math.random() * 12,
-            swayFreq: 0.55 + Math.random() * 0.95,
+            vy: baseVy * speedMul,
+            vx: ((Math.random() - 0.5) * 10 + windX) * (wt === 'rain' ? 1.2 : 1.0),
+            swayAmp: (wt === 'rain' ? 2 : (8 + Math.random() * 14)) * swayMul,
+            swayFreq: (0.6 + Math.random() * 1.1) * swayMul,
             phase: Math.random() * Math.PI * 2,
-            alpha: 0.38 + Math.random() * 0.48
+            rot: Math.random() * Math.PI * 2,
+            rotSpeed: (Math.random() - 0.5) * 2.2,
+            hueIdx: Math.floor(Math.random() * 3),
+            alpha: wt === 'rain' ? (0.35 + Math.random() * 0.35) : (0.45 + Math.random() * 0.45)
           };
         }
-        for (let i = 0; i < FLAKE_COUNT; i++) {
-          flakes.push(makeFlake(true));
+        function rebuildWeatherParticles() {
+          const { densityMul } = getWeatherConfig();
+          const baseCount = Math.max(26, Math.min(54, Math.floor((vw * vh) / 18000)));
+          const targetCount = Math.max(12, Math.round(baseCount * densityMul));
+          flakes.length = 0;
+          for (let i = 0; i < targetCount; i++) {
+            flakes.push(makeFlake(true));
+          }
         }
+        window.rebuildWeatherParticles = rebuildWeatherParticles;
+        rebuildWeatherParticles();
 
         // Santa sleigh + 8 little reindeer state
         const SANTA_TOTAL_W = 240; // Sleigh + 8 reindeer span
@@ -12660,26 +13023,51 @@
 
           ctx.clearRect(0, 0, vw, vh);
 
-          // 1) Draw lightweight tiny background snowflakes
+          // 1) Draw weather particles (Snow, Rain, Autumn Leaves, Green Leaves)
+          const wt = state.profile.weatherType || 'snow';
+          const autumnCols = ['rgba(234, 88, 12, ', 'rgba(217, 119, 6, ', 'rgba(220, 38, 38, '];
+          const springCols = ['rgba(34, 197, 94, ', 'rgba(16, 185, 129, ', 'rgba(132, 204, 22, '];
           for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
             f.phase += f.swayFreq * dt;
+            f.rot += f.rotSpeed * dt;
             f.y += f.vy * dt;
             f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
 
-            if (f.y > vh + 10) {
+            if (f.y > vh + 16) {
               flakes[i] = makeFlake(false);
               continue;
             }
-            if (f.x < -10) f.x = vw + 8;
-            else if (f.x > vw + 10) f.x = -8;
+            if (f.x < -16) f.x = vw + 12;
+            else if (f.x > vw + 16) f.x = -12;
 
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = isDark
-              ? `rgba(235, 246, 255, ${f.alpha.toFixed(2)})`
-              : `rgba(255, 255, 255, ${Math.min(0.92, f.alpha + 0.16).toFixed(2)})`;
-            ctx.fill();
+            if (wt === 'rain') {
+              ctx.beginPath();
+              ctx.moveTo(f.x, f.y);
+              ctx.lineTo(f.x + (f.vx * 0.03), f.y + 11 * f.r);
+              ctx.strokeStyle = isDark
+                ? `rgba(147, 197, 253, ${f.alpha.toFixed(2)})`
+                : `rgba(59, 130, 246, ${(f.alpha * 0.85).toFixed(2)})`;
+              ctx.lineWidth = 1.25;
+              ctx.stroke();
+            } else if (wt === 'autumn' || wt === 'spring') {
+              const colBase = wt === 'autumn' ? autumnCols[f.hueIdx] : springCols[f.hueIdx];
+              ctx.save();
+              ctx.translate(f.x, f.y);
+              ctx.rotate(f.rot);
+              ctx.beginPath();
+              ctx.ellipse(0, 0, f.r * 1.15, f.r * 0.62, 0, 0, Math.PI * 2);
+              ctx.fillStyle = `${colBase}${f.alpha.toFixed(2)})`;
+              ctx.fill();
+              ctx.restore();
+            } else {
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+              ctx.fillStyle = isDark
+                ? `rgba(235, 246, 255, ${f.alpha.toFixed(2)})`
+                : `rgba(255, 255, 255, ${Math.min(0.95, f.alpha + 0.18).toFixed(2)})`;
+              ctx.fill();
+            }
           }
 
           // 2) Update & draw flying Santa sleigh with 8 little reindeer
