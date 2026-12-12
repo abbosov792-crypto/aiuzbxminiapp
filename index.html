@@ -410,6 +410,8 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       contain: layout style;
+      overflow-x: hidden;
+      perspective: 1200px;
     }
 
     .tab-view.active {
@@ -699,7 +701,7 @@
     .course-marquee-wrap {
       width: 100%;
       overflow: hidden;
-      margin: 4px 0 12px;
+      margin: 2px 0 8px;
       mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
       -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
     }
@@ -760,13 +762,13 @@
 
     /* Prominent Interactive Uzbek Language Reminder Button */
     .uz-reminder-wrap {
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .uz-reminder-btn {
       width: 100%;
-      border-radius: 18px;
-      padding: 12px 14px;
+      border-radius: 15px;
+      padding: 8px 12px;
       border: 1.2px solid var(--notice-warn-border);
       background: var(--notice-warn-bg);
       backdrop-filter: blur(22px) saturate(185%);
@@ -823,7 +825,7 @@
 
     /* Course Hero Card with Compact 96px 3D Rotating Logo */
     .course-hero-card {
-      padding: 18px 16px;
+      padding: 12px 13px;
       position: relative;
       overflow: hidden;
     }
@@ -832,8 +834,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 10px;
     }
 
     .course-hero-brand {
@@ -845,8 +847,8 @@
 
     .course-logo-stage {
       position: relative;
-      width: 96px;
-      height: 96px;
+      width: 68px;
+      height: 68px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -903,8 +905,8 @@
 
     .course-spinner-3d {
       position: relative;
-      width: 70px;
-      height: 70px;
+      width: 50px;
+      height: 50px;
       transform-style: preserve-3d;
       animation: spinLogo3D 9s linear infinite;
     }
@@ -932,7 +934,7 @@
     }
 
     .course-hero-title {
-      font-size: 21px;
+      font-size: 18px;
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.12;
@@ -969,13 +971,13 @@
     .course-stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+      gap: 6px;
+      margin-bottom: 9px;
     }
 
     .course-stat-pill {
-      border-radius: 16px;
-      padding: 10px 6px;
+      border-radius: 13px;
+      padding: 6px 4px;
       text-align: center;
       background: var(--chip-bg);
       border: 1px solid var(--glass-border);
@@ -989,14 +991,14 @@
     }
 
     .course-stat-num {
-      font-size: 19px;
+      font-size: 16px;
       font-weight: 900;
       line-height: 1.05;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .course-stat-label {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--text-secondary);
       line-height: 1.15;
@@ -1004,19 +1006,19 @@
 
     /* Course Price & Deadline Block */
     .course-price-panel {
-      border-radius: 20px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 10px 12px;
       background: var(--chip-bg);
       border: 1px solid var(--glass-border);
-      margin-bottom: 14px;
+      margin-bottom: 9px;
     }
 
     .course-price-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .course-price-kicker {
@@ -1053,12 +1055,12 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 6px;
     }
 
     .course-price-now {
-      font-size: 22px;
+      font-size: 19px;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: var(--accent);
@@ -1097,10 +1099,10 @@
     .course-lifetime-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
+      gap: 5px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--text-primary);
       background: var(--glass-bg-strong);
@@ -1110,13 +1112,19 @@
     .course-cta-stack {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 6px;
+    }
+    .course-cta-stack .primary-btn,
+    .course-cta-stack .secondary-btn {
+      padding: 10px 14px;
+      min-height: 40px;
+      font-size: 13.5px;
     }
 
     /* Lessons & Bonuses */
     .course-section-head {
       text-align: center;
-      margin: 20px 0 12px;
+      margin: 12px 0 8px;
     }
 
     .course-lessons-list {
@@ -3929,11 +3937,11 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: calc(var(--nav-h) + 12px + max(6px, calc(env(safe-area-inset-bottom, 0px) - 16px)));
+      bottom: calc(var(--nav-h) + 10px + max(6px, calc(env(safe-area-inset-bottom, 0px) - 16px)));
       z-index: 2;
       width: 100%;
       text-align: center;
-      font-size: clamp(46px, 14vw, 80px);
+      font-size: clamp(58px, 18vw, 108px);
       font-weight: 900;
       letter-spacing: 0.06em;
       line-height: 1;
@@ -3941,6 +3949,10 @@
       pointer-events: none;
       margin: 0;
       color: rgba(15, 23, 42, 0.14);
+      transform: translate3d(0, 96px, 0);
+      opacity: 0;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+      will-change: transform, opacity;
     }
     [data-theme="dark"] .app-bottom-watermark {
       color: rgba(241, 245, 249, 0.15);
@@ -4128,9 +4140,6 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 14px;
-      transform-origin: center center;
-      will-change: transform;
-      transition: transform 0.14s ease-out;
     }
     .home-stat-card {
       position: relative;
@@ -4164,14 +4173,7 @@
     .home-stat-card.gold-stat::before {
       background: linear-gradient(90deg, #fbbf24, #f59e0b);
     }
-    .home-stats-row.scroll-boosted .home-stat-card {
-      border-color: rgba(10, 122, 255, 0.58);
-      box-shadow: 0 16px 34px rgba(10, 122, 255, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.75);
-    }
-    .home-stats-row.scroll-boosted .home-stat-card.gold-stat {
-      border-color: rgba(245, 158, 11, 0.65);
-      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.26), inset 0 1.5px 1px rgba(255, 255, 255, 0.75);
-    }
+
     .home-stat-icon {
       font-size: 18px;
       line-height: 1;
@@ -4554,6 +4556,237 @@
       font-weight: 700;
       letter-spacing: 0.01em;
     }
+  
+    /* === GLOBAL FLAGSHIP 3D CINEMATIC SYSTEM (ALL TABS + ANTI-GLITCH) === */
+    #view-home #home-root-view,
+    #view-courses,
+    #view-order,
+    #view-tools,
+    #view-profile {
+      perspective: 1200px;
+    }
+
+    /* Anti-glitch GPU stability for all 3D-capable cards */
+    .tab-view .card.glass,
+    .tab-view .tools-folder-card,
+    .tab-view .promo-countdown-card,
+    .tab-view .home-agent-card,
+    .tab-view .home-reviews-card,
+    .tab-view .lesson-card,
+    .tab-view .bonus-card,
+    .tab-view .home-offer-banner {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+    }
+
+    /* Flagship holographic aura border on each tab's main hero/feature card */
+    #view-home .hero-card,
+    #view-courses .course-hero-card,
+    #view-order .promo-countdown-card,
+    #view-profile #profile-root-view > .card.glass:first-child {
+      position: relative;
+      will-change: transform;
+    }
+
+    #view-home .hero-card::before,
+    #view-courses .course-hero-card::before,
+    #view-order .promo-countdown-card::before,
+    #view-profile #profile-root-view > .card.glass:first-child::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.4px;
+      background: linear-gradient(125deg, rgba(56, 189, 248, 0.62), rgba(10, 122, 255, 0.18), rgba(139, 92, 246, 0.52), rgba(56, 189, 248, 0.62));
+      background-size: 240% 240%;
+      animation: homeAuraBorder 6.5s ease infinite;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.82;
+    }
+
+    #view-home .hero-card::after,
+    #view-courses .course-hero-card::after {
+      content: "";
+      position: absolute;
+      inset: -40% -20%;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.20) 0%, rgba(56, 189, 248, 0.08) 28%, transparent 56%);
+      animation: homeHeroSheen 7.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 1;
+      mix-blend-mode: screen;
+    }
+
+    #view-home .hero-card {
+      transform-style: preserve-3d;
+      animation: homeHeroLevitate3D 7.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    #view-home .hero-top,
+    #view-home .hero-sub,
+    #view-home #hero-order-btn {
+      transform-style: preserve-3d;
+      position: relative;
+      z-index: 3;
+    }
+
+    #view-home .hero-headline {
+      transform: translateZ(16px);
+    }
+
+    #view-home .hero-sub {
+      transform: translateZ(10px);
+    }
+
+    #view-home #hero-order-btn {
+      transform: translateZ(20px);
+      box-shadow: 0 14px 28px rgba(10, 122, 255, 0.34), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    }
+
+    @keyframes homeHeroLevitate3D {
+      0%, 100% {
+        transform: perspective(1000px) rotateX(1.4deg) rotateY(-1.5deg) translateZ(0px);
+      }
+      50% {
+        transform: perspective(1000px) rotateX(-1.5deg) rotateY(1.6deg) translateY(-3px) translateZ(10px);
+      }
+    }
+
+    @keyframes homeAuraBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes homeHeroSheen {
+      0%, 100% { transform: translateX(-14%) translateY(-5%); opacity: 0.68; }
+      50% { transform: translateX(14%) translateY(5%); opacity: 0.95; }
+    }
+
+    #view-home .hero-logo-wrap {
+      position: relative;
+      transform-style: preserve-3d;
+      animation: heroLogoGyro3D 6.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    #view-home .hero-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1.8px solid rgba(56, 189, 248, 0.68);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.36), inset 0 0 10px rgba(10, 122, 255, 0.24);
+      transform: rotateX(66deg) rotateY(14deg);
+      animation: heroOrbitalRing 6.5s linear infinite;
+      pointer-events: none;
+    }
+
+    #view-home .hero-logo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1.4px dashed rgba(139, 92, 246, 0.55);
+      box-shadow: 0 0 14px rgba(139, 92, 246, 0.24);
+      transform: rotateX(70deg) rotateY(-20deg);
+      animation: heroOrbitalRingRev 9.5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes heroLogoGyro3D {
+      0%, 100% {
+        transform: translateZ(26px) translateY(0px) rotateY(-12deg) rotateX(7deg) scale(1);
+        filter: drop-shadow(0 14px 24px rgba(10, 122, 255, 0.34));
+      }
+      50% {
+        transform: translateZ(36px) translateY(-5px) rotateY(14deg) rotateX(-7deg) scale(1.05);
+        filter: drop-shadow(0 20px 30px rgba(56, 189, 248, 0.44));
+      }
+    }
+
+    @keyframes heroOrbitalRing {
+      0% { transform: rotateX(66deg) rotateY(14deg) rotateZ(0deg); }
+      100% { transform: rotateX(66deg) rotateY(14deg) rotateZ(360deg); }
+    }
+
+    @keyframes heroOrbitalRingRev {
+      0% { transform: rotateX(70deg) rotateY(-20deg) rotateZ(360deg); }
+      100% { transform: rotateX(70deg) rotateY(-20deg) rotateZ(0deg); }
+    }
+
+    /* 3D entrance & subtle floating icons across all tabs */
+    #view-home.active .home-stat-card {
+      animation: homeStatFlip3D 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    #view-home.active .home-stat-card:nth-child(1) { animation-delay: 0.04s; }
+    #view-home.active .home-stat-card:nth-child(2) { animation-delay: 0.11s; }
+    #view-home.active .home-stat-card:nth-child(3) { animation-delay: 0.18s; }
+
+    .tab-view.active .tools-folder-icon,
+    #view-home.active .why-icon,
+    #view-home.active .home-agent-logo-wrap {
+      animation: homeIconFloat3D 4.8s ease-in-out infinite;
+    }
+    #view-home.active .why-item:nth-child(2) .why-icon { animation-delay: 0.6s; }
+    #view-home.active .why-item:nth-child(3) .why-icon { animation-delay: 1.2s; }
+    #view-home.active .why-item:nth-child(4) .why-icon { animation-delay: 1.8s; }
+
+    @keyframes homeStatFlip3D {
+      0% {
+        opacity: 0;
+        transform: perspective(900px) translateY(20px) rotateX(18deg) scale(0.94);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+
+    @keyframes homeIconFloat3D {
+      0%, 100% { transform: translateY(0) rotateY(0deg); }
+      50% { transform: translateY(-2.5px) rotateY(10deg); }
+    }
+
+    .tab-view .tools-folder-card:active,
+    .tab-view .home-agent-card:active,
+    .tab-view .lesson-card:active,
+    .tab-view .bonus-card:active {
+      transform: perspective(900px) scale(0.975) rotateX(3deg) !important;
+    }
+
+    /* Freeze 3D transforms during tilt or form editing to prevent mobile input/cursor glitches */
+    .tab-view .is-tilting-3d {
+      animation: none !important;
+    }
+
+    .tab-view .is-editing-3d {
+      animation: none !important;
+      transform: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #view-home .hero-card,
+      #view-home .hero-card::before,
+      #view-home .hero-card::after,
+      #view-courses .course-hero-card::before,
+      #view-courses .course-hero-card::after,
+      #view-order .promo-countdown-card::before,
+      #view-profile #profile-root-view > .card.glass:first-child::before,
+      #view-home .hero-logo-wrap,
+      #view-home .hero-logo-wrap::before,
+      #view-home .hero-logo-wrap::after,
+      #view-home .home-stat-card,
+      .tab-view .tools-folder-icon,
+      #view-home .home-agent-logo-wrap,
+      #view-home .why-icon {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4718,7 +4951,7 @@
                 <span class="tools-folder-icon accent">🎓</span>
                 <span>
                   <div class="tools-folder-title">AIUZBX mini kurs</div>
-                  <div class="tools-folder-sub">20+ amaliy dars + 5 bonus • Umrbod kirish</div>
+                  <div class="tools-folder-sub">18 amaliy dars + 3 bonus • Umrbod kirish</div>
                 </span>
               </span>
               <span class="tools-folder-right">
@@ -4781,11 +5014,11 @@
             <!-- 3-Column Stats Pills -->
             <div class="course-stats-grid">
               <div class="course-stat-pill highlight">
-                <div class="course-stat-num" style="color:var(--accent);">20+</div>
+                <div class="course-stat-num" style="color:var(--accent);">18</div>
                 <div class="course-stat-label" data-i18n="course_stat_lessons">Amaliy darslar</div>
               </div>
               <div class="course-stat-pill">
-                <div class="course-stat-num" style="color:#8b5cf6;">5+</div>
+                <div class="course-stat-num" style="color:#8b5cf6;">3</div>
                 <div class="course-stat-label" data-i18n="course_stat_bonus">Bonus dars</div>
               </div>
               <div class="course-stat-pill">
@@ -4826,7 +5059,7 @@
 
           <!-- 4) 20 Practical Lessons Section -->
           <div class="course-section-head">
-            <div class="step-badge" data-i18n="course_lessons_badge">🎓 20+ Amaliy darslar</div>
+            <div class="step-badge" data-i18n="course_lessons_badge">🎓 18 Amaliy darslar</div>
             <h3 class="card-title" data-i18n="course_lessons_title">Kurs darslari ro‘yxati</h3>
             <p class="card-desc" style="margin-bottom:0;" data-i18n="course_lessons_sub">Har bir dars qisqa, tushunarli va to‘liq amaliyotga asoslangan — 0 dan natijagacha.</p>
           </div>
@@ -4835,7 +5068,7 @@
           <!-- 5) +5 Bonus Lessons Section -->
           <div class="course-section-head">
             <div class="step-badge" data-i18n="course_bonus_badge">🎁 Qo‘shimcha sovg‘a</div>
-            <h3 class="card-title" data-i18n="course_bonus_title">+5 ta Bonus dars (mutlaqo bepul)</h3>
+            <h3 class="card-title" data-i18n="course_bonus_title">+3 ta Bonus dars (mutlaqo bepul)</h3>
           </div>
           <div class="bonus-list" id="course-bonus-list"></div>
 
@@ -5766,8 +5999,8 @@
             why_4_d: 'Har bir detalni @aiuzbxadmin bilan shaxsan kelishasiz va natija aynan siz kutgandek chiqadi.',
 
             // Course Tab (UZ)
-            cap_lessons: '20+ amaliy darslar',
-            cap_bonus: '5+ bonus dars',
+            cap_lessons: '18 amaliy darslar',
+            cap_bonus: '3 bonus dars',
             cap_lifetime: 'Umrbod kirish',
             cap_updates: 'Yangiliklar tekin',
             cap_brand: 'AIUZBX — KURS',
@@ -5784,12 +6017,12 @@
             course_lifetime_badge: '∞ Umrbod kirish • Yangiliklar tekin',
             course_buy_btn: 'Kursni sotib olish',
             course_admin_btn: '@aiuzbxadmin bilan bog‘lanish',
-            course_lessons_badge: '🎓 20+ Amaliy darslar',
+            course_lessons_badge: '🎓 18 Amaliy darslar',
             course_lessons_title: 'Kurs darslari ro‘yxati',
             course_lessons_sub: 'Har bir dars qisqa, tushunarli va to‘liq amaliyotga asoslangan — 0 dan natijagacha.',
             course_lesson_prefix: '{n}-dars:',
             course_bonus_badge: '🎁 Qo‘shimcha sovg‘a',
-            course_bonus_title: '+5 ta Bonus dars (mutlaqo bepul)',
+            course_bonus_title: '+3 ta Bonus dars (mutlaqo bepul)',
             course_offer_badge: '🚀 Maxsus taklif',
             course_offer_title: 'O‘z g‘oyalaringizni professional rasm va videolarga aylantiring!',
             course_faq_badge: '❓ Savollar',
@@ -5839,13 +6072,9 @@
               'Avtomatik subtitrlar va zamonaviy o‘tishlar (Transitions)',
               'Eski va sifatsiz suratlarni AI bilan tiklash (Upscale)',
               'Reklama roligi: g‘oyadan tayyor mahsulotgacha',
-              'Instagram sahifani qadoqlash va kontent tizimi',
-              'Telegram kanal yurgizish va auditoriya yig‘ish',
               'AI ko‘nikmalari orqali birinchi daromadga chiqish'
             ],
             course_bonuses: [
-              { title: 'Tayyor Promptlar to‘plami', desc: 'Sinovdan o‘tgan eng kuchli rasm va video prompt shablonlari.' },
-              { title: 'Salbiy (Negative) promptlar', desc: 'Xatolarni yo‘qotish va sifatni 2 barobar oshirish sirlari.' },
               { title: 'Bepul AI servislar ro‘yxati', desc: 'Pul sarflamasdan ishlash mumkin bo‘lgan eng zo‘r vositalar.' },
               { title: 'Mijoz topish va narx belgilash', desc: 'Xizmatingizni bizneslarga qanday sotish bo‘yicha qo‘llanma.' },
               { title: 'Yopiq hamjamiyat va yangilanishlar', desc: 'Kursga qo‘shiladigan barcha yangi darslar siz uchun bepul.' }
@@ -5964,8 +6193,8 @@
             why_4_d: 'Обсуждаете каждую деталь напрямую с @aiuzbxadmin для идеального результата.',
 
             // Course Tab (RU)
-            cap_lessons: '20+ практических уроков',
-            cap_bonus: '5+ бонусных уроков',
+            cap_lessons: '18 практических уроков',
+            cap_bonus: '3 бонусных урока',
             cap_lifetime: 'Пожизненный доступ',
             cap_updates: 'Обновления бесплатно',
             cap_brand: 'AIUZBX — КУРС',
@@ -5982,12 +6211,12 @@
             course_lifetime_badge: '∞ Пожизненный доступ • Обновления бесплатно',
             course_buy_btn: 'Купить курс',
             course_admin_btn: 'Связаться с @aiuzbxadmin',
-            course_lessons_badge: '🎓 20+ Практических уроков',
+            course_lessons_badge: '🎓 18 Практических уроков',
             course_lessons_title: 'Программа курса',
             course_lessons_sub: 'Каждый урок короткий, понятный и основан на практике — от нуля до результата.',
             course_lesson_prefix: 'Урок {n}:',
             course_bonus_badge: '🎁 Дополнительный подарок',
-            course_bonus_title: '+5 Бонусных уроков (абсолютно бесплатно)',
+            course_bonus_title: '+3 Бонусных урока (абсолютно бесплатно)',
             course_offer_badge: '🚀 Специальное предложение',
             course_offer_title: 'Превратите свои идеи в профессиональные фото и видео!',
             course_faq_badge: '❓ Вопросы',
@@ -6037,13 +6266,9 @@
               'Автоматические субтитры и современные переходы (Transitions)',
               'Восстановление старых и нечётких фото с ИИ (Upscale)',
               'Рекламный ролик: от идеи до готового продукта',
-              'Упаковка Instagram-страницы и контент-система',
-              'Ведение Telegram-канала и набор аудитории',
               'Выход на первый доход с помощью AI-навыков'
             ],
             course_bonuses: [
-              { title: 'Сборник готовых промптов', desc: 'Проверенные самые сильные шаблоны промптов для фото и видео.' },
-              { title: 'Негативные (Negative) промпты', desc: 'Секреты устранения ошибок и повышения качества в 2 раза.' },
               { title: 'Список бесплатных AI-сервисов', desc: 'Лучшие инструменты, с которыми можно работать без вложений.' },
               { title: 'Поиск клиентов и ценообразование', desc: 'Руководство по продаже ваших услуг бизнесу.' },
               { title: 'Закрытое сообщество и обновления', desc: 'Все новые уроки, добавляемые в курс, для вас бесплатны.' }
@@ -6162,8 +6387,8 @@
             why_4_d: 'Әрбір детальді @aiuzbxadmin-мен тікелей келісіп, мінсіз нәтиже аласыз.',
 
             // Course Tab (KK)
-            cap_lessons: '20+ практикалық сабақ',
-            cap_bonus: '5+ бонус сабақ',
+            cap_lessons: '18 практикалық сабақ',
+            cap_bonus: '3 бонус сабақ',
             cap_lifetime: 'Өмір бойы қолжетімді',
             cap_updates: 'Жаңартулар тегін',
             cap_brand: 'AIUZBX — КУРС',
@@ -6180,12 +6405,12 @@
             course_lifetime_badge: '∞ Өмір бойы қолжетімді • Жаңартулар тегін',
             course_buy_btn: 'Курсты сатып алу',
             course_admin_btn: '@aiuzbxadmin-мен байланысу',
-            course_lessons_badge: '🎓 20+ Практикалық сабақ',
+            course_lessons_badge: '🎓 18 Практикалық сабақ',
             course_lessons_title: 'Курс сабақтарының тізімі',
             course_lessons_sub: 'Әр сабақ қысқа, түсінікті және толық практикаға негізделген — 0-ден нәтижеге дейін.',
             course_lesson_prefix: '{n}-сабақ:',
             course_bonus_badge: '🎁 Қосымша сыйлық',
-            course_bonus_title: '+5 Бонус сабақ (толығымен тегін)',
+            course_bonus_title: '+3 Бонус сабақ (толығымен тегін)',
             course_offer_badge: '🚀 Арнайы ұсыныс',
             course_offer_title: 'Идеяларыңызды кәсіби сурет пен бейнелерге айналдырыңыз!',
             course_faq_badge: '❓ Сұрақтар',
@@ -6235,13 +6460,9 @@
               'Автоматты субтитрлер және заманауи ауысулар (Transitions)',
               'Ескі және сапасыз суреттерді AI-мен қалпына келтіру (Upscale)',
               'Жарнамалық ролик: идеядан дайын өнімге дейін',
-              'Instagram парақшасын қаптау және контент жүйесі',
-              'Telegram арнасын жүргізу және аудитория жинау',
               'AI дағдылары арқылы алғашқы табысқа шығу'
             ],
             course_bonuses: [
-              { title: 'Дайын промпттар жинағы', desc: 'Сынақтан өткен ең мықты сурет пен бейне промпт үлгілері.' },
-              { title: 'Теріс (Negative) промпттар', desc: 'Қателерді жою және сапаны 2 есе арттыру құпиялары.' },
               { title: 'Тегін AI сервистер тізімі', desc: 'Ақша жұмсамай жұмыс істеуге болатын ең үздік құралдар.' },
               { title: 'Клиент табу және баға белгілеу', desc: 'Қызметіңізді бизнеске сату бойынша нұсқаулық.' },
               { title: 'Жабық қауымдастық және жаңартулар', desc: 'Курсқа қосылатын барлық жаңа сабақтар сізге тегін.' }
@@ -6360,8 +6581,8 @@
             why_4_d: 'Ҳар як ҷузъиётро бевосита бо @aiuzbxadmin мувофиқа мекунед.',
 
             // Course Tab (TG)
-            cap_lessons: '20+ дарси амалӣ',
-            cap_bonus: '5+ дарси бонусӣ',
+            cap_lessons: '18 дарси амалӣ',
+            cap_bonus: '3 дарси бонусӣ',
             cap_lifetime: 'Дастрасии якумра',
             cap_updates: 'Навсозиҳо ройгон',
             cap_brand: 'AIUZBX — КУРС',
@@ -6378,12 +6599,12 @@
             course_lifetime_badge: '∞ Дастрасии якумра • Навсозиҳо ройгон',
             course_buy_btn: 'Харидани курс',
             course_admin_btn: 'Тамос бо @aiuzbxadmin',
-            course_lessons_badge: '🎓 20+ Дарси амалӣ',
+            course_lessons_badge: '🎓 18 Дарси амалӣ',
             course_lessons_title: 'Рӯйхати дарсҳои курс',
             course_lessons_sub: 'Ҳар як дарс кӯтоҳ, фаҳмо ва пурра ба амалия асос ёфтааст — аз сифр то натиҷа.',
             course_lesson_prefix: 'Дарси {n}:',
             course_bonus_badge: '🎁 Тӯҳфаи иловагӣ',
-            course_bonus_title: '+5 Дарси бонусӣ (комилан ройгон)',
+            course_bonus_title: '+3 Дарси бонусӣ (комилан ройгон)',
             course_offer_badge: '🚀 Пешниҳоди махсус',
             course_offer_title: 'Ғояҳои худро ба расм ва видеоҳои касбӣ табдил диҳед!',
             course_faq_badge: '❓ Саволҳо',
@@ -6433,13 +6654,9 @@
               'Субтитрҳои худкор ва гузаришҳои муосир (Transitions)',
               'Барқарор кардани аксҳои кӯҳна ва пастсифат бо AI (Upscale)',
               'Ролики рекламавӣ: аз ғоя то маҳсулоти тайёр',
-              'Ороиши саҳифаи Instagram ва низоми контент',
-              'Пешбурди канали Telegram ва ҷамъоварии аудитория',
               'Расидан ба аввалин даромад тавассути малакаҳои AI'
             ],
             course_bonuses: [
-              { title: 'Маҷмӯаи промптҳои тайёр', desc: 'Беҳтарин қолабҳои санҷидашудаи промпт барои расм ва видео.' },
-              { title: 'Промптҳои манфӣ (Negative)', desc: 'Сиррҳои бартараф кардани хатоҳо ва 2 баробар зиёд кардани сифат.' },
               { title: 'Рӯйхати хизматҳои ройгони AI', desc: 'Беҳтарин абзорҳое, ки бе харҷи пул кор кардан мумкин аст.' },
               { title: 'Ёфтани муштарӣ ва нархгузорӣ', desc: 'Роҳнамо барои фурӯши хизматрасонии худ ба тиҷоратҳо.' },
               { title: 'Ҷамъияти пӯшида ва навсозиҳо', desc: 'Ҳамаи дарсҳои нави ба курс иловашаванда барои шумо ройгон аст.' }
@@ -6558,8 +6775,8 @@
             why_4_d: 'Coordinate every detail directly with @aiuzbxadmin so the final video matches your vision.',
 
             // Course Tab (EN)
-            cap_lessons: '20+ practical lessons',
-            cap_bonus: '5+ bonus lessons',
+            cap_lessons: '18 practical lessons',
+            cap_bonus: '3 bonus lessons',
             cap_lifetime: 'Lifetime access',
             cap_updates: 'Free updates',
             cap_brand: 'AIUZBX — COURSE',
@@ -6576,12 +6793,12 @@
             course_lifetime_badge: '∞ Lifetime access • Free updates',
             course_buy_btn: 'Buy Course',
             course_admin_btn: 'Contact @aiuzbxadmin',
-            course_lessons_badge: '🎓 20+ Practical Lessons',
+            course_lessons_badge: '🎓 18 Practical Lessons',
             course_lessons_title: 'Course Curriculum',
             course_lessons_sub: 'Every lesson is concise, clear, and 100% hands-on — from zero to real results.',
             course_lesson_prefix: 'Lesson {n}:',
             course_bonus_badge: '🎁 Extra Gift',
-            course_bonus_title: '+5 Bonus Lessons (100% Free)',
+            course_bonus_title: '+3 Bonus Lessons (100% Free)',
             course_offer_badge: '🚀 Special Offer',
             course_offer_title: 'Turn your ideas into professional images & cinematic videos!',
             course_faq_badge: '❓ FAQ',
@@ -6631,13 +6848,9 @@
               'Auto captions & modern transitions',
               'Restoring old & low-res photos with AI (Upscale)',
               'Commercial video: from idea to finished ad',
-              'Packaging your Instagram page & content system',
-              'Growing a Telegram channel & building an audience',
               'Earning your first income with AI skills'
             ],
             course_bonuses: [
-              { title: 'Ready-Made Prompt Pack', desc: 'Battle-tested, high-converting image and video prompt templates.' },
-              { title: 'Negative Prompts Guide', desc: 'Secrets to eliminating artifacts and doubling visual quality.' },
               { title: 'Free AI Tools Directory', desc: 'Top AI platforms you can use without spending a dime.' },
               { title: 'Finding Clients & Pricing', desc: 'A practical guide to selling your AI services to businesses.' },
               { title: 'Private Community & Updates', desc: 'Every new lesson added to the course is free for you forever.' }
@@ -6756,8 +6969,8 @@
             why_4_d: 'Ар бир деталды @aiuzbxadmin менен түз макулдашасыз.',
 
             // Course Tab (KY)
-            cap_lessons: '20+ практикалык сабак',
-            cap_bonus: '5+ бонус сабак',
+            cap_lessons: '18 практикалык сабак',
+            cap_bonus: '3 бонус сабак',
             cap_lifetime: 'Өмүр бою жеткиликтүү',
             cap_updates: 'Жаңылануулар акысыз',
             cap_brand: 'AIUZBX — КУРС',
@@ -6774,12 +6987,12 @@
             course_lifetime_badge: '∞ Өмүр бою жеткиликтүү • Жаңылануулар акысыз',
             course_buy_btn: 'Курсту сатып алуу',
             course_admin_btn: '@aiuzbxadmin менен байланышуу',
-            course_lessons_badge: '🎓 20+ Практикалык сабак',
+            course_lessons_badge: '🎓 18 Практикалык сабак',
             course_lessons_title: 'Курс сабактарынын тизмеси',
             course_lessons_sub: 'Ар бир сабак кыска, түшүнүктүү жана толук практикага негизделген — 0дөн жыйынтыкка чейин.',
             course_lesson_prefix: '{n}-сабак:',
             course_bonus_badge: '🎁 Кошумча белек',
-            course_bonus_title: '+5 Бонус сабак (толугу менен акысыз)',
+            course_bonus_title: '+3 Бонус сабак (толугу менен акысыз)',
             course_offer_badge: '🚀 Атайын сунуш',
             course_offer_title: 'Идеяларыңызды кесипкөй сүрөт жана видеолорго айландырыңыз!',
             course_faq_badge: '❓ Суроолор',
@@ -6829,13 +7042,9 @@
               'Автоматтык субтитрлер жана заманбап өтүүлөр (Transitions)',
               'Эски жана сапатсыз сүрөттөрдү AI менен калыбына келтирүү (Upscale)',
               'Жарнамалык ролик: идеядан даяр продукцияга чейин',
-              'Instagram баракчасын таңгактоо жана контент системасы',
-              'Telegram канал жүргүзүү жана аудитория чогултуу',
               'AI көндүмдөрү аркылуу биринчи кирешеге чыгуу'
             ],
             course_bonuses: [
-              { title: 'Даяр промпттар топтому', desc: 'Сыноодон өткөн эң күчтүү сүрөт жана видео промпт үлгүлөрү.' },
-              { title: 'Терс (Negative) промпттар', desc: 'Каталарды жоюу жана сапатты 2 эсе жогорулатуу сырлары.' },
               { title: 'Акысыз AI сервистер тизмеси', desc: 'Акча коротпой иштөөгө боло турган эң мыкты куралдар.' },
               { title: 'Кардар табуу жана баа коюу', desc: 'Кызматыңызды бизнестерге сатуу боюнча колдонмо.' },
               { title: 'Жабык коомчулук жана жаңылануулар', desc: 'Курска кошулуучу бардык жаңы сабактар сиз үчүн акысыз.' }
@@ -6954,8 +7163,8 @@
             why_4_d: 'Her bir jikme-jikligi @aiuzbxadmin bilen şahsy ylalaşýarsyňyz.',
 
             // Course Tab (TK)
-            cap_lessons: '20+ amaly sapak',
-            cap_bonus: '5+ bonus sapak',
+            cap_lessons: '18 amaly sapak',
+            cap_bonus: '3 bonus sapak',
             cap_lifetime: 'Ömürlik giriş',
             cap_updates: 'Täzelikler mugt',
             cap_brand: 'AIUZBX — KURS',
@@ -6972,12 +7181,12 @@
             course_lifetime_badge: '∞ Ömürlik giriş • Täzelikler mugt',
             course_buy_btn: 'Kursy satyn almak',
             course_admin_btn: '@aiuzbxadmin bilen habarlaşmak',
-            course_lessons_badge: '🎓 20+ Amaly sapaklar',
+            course_lessons_badge: '🎓 18 Amaly sapaklar',
             course_lessons_title: 'Kurs sapaklarynyň sanawy',
             course_lessons_sub: 'Her bir sapak gysga, düşnükli we doly amalyýete esaslanandyr — 0-dan netijä çenli.',
             course_lesson_prefix: '{n}-nji sapak:',
             course_bonus_badge: '🎁 Goşmaça sowgat',
-            course_bonus_title: '+5 Bonus sapak (doly mugt)',
+            course_bonus_title: '+3 Bonus sapak (doly mugt)',
             course_offer_badge: '🚀 Ýörite teklip',
             course_offer_title: 'Pikirleriňizi hünärmen surat we wideolara öwrüň!',
             course_faq_badge: '❓ Soraglar',
@@ -7027,13 +7236,9 @@
               'Awtomatik subtitrler we döwrebap geçişler (Transitions)',
               'Köne we pes hilli suratlary AI bilen dikeltmek (Upscale)',
               'Mahabat roligi: pikirden taýýar önüme çenli',
-              'Instagram sahypasyny bezemek we kontent ulgamy',
-              'Telegram kanalyny ýöretmek we auditoriýa ýygnamak',
               'AI başarnyklary arkaly ilkinji girdejige çykmak'
             ],
             course_bonuses: [
-              { title: 'Taýýar promptlar ýygyndysy', desc: 'Synagdan geçen iň güýçli surat we wideo prompt şablonlary.' },
-              { title: 'Otrisatel (Negative) promptlar', desc: 'Ýalňyşlyklary aýyrmak we hili 2 esse ýokarlandyrmak syrlary.' },
               { title: 'Mugt AI hyzmatlarynyň sanawy', desc: 'Pul harçlamazdan işläp boljak iň gowy gurallar.' },
               { title: 'Müşderi tapmak we baha kesgitlemek', desc: 'Hyzmatyňyzy bizneslere satmak boýunça gollanma.' },
               { title: 'Ýapyk jemgyýet we täzelikler', desc: 'Kursa goşulýan ähli täze sapaklar siziň üçin mugt.' }
@@ -8703,7 +8908,7 @@
                 <span class="home-offer-pct">-80%</span>
               </div>
               <div class="home-offer-title">AIUZBX Mini Kurs</div>
-              <div class="home-offer-sub">20+ amaliy dars + 5 bonus • 25-dekabrgacha chegirma</div>
+              <div class="home-offer-sub">18 amaliy dars + 3 bonus • 25-dekabrgacha chegirma</div>
               <div class="home-offer-bottom">
                 <div class="home-offer-prices">
                   <span class="home-offer-old">${formatPrice(COURSE_OLD_PRICE_UZS)}</span>
@@ -8804,25 +9009,7 @@
             requestAnimationFrame(stepCount);
           }
 
-          if (!window.__homeStatsScrollBound) {
-            window.__homeStatsScrollBound = true;
-            let statsTicking = false;
-            window.addEventListener('scroll', () => {
-              if (statsTicking) return;
-              statsTicking = true;
-              requestAnimationFrame(() => {
-                statsTicking = false;
-                const row = document.getElementById('home-stats-row');
-                if (!row || state.activeTab !== 0 || state.home.level !== 'root') return;
-                const y = Math.max(0, window.scrollY || 0);
-                // Smoothly scales up from 1.00 to 1.07 as user scrolls down
-                const progress = Math.min(1, y / 220);
-                const scale = 1 + progress * 0.07;
-                row.style.transform = `scale(${scale.toFixed(3)})`;
-                row.classList.toggle('scroll-boosted', progress > 0.15);
-              });
-            }, { passive: true });
-          }
+
         }
       }
 
@@ -9617,6 +9804,8 @@
           renderHomeAgentStage(true);
           syncHeaderAgentBtnState();
           window.scrollTo({ top: 0, behavior: 'auto' });
+        if (typeof updateWatermarkScroll === 'function') requestAnimationFrame(updateWatermarkScroll);
+        if (typeof window.__syncGlobal3D === 'function') requestAnimationFrame(window.__syncGlobal3D);
         }, 1650);
 
         // Gently fade out overlay
@@ -9838,7 +10027,7 @@
             '4. Montaj va rang berishni unutish — xom AI kadrni CapCut’da ozgina ranglasangiz, sifat ikki barobar oshadi.',
             '5. Tizimsiz o‘rganish — har kuni har xil narsani sinab ko‘rgandan ko‘ra, tayyor ketma-ket darslar bilan yurish tezroq natija beradi.'
           ],
-          example: 'Barcha 20+ amaliy darslar, tayyor sirli vositalar va daromadga chiqish yo‘llari AIUZBX Mini Kursda batafsil ko‘rsatilgan!'
+          example: 'Barcha 18 amaliy darslar, tayyor sirli vositalar va daromadga chiqish yo‘llari AIUZBX Mini Kursda batafsil ko‘rsatilgan!'
         }
       ];
 
@@ -10985,7 +11174,7 @@
               </div>
 
               <button type="button" class="primary-btn foy-go-course-btn">
-                <span>🎓 To‘liq 20+ dars — AIUZBX Mini Kurs</span>
+                <span>🎓 To‘liq 18 dars — AIUZBX Mini Kurs</span>
                 <span>→</span>
               </button>
             </div>
@@ -12374,8 +12563,7 @@
         }
 
         state.activeTab = newIdx;
-        const wmEl = document.getElementById('app-bottom-watermark');
-        if (wmEl) wmEl.style.display = (newIdx === 2 ? 'none' : 'block');
+        if (typeof updateWatermarkScroll === 'function') updateWatermarkScroll();
         if (typeof syncHeaderAgentBtnState === 'function') syncHeaderAgentBtnState();
         const goingRight = newIdx > oldIdx;
 
@@ -13125,6 +13313,188 @@
 
         requestAnimationFrame(animate);
       })();
+
+      // === Scroll-linked AIUZBX Watermark ===
+      const wmElGlobal = document.getElementById('app-bottom-watermark');
+      let wmRafPending = false;
+      function updateWatermarkScroll() {
+        wmRafPending = false;
+        if (!wmElGlobal) return;
+        if (state.activeTab === 2) {
+          wmElGlobal.style.display = 'none';
+          return;
+        }
+        wmElGlobal.style.display = 'block';
+        const docEl = document.documentElement;
+        const scrollTop = Math.max(0, window.scrollY || docEl.scrollTop || 0);
+        const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+        if (maxScroll <= 18) {
+          wmElGlobal.style.transform = 'translate3d(0, 0px, 0)';
+          wmElGlobal.style.opacity = '1';
+          return;
+        }
+        const revealSpan = Math.min(220, Math.max(90, maxScroll * 0.35));
+        const startReveal = Math.max(0, maxScroll - revealSpan);
+        const progress = Math.max(0, Math.min(1, (scrollTop - startReveal) / revealSpan));
+        const offsetY = (1 - progress) * 96;
+        wmElGlobal.style.transform = `translate3d(0, ${offsetY.toFixed(1)}px, 0)`;
+        wmElGlobal.style.opacity = progress.toFixed(3);
+      }
+      function scheduleWatermarkUpdate() {
+        if (!wmRafPending) {
+          wmRafPending = true;
+          requestAnimationFrame(updateWatermarkScroll);
+        }
+      }
+      window.addEventListener('scroll', scheduleWatermarkUpdate, { passive: true });
+      window.addEventListener('resize', scheduleWatermarkUpdate, { passive: true });
+      setTimeout(updateWatermarkScroll, 60);
+
+      // === Global Anti-Glitch Flagship 3D System (All 5 Tabs) ===
+      (function initGlobalFlagship3D() {
+        const appMain = document.querySelector('.app-main') || document.body;
+        const tiltSelector = [
+          '#view-home .hero-card',
+          '#view-home .home-agent-card',
+          '#view-home .home-reviews-card',
+          '#view-home #home-root-view > .card.glass',
+          '#view-courses .course-hero-card',
+          '#view-courses .course-offer-card',
+          '#view-courses .tools-folder-card',
+          '#view-order .promo-countdown-card',
+          '#view-tools .tools-folder-card',
+          '#view-profile .tools-folder-card',
+          '#view-profile #profile-root-view > .card.glass:first-child'
+        ].join(', ');
+
+        const scrollDepthSelector = [
+          '.home-reviews-card',
+          '.home-agent-card',
+          '.course-offer-card',
+          '.lesson-card',
+          '.bonus-card',
+          '.tools-folder-card',
+          '.promo-countdown-card',
+          '.card.glass:not(.hero-card):not(.course-hero-card)'
+        ].join(', ');
+
+        let activeCard = null;
+        let scroll3dRaf = false;
+
+        function clearAllTilts() {
+          if (activeCard) {
+            activeCard.classList.remove('is-tilting-3d');
+            activeCard.style.transform = '';
+            activeCard = null;
+          }
+          document.querySelectorAll('.is-tilting-3d').forEach((el) => {
+            el.classList.remove('is-tilting-3d');
+            el.style.transform = '';
+          });
+        }
+
+        function applyTilt(card, clientX, clientY) {
+          if (!card || card.classList.contains('is-editing-3d')) return;
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const nx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          const ny = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+          const rotY = Math.max(-7, Math.min(7, (nx - 0.5) * 13));
+          const rotX = Math.max(-7, Math.min(7, -(ny - 0.5) * 13));
+          card.classList.add('is-tilting-3d');
+          card.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
+          card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(10px)`;
+        }
+
+        appMain.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          if (e.target.closest('input, textarea, select, .agent-chat-box')) return;
+          const card = e.target.closest(tiltSelector);
+          if (activeCard && activeCard !== card) {
+            activeCard.classList.remove('is-tilting-3d');
+            activeCard.style.transform = '';
+          }
+          if (!card || card.classList.contains('is-editing-3d')) {
+            activeCard = null;
+            return;
+          }
+          activeCard = card;
+          applyTilt(card, e.clientX, e.clientY);
+        }, { passive: true });
+
+        appMain.addEventListener('pointerleave', clearAllTilts, { passive: true });
+        appMain.addEventListener('pointercancel', clearAllTilts, { passive: true });
+        appMain.addEventListener('pointerup', () => {
+          if (activeCard) {
+            setTimeout(clearAllTilts, 120);
+          }
+        }, { passive: true });
+
+        // Freeze 3D transforms while user types or interacts with form controls
+        document.addEventListener('focusin', (e) => {
+          if (!e.target.matches('input, textarea, select')) return;
+          const card = e.target.closest('.card.glass, .promo-countdown-card');
+          if (card) {
+            card.classList.add('is-editing-3d');
+            card.classList.remove('is-tilting-3d');
+            card.style.transform = '';
+          }
+        }, true);
+
+        document.addEventListener('focusout', (e) => {
+          if (!e.target.matches('input, textarea, select')) return;
+          setTimeout(() => {
+            document.querySelectorAll('.is-editing-3d').forEach((c) => {
+              if (!c.contains(document.activeElement)) {
+                c.classList.remove('is-editing-3d');
+              }
+            });
+          }, 80);
+        }, true);
+
+        function updateAllTabsScroll3D() {
+          scroll3dRaf = false;
+          if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const activeTab = document.querySelector('.tab-view.active');
+          if (!activeTab) return;
+          const vh = window.innerHeight || 800;
+          const cards = activeTab.querySelectorAll(scrollDepthSelector);
+          cards.forEach((el) => {
+            if (
+              el.classList.contains('is-tilting-3d') ||
+              el.classList.contains('is-editing-3d') ||
+              el.closest('.agent-chat-box') ||
+              el.id === 'home-stats-row'
+            ) return;
+            const r = el.getBoundingClientRect();
+            if (r.bottom < -80 || r.top > vh + 80) return;
+            const center = r.top + r.height * 0.5;
+            const distFromView = (center - vh * 0.5) / vh;
+            const clamped = Math.max(-1, Math.min(1, distFromView));
+            const rotX = clamped * -4.5;
+            const tz = (1 - Math.abs(clamped)) * 8 - 3;
+            el.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(2)}deg) translateZ(${tz.toFixed(1)}px)`;
+          });
+        }
+
+        function scheduleGlobal3DUpdate() {
+          if (!scroll3dRaf) {
+            scroll3dRaf = true;
+            requestAnimationFrame(updateAllTabsScroll3D);
+          }
+        }
+
+        window.__syncGlobal3D = function() {
+          clearAllTilts();
+          scheduleGlobal3DUpdate();
+        };
+
+        window.addEventListener('scroll', scheduleGlobal3DUpdate, { passive: true });
+        window.addEventListener('resize', scheduleGlobal3DUpdate, { passive: true });
+        setTimeout(scheduleGlobal3DUpdate, 90);
+      })();
+
     })();
   </script>
 </body>
