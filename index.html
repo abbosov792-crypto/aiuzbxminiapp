@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="light">
+<html lang="uz" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#cfdceb" />
+  <meta name="theme-color" content="#040711" />
   <title>AIUZBX — Web App</title>
   <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -73,41 +73,107 @@
     }
 
     /* DARK MODE — Deep obsidian-navy with glowing royal-blue Liquid Glass */
+    /* DARK MODE — Flagship Obsidian & Sapphire Liquid-Crystal */
     [data-theme="dark"] {
-      --bg-base: #060b18;
-      --bg-grad-1: #070e20;
-      --bg-grad-2: #0a1630;
-      --bg-grad-3: #050914;
-      --blob-1: rgba(10, 122, 255, 0.34);
-      --blob-2: rgba(14, 165, 233, 0.24);
-      --blob-3: rgba(99, 102, 241, 0.22);
-      --glass-bg: rgba(19, 31, 56, 0.54);
-      --glass-bg-strong: rgba(22, 36, 66, 0.78);
-      --glass-bg-hover: rgba(31, 50, 88, 0.74);
-      --glass-border: rgba(168, 208, 255, 0.20);
-      --glass-border-bottom: rgba(0, 0, 0, 0.35);
-      --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.44), inset 0 1.5px 1px rgba(195, 224, 255, 0.16);
-      --nav-glass-bg: rgba(16, 27, 50, 0.64);
-      --nav-glass-border: rgba(185, 218, 255, 0.24);
-      --nav-glass-shadow: 0 20px 44px rgba(0, 0, 0, 0.58), inset 0 1.5px 1.5px rgba(210, 232, 255, 0.26), inset 0 -1.5px 2px rgba(0, 0, 0, 0.35);
-      --pill-bg: linear-gradient(180deg, rgba(135, 192, 255, 0.26) 0%, rgba(10, 122, 255, 0.18) 100%);
-      --pill-shadow: 0 6px 20px rgba(10, 122, 255, 0.28), inset 0 1.5px 1.5px rgba(220, 240, 255, 0.36), inset 0 -1px 2px rgba(0, 0, 0, 0.25);
-      --pill-border: rgba(180, 220, 255, 0.34);
-      --capsule-bg: linear-gradient(135deg, rgba(30, 50, 88, 0.72) 0%, rgba(16, 30, 58, 0.58) 100%);
-      --capsule-border: rgba(168, 208, 255, 0.28);
-      --capsule-shadow: 0 8px 20px rgba(0, 0, 0, 0.32), inset 0 1.5px 1px rgba(210, 232, 255, 0.22);
-      --text-primary: #f1f6ff;
-      --text-secondary: #aec4e6;
-      --text-muted: #7f99bf;
-      --chip-bg: rgba(255, 255, 255, 0.06);
-      --chip-active-bg: linear-gradient(135deg, #1682ff, #0058e6);
+      --bg-base: #040711;
+      --bg-grad-1: #060b19;
+      --bg-grad-2: #0a1228;
+      --bg-grad-3: #03050c;
+      --blob-1: rgba(26, 120, 255, 0.30);
+      --blob-2: rgba(56, 189, 248, 0.20);
+      --blob-3: rgba(139, 92, 246, 0.24);
+      --glass-bg: rgba(13, 19, 36, 0.66);
+      --glass-bg-strong: rgba(17, 25, 48, 0.84);
+      --glass-bg-hover: rgba(26, 38, 72, 0.86);
+      --glass-border: rgba(156, 200, 255, 0.18);
+      --glass-border-bottom: rgba(0, 0, 0, 0.55);
+      --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(140, 190, 255, 0.06), inset 0 1.2px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      --nav-glass-bg: rgba(9, 14, 28, 0.78);
+      --nav-glass-border: rgba(170, 212, 255, 0.22);
+      --nav-glass-shadow: 0 24px 54px rgba(0, 0, 0, 0.72), inset 0 1.5px 1px rgba(220, 238, 255, 0.22), inset 0 -1.5px 2px rgba(0, 0, 0, 0.50);
+      --pill-bg: linear-gradient(180deg, rgba(64, 152, 255, 0.34) 0%, rgba(14, 96, 235, 0.26) 100%);
+      --pill-shadow: 0 8px 26px rgba(14, 130, 255, 0.38), inset 0 1.5px 1.5px rgba(230, 244, 255, 0.42), inset 0 -1px 2px rgba(0, 0, 0, 0.32);
+      --pill-border: rgba(140, 204, 255, 0.40);
+      --capsule-bg: linear-gradient(135deg, rgba(22, 34, 64, 0.82) 0%, rgba(11, 18, 36, 0.72) 100%);
+      --capsule-border: rgba(156, 202, 255, 0.22);
+      --capsule-shadow: 0 10px 26px rgba(0, 0, 0, 0.44), inset 0 1.2px 0 rgba(220, 238, 255, 0.18);
+      --text-primary: #f5f8ff;
+      --text-secondary: #b2c5e6;
+      --text-muted: #7891ba;
+      --chip-bg: rgba(255, 255, 255, 0.055);
+      --chip-active-bg: linear-gradient(135deg, #218bff, #0a58e6);
       --chip-active-text: #ffffff;
-      --divider: rgba(180, 210, 255, 0.12);
-      --modal-backdrop: rgba(2, 6, 16, 0.68);
-      --notice-info-bg: rgba(56, 189, 248, 0.12);
+      --divider: rgba(168, 206, 255, 0.11);
+      --modal-backdrop: rgba(2, 5, 14, 0.76);
+      --notice-info-bg: rgba(56, 189, 248, 0.11);
       --notice-info-border: rgba(56, 189, 248, 0.28);
-      --notice-warn-bg: rgba(245, 158, 11, 0.14);
+      --notice-warn-bg: rgba(245, 158, 11, 0.13);
       --notice-warn-border: rgba(245, 158, 11, 0.32);
+    }
+
+    /* Luxury Obsidian Dark Mode Surface & Glow Refinements */
+    [data-theme="dark"] body {
+      background-image:
+        radial-gradient(900px 520px at 14% -8%, rgba(28, 114, 255, 0.16), transparent 62%),
+        radial-gradient(760px 460px at 92% 14%, rgba(124, 58, 237, 0.14), transparent 60%),
+        radial-gradient(820px 520px at 50% 108%, rgba(14, 165, 233, 0.12), transparent 62%),
+        linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-grad-3) 100%);
+    }
+    [data-theme="dark"] .glass,
+    [data-theme="dark"] .tools-folder-card,
+    [data-theme="dark"] .home-stat-card,
+    [data-theme="dark"] .home-agent-card,
+    [data-theme="dark"] .home-reviews-card,
+    [data-theme="dark"] .lesson-card,
+    [data-theme="dark"] .bonus-card,
+    [data-theme="dark"] .prompt-card,
+    [data-theme="dark"] .faq-item {
+      border-color: rgba(162, 204, 255, 0.17);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 0 24px rgba(56, 140, 255, 0.04);
+    }
+    [data-theme="dark"] .hero-card,
+    [data-theme="dark"] .course-hero-card {
+      background:
+        radial-gradient(120% 90% at 10% 0%, rgba(34, 132, 255, 0.16), transparent 55%),
+        radial-gradient(90% 80% at 95% 100%, rgba(124, 58, 237, 0.14), transparent 55%),
+        rgba(14, 21, 42, 0.80);
+      border: 1.2px solid rgba(152, 202, 255, 0.24);
+      box-shadow:
+        0 24px 58px rgba(0, 0, 0, 0.68),
+        0 0 36px rgba(18, 118, 255, 0.12),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+    }
+    [data-theme="dark"] .promo-countdown-card {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.13) 0%, rgba(14, 24, 48, 0.84) 52%, rgba(22, 118, 255, 0.16) 100%);
+      border-color: rgba(52, 211, 153, 0.28);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(167, 243, 208, 0.18);
+    }
+    [data-theme="dark"] .btn-primary,
+    [data-theme="dark"] .hero-cta,
+    [data-theme="dark"] .course-buy-btn,
+    [data-theme="dark"] .order-submit-btn {
+      background: linear-gradient(135deg, #258eff 0%, #0a62eb 58%, #1d4ed8 100%);
+      box-shadow:
+        0 12px 30px rgba(14, 118, 255, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34);
+    }
+    [data-theme="dark"] .tools-count-pill {
+      background: rgba(56, 189, 248, 0.14);
+      color: #7dd3fc;
+      border-color: rgba(125, 211, 252, 0.30);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    [data-theme="dark"] .header-glass {
+      background: rgba(8, 13, 26, 0.78);
+      border-color: rgba(166, 208, 255, 0.20);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    [data-theme="dark"] .nav-btn.active {
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(96, 184, 255, 0.55);
     }
 
     /* ==========================================================================
@@ -197,7 +263,6 @@
       border: 1px solid var(--glass-border);
       border-bottom-color: var(--glass-border-bottom);
       box-shadow: var(--glass-shadow);
-      contain: layout style;
     }
 
     /* ==========================================================================
@@ -409,8 +474,7 @@
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      contain: layout style;
-      overflow-x: hidden;
+      overflow: visible;
       perspective: 1200px;
     }
 
@@ -921,7 +985,14 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: 50%;
+      overflow: hidden;
       box-shadow: 0 10px 24px rgba(10, 122, 255, 0.34);
+    }
+
+    .course-logo-face svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .course-logo-face.back {
@@ -3957,15 +4028,6 @@
     [data-theme="dark"] .app-bottom-watermark {
       color: rgba(241, 245, 249, 0.15);
     }
-    .courses-coming-card {
-      margin-top: 12px;
-      padding: 15px 16px;
-      border-radius: 20px;
-      text-align: center;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
     .promo-countdown-card {
       position: relative;
       overflow: hidden;
@@ -4557,16 +4619,16 @@
       letter-spacing: 0.01em;
     }
   
-    /* === GLOBAL FLAGSHIP 3D CINEMATIC SYSTEM (ALL TABS + ANTI-GLITCH) === */
+    /* === PRO 3D CINEMATIC SYSTEM (ZERO-CLIPPING, EVERY DETAIL) === */
     #view-home #home-root-view,
     #view-courses,
     #view-order,
-    #view-tools,
+    #view-soon,
     #view-profile {
-      perspective: 1200px;
+      perspective: 1300px;
     }
 
-    /* Anti-glitch GPU stability for all 3D-capable cards */
+    /* Clean rounded clipping without rectangular layer artifacts on iOS/Android */
     .tab-view .card.glass,
     .tab-view .tools-folder-card,
     .tab-view .promo-countdown-card,
@@ -4574,13 +4636,28 @@
     .tab-view .home-reviews-card,
     .tab-view .lesson-card,
     .tab-view .bonus-card,
-    .tab-view .home-offer-banner {
+    .tab-view .home-offer-banner,
+    .tab-view .prompt-card,
+    .tab-view .faq-item {
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+      -webkit-mask-image: -webkit-radial-gradient(white, black);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
 
-    /* Flagship holographic aura border on each tab's main hero/feature card */
+    /* Hero card: allow orbital rings to breathe & keep sheen strictly inside rounded corners */
+    #view-home .hero-card {
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      transform-style: flat;
+      animation: homeHeroLevitate3D 7.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform;
+    }
+
+    #view-home .hero-top {
+      padding: 6px 4px 2px 6px;
+    }
+
     #view-home .hero-card,
     #view-courses .course-hero-card,
     #view-order .promo-countdown-card,
@@ -4598,7 +4675,7 @@
       inset: 0;
       border-radius: inherit;
       padding: 1.4px;
-      background: linear-gradient(125deg, rgba(56, 189, 248, 0.62), rgba(10, 122, 255, 0.18), rgba(139, 92, 246, 0.52), rgba(56, 189, 248, 0.62));
+      background: linear-gradient(125deg, rgba(56, 189, 248, 0.60), rgba(10, 122, 255, 0.16), rgba(139, 92, 246, 0.50), rgba(56, 189, 248, 0.60));
       background-size: 240% 240%;
       animation: homeAuraBorder 6.5s ease infinite;
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -4606,53 +4683,40 @@
       mask-composite: exclude;
       pointer-events: none;
       z-index: 2;
-      opacity: 0.82;
+      opacity: 0.80;
     }
 
+    /* Strictly clipped inside border-radius — no negative inset box! */
     #view-home .hero-card::after,
     #view-courses .course-hero-card::after {
       content: "";
       position: absolute;
-      inset: -40% -20%;
-      background: radial-gradient(circle at var(--mx, 50%) var(--my, 35%), rgba(255, 255, 255, 0.20) 0%, rgba(56, 189, 248, 0.08) 28%, transparent 56%);
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.18) 0%, rgba(56, 189, 248, 0.07) 34%, transparent 66%);
       animation: homeHeroSheen 7.5s ease-in-out infinite;
       pointer-events: none;
       z-index: 1;
-      mix-blend-mode: screen;
-    }
-
-    #view-home .hero-card {
-      transform-style: preserve-3d;
-      animation: homeHeroLevitate3D 7.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
 
     #view-home .hero-top,
     #view-home .hero-sub,
     #view-home #hero-order-btn {
-      transform-style: preserve-3d;
       position: relative;
       z-index: 3;
     }
 
-    #view-home .hero-headline {
-      transform: translateZ(16px);
-    }
-
-    #view-home .hero-sub {
-      transform: translateZ(10px);
-    }
-
     #view-home #hero-order-btn {
-      transform: translateZ(20px);
-      box-shadow: 0 14px 28px rgba(10, 122, 255, 0.34), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+      box-shadow: 0 12px 26px rgba(10, 122, 255, 0.34), inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+      transition: transform 0.22s var(--spring), box-shadow 0.22s ease;
     }
 
     @keyframes homeHeroLevitate3D {
       0%, 100% {
-        transform: perspective(1000px) rotateX(1.4deg) rotateY(-1.5deg) translateZ(0px);
+        transform: perspective(1100px) rotateX(1.1deg) rotateY(-1.2deg) translateY(0px);
       }
       50% {
-        transform: perspective(1000px) rotateX(-1.5deg) rotateY(1.6deg) translateY(-3px) translateZ(10px);
+        transform: perspective(1100px) rotateX(-1.2deg) rotateY(1.3deg) translateY(-3px);
       }
     }
 
@@ -4663,10 +4727,11 @@
     }
 
     @keyframes homeHeroSheen {
-      0%, 100% { transform: translateX(-14%) translateY(-5%); opacity: 0.68; }
-      50% { transform: translateX(14%) translateY(5%); opacity: 0.95; }
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 0.92; }
     }
 
+    /* 3D Gyroscope Logo + Dual Orbital Rings (sized to never clip) */
     #view-home .hero-logo-wrap {
       position: relative;
       transform-style: preserve-3d;
@@ -4677,10 +4742,10 @@
     #view-home .hero-logo-wrap::before {
       content: "";
       position: absolute;
-      inset: -8px;
+      inset: -4px;
       border-radius: 50%;
-      border: 1.8px solid rgba(56, 189, 248, 0.68);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.36), inset 0 0 10px rgba(10, 122, 255, 0.24);
+      border: 1.6px solid rgba(56, 189, 248, 0.65);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
       transform: rotateX(66deg) rotateY(14deg);
       animation: heroOrbitalRing 6.5s linear infinite;
       pointer-events: none;
@@ -4689,10 +4754,9 @@
     #view-home .hero-logo-wrap::after {
       content: "";
       position: absolute;
-      inset: -14px;
+      inset: -8px;
       border-radius: 50%;
-      border: 1.4px dashed rgba(139, 92, 246, 0.55);
-      box-shadow: 0 0 14px rgba(139, 92, 246, 0.24);
+      border: 1.3px dashed rgba(139, 92, 246, 0.52);
       transform: rotateX(70deg) rotateY(-20deg);
       animation: heroOrbitalRingRev 9.5s linear infinite;
       pointer-events: none;
@@ -4700,12 +4764,12 @@
 
     @keyframes heroLogoGyro3D {
       0%, 100% {
-        transform: translateZ(26px) translateY(0px) rotateY(-12deg) rotateX(7deg) scale(1);
-        filter: drop-shadow(0 14px 24px rgba(10, 122, 255, 0.34));
+        transform: translateY(0px) rotateY(-12deg) rotateX(7deg) scale(1);
+        filter: drop-shadow(0 12px 20px rgba(10, 122, 255, 0.32));
       }
       50% {
-        transform: translateZ(36px) translateY(-5px) rotateY(14deg) rotateX(-7deg) scale(1.05);
-        filter: drop-shadow(0 20px 30px rgba(56, 189, 248, 0.44));
+        transform: translateY(-4px) rotateY(14deg) rotateX(-7deg) scale(1.04);
+        filter: drop-shadow(0 18px 26px rgba(56, 189, 248, 0.42));
       }
     }
 
@@ -4719,7 +4783,23 @@
       100% { transform: rotateX(70deg) rotateY(-20deg) rotateZ(0deg); }
     }
 
-    /* 3D entrance & subtle floating icons across all tabs */
+    /* Pro 3D micro-details across ALL tabs: header, nav, badges, icons, timers, avatars, buttons */
+    .brand-logo-wrap {
+      animation: proMiniOrb3D 6s ease-in-out infinite;
+    }
+    @keyframes proMiniOrb3D {
+      0%, 100% { transform: perspective(500px) rotateY(-8deg) rotateX(4deg); }
+      50% { transform: perspective(500px) rotateY(8deg) rotateX(-4deg); }
+    }
+
+    .header-agent-icon {
+      animation: proMiniOrb3D 4.5s ease-in-out infinite reverse;
+    }
+
+    .nav-item.active .nav-icon-wrap {
+      transform: perspective(400px) translate3d(0, -2px, 0) rotateX(10deg) scale(1.14);
+    }
+
     #view-home.active .home-stat-card {
       animation: homeStatFlip3D 0.68s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     }
@@ -4728,13 +4808,22 @@
     #view-home.active .home-stat-card:nth-child(3) { animation-delay: 0.18s; }
 
     .tab-view.active .tools-folder-icon,
-    #view-home.active .why-icon,
-    #view-home.active .home-agent-logo-wrap {
+    .tab-view.active .why-icon,
+    .tab-view.active .home-agent-logo-wrap,
+    .tab-view.active .home-stat-icon,
+    .tab-view.active .lesson-num,
+    .tab-view.active .bonus-num,
+    .tab-view.active .prompt-num,
+    .tab-view.active .profile-avatar,
+    .tab-view.active .promo-timer-box {
       animation: homeIconFloat3D 4.8s ease-in-out infinite;
     }
-    #view-home.active .why-item:nth-child(2) .why-icon { animation-delay: 0.6s; }
-    #view-home.active .why-item:nth-child(3) .why-icon { animation-delay: 1.2s; }
-    #view-home.active .why-item:nth-child(4) .why-icon { animation-delay: 1.8s; }
+    .tab-view.active .why-item:nth-child(2) .why-icon,
+    .tab-view.active .promo-timer-box:nth-child(2) { animation-delay: 0.5s; }
+    .tab-view.active .why-item:nth-child(3) .why-icon,
+    .tab-view.active .promo-timer-box:nth-child(3) { animation-delay: 1.0s; }
+    .tab-view.active .why-item:nth-child(4) .why-icon,
+    .tab-view.active .promo-timer-box:nth-child(4) { animation-delay: 1.5s; }
 
     @keyframes homeStatFlip3D {
       0% {
@@ -4748,18 +4837,22 @@
     }
 
     @keyframes homeIconFloat3D {
-      0%, 100% { transform: translateY(0) rotateY(0deg); }
-      50% { transform: translateY(-2.5px) rotateY(10deg); }
+      0%, 100% { transform: perspective(500px) translateY(0) rotateY(-5deg); }
+      50% { transform: perspective(500px) translateY(-2.5px) rotateY(9deg); }
     }
 
+    /* Tactile 3D press feedback on all buttons & cards */
+    .tab-view .primary-btn:active,
+    .tab-view .secondary-btn:active,
+    .tab-view .opt-btn:active:not(:disabled),
     .tab-view .tools-folder-card:active,
     .tab-view .home-agent-card:active,
     .tab-view .lesson-card:active,
-    .tab-view .bonus-card:active {
-      transform: perspective(900px) scale(0.975) rotateX(3deg) !important;
+    .tab-view .bonus-card:active,
+    .tab-view .course-stat-pill:active {
+      transform: perspective(800px) scale(0.97) rotateX(4deg) !important;
     }
 
-    /* Freeze 3D transforms during tilt or form editing to prevent mobile input/cursor glitches */
     .tab-view .is-tilting-3d {
       animation: none !important;
     }
@@ -4781,9 +4874,17 @@
       #view-home .hero-logo-wrap::before,
       #view-home .hero-logo-wrap::after,
       #view-home .home-stat-card,
+      .brand-logo-wrap,
+      .header-agent-icon,
       .tab-view .tools-folder-icon,
-      #view-home .home-agent-logo-wrap,
-      #view-home .why-icon {
+      .tab-view .why-icon,
+      .tab-view .home-agent-logo-wrap,
+      .tab-view .home-stat-icon,
+      .tab-view .lesson-num,
+      .tab-view .bonus-num,
+      .tab-view .prompt-num,
+      .tab-view .profile-avatar,
+      .tab-view .promo-timer-box {
         animation: none !important;
       }
     }
@@ -4958,9 +5059,34 @@
                 <span class="tools-chevron">›</span>
               </span>
             </button>
+
+            <button type="button" class="tools-folder-card" id="open-smm-kurs-folder-btn">
+              <span class="tools-folder-left">
+                <span class="tools-folder-icon purple">📱</span>
+                <span>
+                  <div class="tools-folder-title">Instagram va Telegram kurslari</div>
+                  <div class="tools-folder-sub">Kontent, o‘sish strategiyasi va kanal yuritish</div>
+                </span>
+              </span>
+              <span class="tools-folder-right" style="flex-shrink:0;">
+                <span class="tools-count-pill" style="white-space:nowrap;">Tez kunda</span>
+              </span>
+            </button>
+
+            <button type="button" class="tools-folder-card" id="open-office-kurs-folder-btn">
+              <span class="tools-folder-left">
+                <span class="tools-folder-icon emerald">📊</span>
+                <span>
+                  <div class="tools-folder-title">Word, Excel va PowerPoint kurslari</div>
+                  <div class="tools-folder-sub">Hujjatlar, jadvallar va taqdimotlar tayyorlash</div>
+                </span>
+              </span>
+              <span class="tools-folder-right" style="flex-shrink:0;">
+                <span class="tools-count-pill" style="white-space:nowrap;">Tez kunda</span>
+              </span>
+            </button>
           </div>
 
-          <div class="card glass courses-coming-card">🚀 Yangi kurslarimiz tez orada qo‘shiladi</div>
 
         </div>
 
@@ -5772,8 +5898,8 @@
 
       document.getElementById('header-logo-slot').innerHTML = createLogoSVG('hdr', 42);
       document.getElementById('hero-logo-slot').innerHTML = createLogoSVG('hero', 78);
-      document.getElementById('course-logo-front').innerHTML = createLogoSVG('crsf', 70);
-      document.getElementById('course-logo-back').innerHTML = createLogoSVG('crsb', 70);
+      document.getElementById('course-logo-front').innerHTML = createLogoSVG('crsf', 50);
+      document.getElementById('course-logo-back').innerHTML = createLogoSVG('crsb', 50);
       document.getElementById('pay-logo-slot').innerHTML = createLogoSVG('payl', 46);
       function createAgentLogoSVG(uid, sizePx) {
         return `
@@ -7796,7 +7922,7 @@
       const savedLang = storage.get('aiuzbx_lang', 'uz');
       const state = {
         lang: LANGUAGES[savedLang] ? savedLang : 'uz',
-        theme: storage.get('aiuzbx_theme', (tg && tg.colorScheme === 'dark') ? 'dark' : 'light'),
+        theme: 'dark',
         activeTab: 0,
         home: {
           level: 'root'
@@ -7960,11 +8086,11 @@
         document.documentElement.setAttribute('data-theme', state.theme);
         document.getElementById('theme-icon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#060b18' : '#cfdceb');
+        if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#040711' : '#cfdceb');
         storage.set('aiuzbx_theme', state.theme);
         if (tg) {
           try {
-            const bg = state.theme === 'dark' ? '#060b18' : '#cfdceb';
+            const bg = state.theme === 'dark' ? '#040711' : '#cfdceb';
             if (tg.setHeaderColor) tg.setHeaderColor(bg);
             if (tg.setBackgroundColor) tg.setBackgroundColor(bg);
           } catch (_) {}
@@ -8585,6 +8711,15 @@
           goCoursesLevel('mini');
         });
       }
+      ['open-smm-kurs-folder-btn', 'open-office-kurs-folder-btn'].forEach((btnId) => {
+        const soonKursBtn = document.getElementById(btnId);
+        if (soonKursBtn) {
+          soonKursBtn.addEventListener('click', () => {
+            haptic('light');
+            showToast('⏳ Tez kunda ishga tushiriladi!');
+          });
+        }
+      });
       const coursesMiniBackBtn = document.getElementById('courses-mini-back-btn');
       if (coursesMiniBackBtn) {
         coursesMiniBackBtn.addEventListener('click', () => {
@@ -13362,7 +13497,7 @@
           '#view-courses .course-offer-card',
           '#view-courses .tools-folder-card',
           '#view-order .promo-countdown-card',
-          '#view-tools .tools-folder-card',
+          '#view-soon .tools-folder-card', '#view-soon .prompt-card',
           '#view-profile .tools-folder-card',
           '#view-profile #profile-root-view > .card.glass:first-child'
         ].join(', ');
@@ -13472,9 +13607,9 @@
             const center = r.top + r.height * 0.5;
             const distFromView = (center - vh * 0.5) / vh;
             const clamped = Math.max(-1, Math.min(1, distFromView));
-            const rotX = clamped * -4.5;
-            const tz = (1 - Math.abs(clamped)) * 8 - 3;
-            el.style.transform = `perspective(1100px) rotateX(${rotX.toFixed(2)}deg) translateZ(${tz.toFixed(1)}px)`;
+            const rotX = clamped * -3.5;
+            const ty = clamped * 4;
+            el.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) translateY(${ty.toFixed(1)}px)`;
           });
         }
 
