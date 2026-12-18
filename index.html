@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#040711" />
+  <meta name="theme-color" content="#050507" />
   <title>AIUZBX — Web App</title>
   <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -72,52 +72,69 @@
       --notice-warn-border: rgba(245, 158, 11, 0.34);
     }
 
-    /* DARK MODE — Deep obsidian-navy with glowing royal-blue Liquid Glass */
-    /* DARK MODE — Flagship Obsidian & Sapphire Liquid-Crystal */
+    /* DARK MODE — True Obsidian Black & Apple Pro Liquid Glass (Zero Blue Wash) */
     [data-theme="dark"] {
-      --bg-base: #040711;
-      --bg-grad-1: #060b19;
-      --bg-grad-2: #0a1228;
-      --bg-grad-3: #03050c;
-      --blob-1: rgba(26, 120, 255, 0.30);
-      --blob-2: rgba(56, 189, 248, 0.20);
-      --blob-3: rgba(139, 92, 246, 0.24);
-      --glass-bg: rgba(13, 19, 36, 0.66);
-      --glass-bg-strong: rgba(17, 25, 48, 0.84);
-      --glass-bg-hover: rgba(26, 38, 72, 0.86);
-      --glass-border: rgba(156, 200, 255, 0.18);
-      --glass-border-bottom: rgba(0, 0, 0, 0.55);
-      --glass-shadow: 0 18px 44px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(140, 190, 255, 0.06), inset 0 1.2px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
-      --nav-glass-bg: rgba(9, 14, 28, 0.78);
-      --nav-glass-border: rgba(170, 212, 255, 0.22);
-      --nav-glass-shadow: 0 24px 54px rgba(0, 0, 0, 0.72), inset 0 1.5px 1px rgba(220, 238, 255, 0.22), inset 0 -1.5px 2px rgba(0, 0, 0, 0.50);
-      --pill-bg: linear-gradient(180deg, rgba(64, 152, 255, 0.34) 0%, rgba(14, 96, 235, 0.26) 100%);
-      --pill-shadow: 0 8px 26px rgba(14, 130, 255, 0.38), inset 0 1.5px 1.5px rgba(230, 244, 255, 0.42), inset 0 -1px 2px rgba(0, 0, 0, 0.32);
-      --pill-border: rgba(140, 204, 255, 0.40);
-      --capsule-bg: linear-gradient(135deg, rgba(22, 34, 64, 0.82) 0%, rgba(11, 18, 36, 0.72) 100%);
-      --capsule-border: rgba(156, 202, 255, 0.22);
-      --capsule-shadow: 0 10px 26px rgba(0, 0, 0, 0.44), inset 0 1.2px 0 rgba(220, 238, 255, 0.18);
-      --text-primary: #f5f8ff;
-      --text-secondary: #b2c5e6;
-      --text-muted: #7891ba;
-      --chip-bg: rgba(255, 255, 255, 0.055);
-      --chip-active-bg: linear-gradient(135deg, #218bff, #0a58e6);
-      --chip-active-text: #ffffff;
-      --divider: rgba(168, 206, 255, 0.11);
-      --modal-backdrop: rgba(2, 5, 14, 0.76);
-      --notice-info-bg: rgba(56, 189, 248, 0.11);
-      --notice-info-border: rgba(56, 189, 248, 0.28);
-      --notice-warn-bg: rgba(245, 158, 11, 0.13);
-      --notice-warn-border: rgba(245, 158, 11, 0.32);
+      --bg-base: #000000;
+      --bg-grad-1: #000000;
+      --bg-grad-2: #070709;
+      --bg-grad-3: #000000;
+      --blob-1: rgba(255, 255, 255, 0.065);
+      --blob-2: rgba(212, 212, 216, 0.055);
+      --blob-3: rgba(161, 161, 170, 0.045);
+      --glass-bg: rgba(20, 20, 22, 0.48);
+      --glass-bg-strong: rgba(28, 28, 32, 0.68);
+      --glass-bg-hover: rgba(38, 38, 42, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-border-bottom: rgba(255, 255, 255, 0.06);
+      --glass-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.78),
+        0 2px 8px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.30),
+        inset 1px 0 0 rgba(255, 255, 255, 0.09),
+        inset -1px 0 0 rgba(255, 255, 255, 0.05),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+      --nav-glass-bg: rgba(18, 18, 20, 0.56);
+      --nav-glass-border: rgba(255, 255, 255, 0.22);
+      --nav-glass-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        0 0 0 0.5px rgba(255, 255, 255, 0.10),
+        inset 0 1.2px 0.8px rgba(255, 255, 255, 0.36),
+        inset 0 -1px 1.5px rgba(0, 0, 0, 0.68);
+      --pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.10) 100%);
+      --pill-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.55),
+        inset 0 1.2px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.08);
+      --pill-border: rgba(255, 255, 255, 0.30);
+      --capsule-bg: linear-gradient(180deg, rgba(36, 36, 40, 0.62) 0%, rgba(16, 16, 18, 0.52) 100%);
+      --capsule-border: rgba(255, 255, 255, 0.20);
+      --capsule-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.62),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --chip-bg: rgba(255, 255, 255, 0.07);
+      --chip-active-bg: linear-gradient(180deg, #ffffff 0%, #dcdce2 100%);
+      --chip-active-text: #050507;
+      --divider: rgba(255, 255, 255, 0.09);
+      --modal-backdrop: rgba(0, 0, 0, 0.78);
+      --notice-info-bg: rgba(255, 255, 255, 0.07);
+      --notice-info-border: rgba(255, 255, 255, 0.18);
+      --notice-warn-bg: rgba(245, 158, 11, 0.12);
+      --notice-warn-border: rgba(245, 158, 11, 0.30);
+      --accent: #f5f5f7;
     }
 
-    /* Luxury Obsidian Dark Mode Surface & Glow Refinements */
+    /* True Black Obsidian Surface & Liquid Glass Depth */
     [data-theme="dark"] body {
+      background-color: #000000;
       background-image:
-        radial-gradient(900px 520px at 14% -8%, rgba(28, 114, 255, 0.16), transparent 62%),
-        radial-gradient(760px 460px at 92% 14%, rgba(124, 58, 237, 0.14), transparent 60%),
-        radial-gradient(820px 520px at 50% 108%, rgba(14, 165, 233, 0.12), transparent 62%),
-        linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-grad-3) 100%);
+        radial-gradient(880px 520px at 15% -6%, rgba(255, 255, 255, 0.065), transparent 62%),
+        radial-gradient(760px 460px at 90% 18%, rgba(212, 212, 216, 0.045), transparent 60%),
+        radial-gradient(820px 520px at 50% 108%, rgba(161, 161, 170, 0.05), transparent 62%),
+        linear-gradient(180deg, #000000 0%, #050507 52%, #000000 100%);
     }
     [data-theme="dark"] .glass,
     [data-theme="dark"] .tools-folder-card,
@@ -128,52 +145,61 @@
     [data-theme="dark"] .bonus-card,
     [data-theme="dark"] .prompt-card,
     [data-theme="dark"] .faq-item {
-      border-color: rgba(162, 204, 255, 0.17);
+      border-color: rgba(255, 255, 255, 0.14);
       box-shadow:
-        0 18px 42px rgba(0, 0, 0, 0.56),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 0 24px rgba(56, 140, 255, 0.04);
+        0 18px 44px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 0 22px rgba(255, 255, 255, 0.03);
     }
     [data-theme="dark"] .hero-card,
     [data-theme="dark"] .course-hero-card {
       background:
-        radial-gradient(120% 90% at 10% 0%, rgba(34, 132, 255, 0.16), transparent 55%),
-        radial-gradient(90% 80% at 95% 100%, rgba(124, 58, 237, 0.14), transparent 55%),
-        rgba(14, 21, 42, 0.80);
-      border: 1.2px solid rgba(152, 202, 255, 0.24);
+        radial-gradient(120% 90% at 10% 0%, rgba(255, 255, 255, 0.10), transparent 55%),
+        radial-gradient(90% 80% at 95% 100%, rgba(180, 180, 190, 0.07), transparent 55%),
+        rgba(18, 18, 20, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow:
-        0 24px 58px rgba(0, 0, 0, 0.68),
-        0 0 36px rgba(18, 118, 255, 0.12),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.24);
+        0 28px 66px rgba(0, 0, 0, 0.84),
+        inset 0 1.4px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.07);
     }
     [data-theme="dark"] .promo-countdown-card {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.13) 0%, rgba(14, 24, 48, 0.84) 52%, rgba(22, 118, 255, 0.16) 100%);
-      border-color: rgba(52, 211, 153, 0.28);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(167, 243, 208, 0.18);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(16, 16, 18, 0.78) 52%, rgba(255, 255, 255, 0.06) 100%);
+      border-color: rgba(255, 255, 255, 0.20);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.70), inset 0 1px 0 rgba(255, 255, 255, 0.26);
     }
     [data-theme="dark"] .btn-primary,
     [data-theme="dark"] .hero-cta,
     [data-theme="dark"] .course-buy-btn,
     [data-theme="dark"] .order-submit-btn {
-      background: linear-gradient(135deg, #258eff 0%, #0a62eb 58%, #1d4ed8 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 58%, #d4d4d8 100%);
+      color: #050507 !important;
+      border: 1px solid rgba(255, 255, 255, 0.55);
       box-shadow:
-        0 12px 30px rgba(14, 118, 255, 0.42),
-        inset 0 1px 1px rgba(255, 255, 255, 0.34);
+        0 12px 32px rgba(255, 255, 255, 0.14),
+        0 4px 12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    [data-theme="dark"] .btn-primary *,
+    [data-theme="dark"] .hero-cta *,
+    [data-theme="dark"] .course-buy-btn *,
+    [data-theme="dark"] .order-submit-btn * {
+      color: #050507;
     }
     [data-theme="dark"] .tools-count-pill {
-      background: rgba(56, 189, 248, 0.14);
-      color: #7dd3fc;
-      border-color: rgba(125, 211, 252, 0.30);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.09);
+      color: #f5f5f7;
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
     }
     [data-theme="dark"] .header-glass {
-      background: rgba(8, 13, 26, 0.78);
-      border-color: rgba(166, 208, 255, 0.20);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      background: rgba(16, 16, 18, 0.56);
+      border-color: rgba(255, 255, 255, 0.20);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.30);
     }
     [data-theme="dark"] .nav-btn.active {
       color: #ffffff;
-      text-shadow: 0 0 14px rgba(96, 184, 255, 0.55);
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
     }
 
     /* ==========================================================================
@@ -214,7 +240,7 @@
       pointer-events: none;
     }
 
-    /* Lightweight background snowfall & flying Santa with 8 reindeer */
+    /* Lightweight crystalline snowfall canvas */
     #bg-snow-canvas {
       position: fixed;
       inset: 0;
@@ -3173,13 +3199,8 @@
     }
 
     .bottom-nav::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 38px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 38%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
-      z-index: 0;
+      content: none;
+      display: none;
     }
 
     .nav-liquid-pill {
@@ -3208,7 +3229,7 @@
       position: absolute;
       inset: -2px;
       border-radius: 34px;
-      background: radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.36) 0%, rgba(10, 122, 255, 0.14) 52%, transparent 76%);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 52%, transparent 76%);
       animation: pillBubbleGlow 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       pointer-events: none;
     }
@@ -3221,15 +3242,8 @@
     }
 
     .nav-liquid-pill::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 12%;
-      right: 12%;
-      height: 44%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0) 100%);
-      pointer-events: none;
+      content: none;
+      display: none;
     }
 
     .nav-item {
@@ -3267,8 +3281,8 @@
       width: 54px;
       height: 54px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.36) 0%, rgba(10, 122, 255, 0.18) 48%, rgba(255, 255, 255, 0) 74%);
-      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 48%, rgba(255, 255, 255, 0) 74%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       transform: translate3d(-50%, -50%, 0) scale(0.3);
       opacity: 0;
       pointer-events: none;
@@ -3829,7 +3843,11 @@
        ======================================================================== */
     .custom-type-wrap {
       margin-top: 12px;
+      display: none;
+    }
+    .custom-type-wrap.open {
       display: block;
+      animation: liquidGlassReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .custom-type-input {
       width: 100%;
@@ -4888,6 +4906,516 @@
         animation: none !important;
       }
     }
+
+    /* ==========================================================================
+       FLAGSHIP $100K APPLE LIQUID GLASS (iOS / iPadOS 26) & 3D MOTION SYSTEM
+       ========================================================================== */
+    @keyframes liquidGlassReveal {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes liquidSpecularDrift {
+      0%, 100% {
+        transform: translate3d(-10%, -8%, 0) rotate(-14deg);
+        opacity: 0.34;
+      }
+      50% {
+        transform: translate3d(10%, 6%, 0) rotate(-10deg);
+        opacity: 0.56;
+      }
+    }
+
+    @keyframes obsidianOrbFloat1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(26px, 20px, 0) scale(1.08); }
+    }
+
+    @keyframes obsidianOrbFloat2 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-24px, 24px, 0) scale(1.06); }
+    }
+
+    @keyframes obsidianOrbFloat3 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(18px, -22px, 0) scale(1.10); }
+    }
+
+    @keyframes tabEnter3D {
+      0% {
+        opacity: 0;
+        transform: perspective(1200px) translate3d(0, 14px, -24px) rotateX(2.5deg) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+      }
+    }
+
+    @keyframes gyroOrbitSpin {
+      0% { transform: rotateX(68deg) rotateZ(0deg); }
+      100% { transform: rotateX(68deg) rotateZ(360deg); }
+    }
+
+    .ambient-blob.blob-1 { animation: obsidianOrbFloat1 18s ease-in-out infinite; }
+    .ambient-blob.blob-2 { animation: obsidianOrbFloat2 22s ease-in-out infinite; }
+    .ambient-blob.blob-3 { animation: obsidianOrbFloat3 20s ease-in-out infinite; }
+
+    /* Real optical Liquid Glass refraction across all glass containers */
+    .glass,
+    .card.glass,
+    .tools-folder-card,
+    .home-agent-card,
+    .home-reviews-card,
+    .lesson-card,
+    .bonus-card,
+    .prompt-card,
+    .faq-item,
+    .promo-countdown-card {
+      position: relative;
+      backdrop-filter: blur(28px) saturate(210%) brightness(1.05);
+      -webkit-backdrop-filter: blur(28px) saturate(210%) brightness(1.05);
+    }
+
+    /* Authentic Liquid Glass floating header & bottom dock */
+    .top-header {
+      backdrop-filter: blur(34px) saturate(230%) brightness(1.08) !important;
+      -webkit-backdrop-filter: blur(34px) saturate(230%) brightness(1.08) !important;
+      border-width: 1px !important;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    [data-theme="dark"] .top-header {
+      background: rgba(14, 14, 16, 0.36) !important;
+      backdrop-filter: blur(26px) saturate(190%) brightness(1.05) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.58),
+        inset 0 0.75px 0 rgba(255, 255, 255, 0.20),
+        inset 0 -0.75px 0 rgba(255, 255, 255, 0.05) !important;
+    }
+
+    .bottom-nav {
+      backdrop-filter: blur(36px) saturate(240%) brightness(1.10) !important;
+      -webkit-backdrop-filter: blur(36px) saturate(240%) brightness(1.10) !important;
+    }
+    [data-theme="dark"] .bottom-nav {
+      background: rgba(14, 14, 16, 0.34) !important;
+      backdrop-filter: blur(26px) saturate(190%) brightness(1.06) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(190%) brightness(1.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, 0.65),
+        inset 0 0.75px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -0.75px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    [data-theme="dark"] .bottom-nav::before,
+    [data-theme="dark"] .bottom-nav::after {
+      content: none !important;
+      display: none !important;
+      background: none !important;
+    }
+    [data-theme="dark"] .nav-liquid-pill {
+      background: rgba(255, 255, 255, 0.13) !important;
+      backdrop-filter: blur(18px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      box-shadow:
+        0 4px 16px rgba(0, 0, 0, 0.36),
+        inset 0 0.75px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -0.5px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    [data-theme="dark"] .nav-liquid-pill::after {
+      content: none !important;
+      display: none !important;
+      background: none !important;
+    }
+    [data-theme="light"] .bottom-nav {
+      background: rgba(255, 255, 255, 0.42) !important;
+      backdrop-filter: blur(26px) saturate(195%) brightness(1.04) !important;
+      -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(1.04) !important;
+      border: 1px solid rgba(255, 255, 255, 0.62) !important;
+    }
+    [data-theme="light"] .nav-liquid-pill {
+      background: rgba(255, 255, 255, 0.62) !important;
+      border: 1px solid rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12), inset 0 0.75px 0 rgba(255, 255, 255, 0.9) !important;
+    }
+
+    /* Specular glass rim sheen on interactive cards (tracks --mx / --my pointer) */
+    [data-theme="dark"] .card.glass::after,
+    [data-theme="dark"] .tools-folder-card::after,
+    [data-theme="dark"] .home-agent-card::after,
+    [data-theme="dark"] .home-reviews-card::after,
+    [data-theme="dark"] .promo-countdown-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(255, 255, 255, 0.16),
+        rgba(255, 255, 255, 0.04) 38%,
+        transparent 68%
+      );
+      opacity: 0.55;
+      transition: opacity 0.3s ease;
+    }
+    [data-theme="dark"] .is-tilting-3d::after {
+      opacity: 1 !important;
+    }
+
+    /* Subtle obsidian inner lens flare on hero */
+    [data-theme="dark"] #view-home .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      pointer-events: none;
+      background: linear-gradient(
+        118deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.09) 48%,
+        rgba(255, 255, 255, 0.16) 50%,
+        rgba(255, 255, 255, 0.04) 54%,
+        transparent 66%
+      );
+      animation: liquidSpecularDrift 9s ease-in-out infinite;
+    }
+
+    /* Pure obsidian gyroscope halo around hero logo */
+    [data-theme="dark"] #view-home .hero-logo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+      border-radius: 50%;
+      border: 1.2px solid rgba(255, 255, 255, 0.34);
+      border-top-color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+      animation: gyroOrbitSpin 7s linear infinite;
+    }
+
+    /* 3D Tab Entrance */
+    .tab-view.active {
+      animation: tabEnter3D 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-origin: 50% 0%;
+    }
+
+    /* Active 3D glass card elevation */
+    .is-tilting-3d {
+      transition: transform 0.10s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease !important;
+      will-change: transform;
+      z-index: 6;
+    }
+
+    /* Make light mode also enjoy crisp optical Liquid Glass */
+    [data-theme="light"] .top-header,
+    [data-theme="light"] .bottom-nav {
+      backdrop-filter: blur(34px) saturate(210%) brightness(1.04) !important;
+      -webkit-backdrop-filter: blur(34px) saturate(210%) brightness(1.04) !important;
+      box-shadow:
+        0 18px 46px rgba(15, 23, 42, 0.14),
+        inset 0 1.4px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -1px 0 rgba(15, 23, 42, 0.08) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-blob,
+      .tab-view.active,
+      #view-home .hero-card::before,
+      #view-home .hero-logo-wrap::after {
+        animation: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       ADMIN PANEL — OWNER-ONLY GOOGLE SHEETS MANAGEMENT (LIQUID GLASS)
+       ========================================================================== */
+    .admin-entry-card {
+      margin-bottom: 12px;
+      width: 100%;
+      border: 1px solid rgba(52, 211, 153, 0.34) !important;
+      background: rgba(16, 185, 129, 0.10) !important;
+    }
+    .admin-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(52, 211, 153, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .admin-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      padding: 12px;
+    }
+    .admin-modal-overlay.open {
+      display: flex;
+      animation: liquidGlassReveal 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .admin-modal-sheet {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+      border-radius: 28px;
+      background: rgba(14, 14, 16, 0.86);
+      backdrop-filter: blur(30px) saturate(190%);
+      -webkit-backdrop-filter: blur(30px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), inset 0 0.75px 0 rgba(255, 255, 255, 0.20);
+      color: #f5f5f7;
+      overflow: hidden;
+    }
+    [data-theme="light"] .admin-modal-sheet {
+      background: rgba(248, 250, 252, 0.90);
+      color: #0b1220;
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+    .admin-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .admin-modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .admin-modal-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+    .admin-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .admin-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-icon-btn:active { transform: scale(0.92); }
+    .admin-auth-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .admin-input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: inherit;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+    }
+    [data-theme="light"] .admin-input {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.14);
+    }
+    .admin-input:focus {
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+    .admin-load-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: linear-gradient(180deg, #ffffff 0%, #dcdce2 100%);
+      color: #050507;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .admin-kpi-box {
+      padding: 10px 8px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      text-align: center;
+    }
+    .admin-kpi-num {
+      font-size: 19px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    .admin-kpi-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .admin-filter-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .admin-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: inherit;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .admin-chip.active {
+      background: #ffffff;
+      color: #050507;
+      border-color: #ffffff;
+    }
+    .admin-notice {
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #fde68a;
+      display: none;
+    }
+    .admin-notice.show { display: block; }
+    .admin-users-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 2px;
+      min-height: 120px;
+      max-height: 46dvh;
+    }
+    .admin-user-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    [data-theme="light"] .admin-user-row {
+      background: rgba(15, 23, 42, 0.04);
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+    .admin-user-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .admin-user-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .admin-user-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .admin-status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .admin-status-dot.paid {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.34);
+    }
+    .admin-status-dot.unpaid {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+    .admin-toggle-btn {
+      padding: 8px 11px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .admin-toggle-btn:active { transform: scale(0.94); }
+    .admin-toggle-btn:disabled { opacity: 0.55; cursor: wait; }
+    .admin-toggle-btn.grant {
+      background: rgba(16, 185, 129, 0.20);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.40);
+    }
+    .admin-toggle-btn.revoke {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.34);
+    }
+    .admin-empty {
+      text-align: center;
+      padding: 26px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
   </style>
 </head>
 <body>
@@ -4898,7 +5426,7 @@
     <div class="ambient-blob blob-3"></div>
   </div>
 
-  <!-- Background Tiny Snowfall & Flying Santa with 8 Reindeer -->
+  <!-- Background Crystalline Snowfall -->
   <canvas id="bg-snow-canvas" aria-hidden="true"></canvas>
   <div class="app-bottom-watermark" id="app-bottom-watermark" aria-hidden="true">AIUZBX</div>
 
@@ -5497,6 +6025,21 @@
             </div>
           </div>
 
+          <!-- Owner-only Admin Panel entry (visible ONLY for +998991704560) -->
+          <button type="button" class="tools-folder-card admin-entry-card" id="profile-open-admin-btn" style="display:none;">
+            <span class="tools-folder-left">
+              <span class="tools-folder-icon emerald">🛡️</span>
+              <span>
+                <div class="tools-folder-title">Admin Panel — Google Sheets</div>
+                <div class="tools-folder-sub">To‘lov holati va dostupni ilovadan boshqarish</div>
+              </span>
+            </span>
+            <span class="tools-folder-right">
+              <span class="admin-badge-pill">ADMIN</span>
+              <span class="tools-chevron">›</span>
+            </span>
+          </button>
+
           <!-- Profile Interactive Sections: Buyurtmalar tarixi, Saqlangan promptlar, Sozlamalar, Ilovani ulashish -->
           <div class="profile-menu-list">
             <button type="button" class="tools-folder-card" id="profile-open-orders-btn">
@@ -5850,6 +6393,57 @@
     <div class="review-lightbox-hint">Ortga qaytish uchun bosing</div>
   </div>
 
+
+  <!-- Owner-only Google Sheets Admin Modal -->
+  <div class="admin-modal-overlay" id="admin-sheets-modal" role="dialog" aria-modal="true" aria-label="Admin Panel">
+    <div class="admin-modal-sheet">
+      <div class="admin-modal-head">
+        <div>
+          <div class="admin-modal-title">Google Sheets Boshqaruv</div>
+          <div class="admin-modal-sub">Faqat egasi (+998 99 170 45 60) uchun</div>
+        </div>
+        <div class="admin-head-actions">
+          <button type="button" class="admin-icon-btn" id="admin-refresh-btn" aria-label="Yangilash">↻</button>
+          <button type="button" class="admin-icon-btn" id="admin-close-btn" aria-label="Yopish">×</button>
+        </div>
+      </div>
+
+      <div class="admin-auth-row">
+        <input type="password" class="admin-input" id="admin-secret-input" placeholder="Admin maxfiy kalit (Code.gs)..." autocomplete="off" />
+        <button type="button" class="admin-load-btn" id="admin-load-btn">Yuklash</button>
+      </div>
+
+      <div class="admin-kpi-grid">
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num" id="admin-kpi-total">0</div>
+          <div class="admin-kpi-lbl">Jami</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num" id="admin-kpi-paid">0</div>
+          <div class="admin-kpi-lbl">To‘langan</div>
+        </div>
+        <div class="admin-kpi-box">
+          <div class="admin-kpi-num" id="admin-kpi-unpaid">0</div>
+          <div class="admin-kpi-lbl">Kutilmoqda</div>
+        </div>
+      </div>
+
+      <input type="text" class="admin-input" id="admin-search-input" placeholder="Ism yoki telefon raqam bo‘yicha qidirish..." autocomplete="off" style="flex:0 0 auto;" />
+
+      <div class="admin-filter-row" id="admin-filter-row">
+        <button type="button" class="admin-chip active" data-filter="all">Barchasi</button>
+        <button type="button" class="admin-chip" data-filter="paid">To‘langan</button>
+        <button type="button" class="admin-chip" data-filter="unpaid">Kutilmoqda</button>
+      </div>
+
+      <div class="admin-notice" id="admin-notice"></div>
+
+      <div class="admin-users-list" id="admin-users-list">
+        <div class="admin-empty">Maxfiy kalitni kiriting va «Yuklash» tugmasini bosing.</div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -5859,7 +6453,7 @@
          ======================================================================== */
       const ADMIN_USERNAME = 'aiuzbxadmin';
       const APP_SHARE_URL = 'https://aiuzbxminiapp.vercel.app';
-      const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwv7GD5Rqtk6hH_5-NTDodWKtK9NKxhMRjYR8UUVxN8Jwhmo2yJr_thgMyf1jfEtA5X/exec';
+      const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzNs2_a02IJit6sTK7uR0NdJG7dEjPW-ks_OoODzp-LENijh3HNq2P4UWoh8gCQqccE/exec';
       const COURSE_PRICE_UZS = 99000;
       const COURSE_OLD_PRICE_UZS = 499000;
       const VOICE_EXTRA_UZS = 50000;
@@ -6139,7 +6733,7 @@
             course_stat_lifetime: 'Umrbod kirish',
             course_orig_price_label: 'Asosiy narx',
             course_disc_price_label: 'Chegirma narx',
-            course_deadline_label: '5-dekabrgacha',
+            course_deadline_label: '25-dekabrgacha',
             course_lifetime_badge: '∞ Umrbod kirish • Yangiliklar tekin',
             course_buy_btn: 'Kursni sotib olish',
             course_admin_btn: '@aiuzbxadmin bilan bog‘lanish',
@@ -6333,7 +6927,7 @@
             course_stat_lifetime: 'Навсегда',
             course_orig_price_label: 'Основная цена',
             course_disc_price_label: 'Цена со скидкой',
-            course_deadline_label: 'До 5 декабря',
+            course_deadline_label: 'До 25 декабря',
             course_lifetime_badge: '∞ Пожизненный доступ • Обновления бесплатно',
             course_buy_btn: 'Купить курс',
             course_admin_btn: 'Связаться с @aiuzbxadmin',
@@ -6527,7 +7121,7 @@
             course_stat_lifetime: 'Өмір бойы',
             course_orig_price_label: 'Негізгі баға',
             course_disc_price_label: 'Жеңілдік бағасы',
-            course_deadline_label: '5 желтоқсанға дейін',
+            course_deadline_label: '25 желтоқсанға дейін',
             course_lifetime_badge: '∞ Өмір бойы қолжетімді • Жаңартулар тегін',
             course_buy_btn: 'Курсты сатып алу',
             course_admin_btn: '@aiuzbxadmin-мен байланысу',
@@ -6721,7 +7315,7 @@
             course_stat_lifetime: 'Якумра',
             course_orig_price_label: 'Нархи асосӣ',
             course_disc_price_label: 'Нархи тахфифӣ',
-            course_deadline_label: 'То 5 декабр',
+            course_deadline_label: 'То 25 декабр',
             course_lifetime_badge: '∞ Дастрасии якумра • Навсозиҳо ройгон',
             course_buy_btn: 'Харидани курс',
             course_admin_btn: 'Тамос бо @aiuzbxadmin',
@@ -6915,7 +7509,7 @@
             course_stat_lifetime: 'Lifetime access',
             course_orig_price_label: 'Regular price',
             course_disc_price_label: 'Discount price',
-            course_deadline_label: 'Until Dec 5',
+            course_deadline_label: 'Until Dec 25',
             course_lifetime_badge: '∞ Lifetime access • Free updates',
             course_buy_btn: 'Buy Course',
             course_admin_btn: 'Contact @aiuzbxadmin',
@@ -7109,7 +7703,7 @@
             course_stat_lifetime: 'Өмүр бою',
             course_orig_price_label: 'Негизги баа',
             course_disc_price_label: 'Арзандатуу баасы',
-            course_deadline_label: '5-декабрга чейин',
+            course_deadline_label: '25-декабрга чейин',
             course_lifetime_badge: '∞ Өмүр бою жеткиликтүү • Жаңылануулар акысыз',
             course_buy_btn: 'Курсту сатып алуу',
             course_admin_btn: '@aiuzbxadmin менен байланышуу',
@@ -7303,7 +7897,7 @@
             course_stat_lifetime: 'Ömürlik',
             course_orig_price_label: 'Esasy baha',
             course_disc_price_label: 'Arzanladyş bahasy',
-            course_deadline_label: '5-nji dekabra çenli',
+            course_deadline_label: '25-nji dekabra çenli',
             course_lifetime_badge: '∞ Ömürlik giriş • Täzelikler mugt',
             course_buy_btn: 'Kursy satyn almak',
             course_admin_btn: '@aiuzbxadmin bilen habarlaşmak',
@@ -7558,7 +8152,7 @@
           prof_unliked_toast: 'Removed from saved',
           prof_settings_badge: '⚙️ Settings',
           prof_settings_title: 'Quick Settings',
-          prof_set_snow: 'Snow & Santa Effect',
+          prof_set_snow: 'Snowfall Effect',
           prof_set_sound: 'Sound Effects',
           prof_set_dark: 'Dark Mode',
           prof_set_lang: 'Language & Currency',
@@ -7767,7 +8361,7 @@
           agent_reset: 'New',
           agent_placeholder: 'Ask anything or describe your idea...',
           agent_welcome: 'Hi! I’m <b>AIUZBX Agent</b>. How can I help you today?',
-          agent_chips: ['🎅 Santa image prompt', '🎬 Write a Reels script', '💡 Business idea', '✍️ Write a post'],
+          agent_chips: ['❄️ Winter crystal prompt', '🎬 Write a Reels script', '💡 Business idea', '✍️ Write a post'],
           agent_prompt_label: 'Ready Prompt'
         },
         ky: {
@@ -7922,7 +8516,7 @@
       const savedLang = storage.get('aiuzbx_lang', 'uz');
       const state = {
         lang: LANGUAGES[savedLang] ? savedLang : 'uz',
-        theme: 'dark',
+        theme: (storage.get('aiuzbx_theme', 'dark') === 'light' ? 'light' : 'dark'),
         activeTab: 0,
         home: {
           level: 'root'
@@ -8086,11 +8680,11 @@
         document.documentElement.setAttribute('data-theme', state.theme);
         document.getElementById('theme-icon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#040711' : '#cfdceb');
+        if (metaTheme) metaTheme.setAttribute('content', state.theme === 'dark' ? '#050507' : '#cfdceb');
         storage.set('aiuzbx_theme', state.theme);
         if (tg) {
           try {
-            const bg = state.theme === 'dark' ? '#040711' : '#cfdceb';
+            const bg = state.theme === 'dark' ? '#050507' : '#cfdceb';
             if (tg.setHeaderColor) tg.setHeaderColor(bg);
             if (tg.setBackgroundColor) tg.setBackgroundColor(bg);
           } catch (_) {}
@@ -8173,17 +8767,41 @@
         }
       }
 
+      const ADMIN_PHONE_DIGITS = '998991704560';
+
+      function normalizePhoneDigits(raw) {
+        return String(raw || '').replace(/\D/g, '');
+      }
+
+      function isAdminPhone(phone) {
+        return normalizePhoneDigits(phone) === ADMIN_PHONE_DIGITS;
+      }
+
+      function isCurrentUserAdmin() {
+        const p = getSavedUserProfile();
+        return Boolean(p && isAdminPhone(p.phone));
+      }
+
+      function syncAdminPanelVisibility() {
+        const btn = document.getElementById('profile-open-admin-btn');
+        if (!btn) return;
+        btn.style.display = isCurrentUserAdmin() ? '' : 'none';
+      }
+
       function saveUserProfile(name, phone, coursePaid) {
         const prev = getSavedUserProfile();
-        const paidFlag = typeof coursePaid === 'boolean' ? coursePaid : Boolean(prev && prev.coursePaid);
+        const adminFlag = isAdminPhone(phone);
+        const paidFlag = adminFlag ? true : (typeof coursePaid === 'boolean' ? coursePaid : Boolean(prev && prev.coursePaid));
         const profile = { name, phone, coursePaid: paidFlag, registeredAt: new Date().toISOString() };
         storage.set(USER_PROFILE_KEY, JSON.stringify(profile));
+        syncAdminPanelVisibility();
         return profile;
       }
 
       function isCoursePaid() {
         const p = getSavedUserProfile();
-        return Boolean(p && p.coursePaid);
+        if (!p) return false;
+        return Boolean(p.coursePaid || isAdminPhone(p.phone));
       }
 
       const PHONE_CONFIGS = {
@@ -13025,7 +13643,7 @@
       })();
 
       /* ========================================================================
-         12. LIGHTWEIGHT BACKGROUND SNOW & FLYING SANTA WITH 8 REINDEER (60FPS)
+         12. CRYSTALLINE 6-POINTED SNOWFLAKES CANVAS ENGINE (60FPS, NO SANTA)
          ======================================================================== */
       (function initWinterSky() {
         const canvas = document.getElementById('bg-snow-canvas');
@@ -13035,12 +13653,12 @@
 
         let vw = window.innerWidth;
         let vh = window.innerHeight;
-        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         function resize() {
           vw = window.innerWidth;
           vh = window.innerHeight;
-          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
           canvas.width = Math.round(vw * dpr);
           canvas.height = Math.round(vh * dpr);
           canvas.style.width = vw + 'px';
@@ -13050,6 +13668,126 @@
         resize();
         window.addEventListener('resize', resize, { passive: true });
 
+        // Pre-render 6 intricate dendritic crystalline snowflake sprites onto offscreen canvases
+        function buildSnowflakeSprite(variant, isDark) {
+          const size = 96;
+          const off = document.createElement('canvas');
+          off.width = size;
+          off.height = size;
+          const c = off.getContext('2d');
+          const cx = size / 2;
+          const cy = size / 2;
+          const R = 36;
+
+          c.translate(cx, cy);
+          c.lineCap = 'round';
+          c.lineJoin = 'round';
+
+          const strokeMain = isDark ? 'rgba(255, 255, 255, 0.96)' : 'rgba(255, 255, 255, 0.98)';
+          const strokeSoft = isDark ? 'rgba(220, 224, 232, 0.72)' : 'rgba(214, 226, 240, 0.85)';
+
+          // Soft icy core glow
+          const glow = c.createRadialGradient(0, 0, 0, 0, 0, R * 0.95);
+          if (isDark) {
+            glow.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+            glow.addColorStop(0.45, 'rgba(210, 214, 222, 0.08)');
+            glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          } else {
+            glow.addColorStop(0, 'rgba(255, 255, 255, 0.55)');
+            glow.addColorStop(0.5, 'rgba(180, 204, 230, 0.14)');
+            glow.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          }
+          c.fillStyle = glow;
+          c.beginPath();
+          c.arc(0, 0, R * 0.95, 0, Math.PI * 2);
+          c.fill();
+
+          // 6 symmetric crystal arms
+          for (let i = 0; i < 6; i++) {
+            c.save();
+            c.rotate((i * Math.PI) / 3);
+
+            // Primary crystal spine
+            c.strokeStyle = strokeMain;
+            c.lineWidth = variant % 2 === 0 ? 2.2 : 1.7;
+            c.beginPath();
+            c.moveTo(0, 0);
+            c.lineTo(0, -R);
+            c.stroke();
+
+            // Side dendritic branches (unique geometry per variant)
+            c.strokeStyle = strokeSoft;
+            const branchSets = [
+              [[0.36, 10], [0.62, 13], [0.82, 7]],
+              [[0.42, 14], [0.72, 10]],
+              [[0.30, 8], [0.54, 15], [0.78, 9]],
+              [[0.46, 11], [0.68, 12], [0.86, 6]],
+              [[0.38, 13], [0.66, 9], [0.84, 5]],
+              [[0.34, 9], [0.58, 12], [0.78, 8]]
+            ];
+            const branches = branchSets[variant % branchSets.length];
+            for (const [pos, len] of branches) {
+              const by = -R * pos;
+              c.lineWidth = 1.4;
+              c.beginPath();
+              c.moveTo(0, by);
+              c.lineTo(-len, by - len * 0.62);
+              c.moveTo(0, by);
+              c.lineTo(len, by - len * 0.62);
+              c.stroke();
+
+              // Secondary micro-forks on inner/mid branches for realistic crystal detail
+              if (len >= 12 && (variant === 0 || variant === 2 || variant === 3)) {
+                c.lineWidth = 0.9;
+                const mx = len * 0.55;
+                const my = by - len * 0.34;
+                c.beginPath();
+                c.moveTo(-mx, my);
+                c.lineTo(-mx - 3, my - 5);
+                c.moveTo(mx, my);
+                c.lineTo(mx + 3, my - 5);
+                c.stroke();
+              }
+            }
+
+            // Diamond tip on variants 1, 3, 5
+            if (variant % 2 === 1) {
+              c.fillStyle = strokeMain;
+              c.beginPath();
+              c.moveTo(0, -R - 3);
+              c.lineTo(-3, -R + 1.5);
+              c.lineTo(0, -R + 5);
+              c.lineTo(3, -R + 1.5);
+              c.closePath();
+              c.fill();
+            }
+
+            c.restore();
+          }
+
+          // Center hexagonal crystal plate
+          c.fillStyle = strokeMain;
+          c.strokeStyle = strokeSoft;
+          c.lineWidth = 1.2;
+          c.beginPath();
+          const hr = variant % 3 === 0 ? 5.5 : 4.2;
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3 - Math.PI / 6;
+            const px = Math.cos(a) * hr;
+            const py = Math.sin(a) * hr;
+            if (i === 0) c.moveTo(px, py);
+            else c.lineTo(px, py);
+          }
+          c.closePath();
+          c.fill();
+          c.stroke();
+
+          return off;
+        }
+
+        const spritesDark = Array.from({ length: 6 }, (_, i) => buildSnowflakeSprite(i, true));
+        const spritesLight = Array.from({ length: 6 }, (_, i) => buildSnowflakeSprite(i, false));
+
         const flakes = [];
         function getWeatherConfig() {
           const densityMul = state.profile.weatherDensity === 'low' ? 0.55 : (state.profile.weatherDensity === 'high' ? 1.85 : 1.0);
@@ -13058,29 +13796,40 @@
           const swayMul = state.profile.weatherStyle === 'calm' ? 0.35 : (state.profile.weatherStyle === 'intense' ? 1.85 : 1.0);
           return { densityMul, speedMul, windX, swayMul };
         }
+
         function makeFlake(randomY) {
           const { speedMul, windX, swayMul } = getWeatherConfig();
           const wt = state.profile.weatherType || 'snow';
-          const r = wt === 'rain' ? (1.1 + Math.random() * 1.2) : (wt === 'autumn' || wt === 'spring' ? (3.8 + Math.random() * 3.4) : (1.2 + Math.random() * 2.2));
-          const baseVy = wt === 'rain' ? (240 + Math.random() * 140) : (18 + r * 11 + Math.random() * 10);
+          // Depth layer 0 (far/tiny) -> 1 (near/large detailed crystal)
+          const depth = Math.random();
+          const snowSize = 9 + Math.pow(depth, 1.35) * 19; // 9px..28px real snowflakes
+          const r = wt === 'rain' ? (1.1 + Math.random() * 1.2) : (wt === 'autumn' || wt === 'spring' ? (3.8 + Math.random() * 3.4) : snowSize);
+          const baseVy = wt === 'rain'
+            ? (240 + Math.random() * 140)
+            : (wt === 'snow' ? (16 + depth * 32 + Math.random() * 8) : (18 + r * 8 + Math.random() * 10));
           return {
             x: Math.random() * vw,
-            y: randomY ? Math.random() * vh : -14 - Math.random() * 24,
+            y: randomY ? Math.random() * vh : -36 - Math.random() * 42,
             r: r,
+            depth: depth,
             vy: baseVy * speedMul,
-            vx: ((Math.random() - 0.5) * 10 + windX) * (wt === 'rain' ? 1.2 : 1.0),
-            swayAmp: (wt === 'rain' ? 2 : (8 + Math.random() * 14)) * swayMul,
-            swayFreq: (0.6 + Math.random() * 1.1) * swayMul,
+            vx: ((Math.random() - 0.5) * 12 + windX * (0.45 + depth * 0.7)) * (wt === 'rain' ? 1.2 : 1.0),
+            swayAmp: (wt === 'rain' ? 2 : (10 + depth * 18)) * swayMul,
+            swayFreq: (0.55 + Math.random() * 0.95) * swayMul,
             phase: Math.random() * Math.PI * 2,
             rot: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 2.2,
+            rotSpeed: (Math.random() - 0.5) * (wt === 'snow' ? 1.15 : 2.2),
+            spriteIdx: Math.floor(Math.random() * 6),
             hueIdx: Math.floor(Math.random() * 3),
-            alpha: wt === 'rain' ? (0.35 + Math.random() * 0.35) : (0.45 + Math.random() * 0.45)
+            alpha: wt === 'rain'
+              ? (0.35 + Math.random() * 0.35)
+              : (wt === 'snow' ? (0.32 + depth * 0.62) : (0.45 + Math.random() * 0.45))
           };
         }
+
         function rebuildWeatherParticles() {
           const { densityMul } = getWeatherConfig();
-          const baseCount = Math.max(26, Math.min(54, Math.floor((vw * vh) / 18000)));
+          const baseCount = Math.max(24, Math.min(48, Math.floor((vw * vh) / 21000)));
           const targetCount = Math.max(12, Math.round(baseCount * densityMul));
           flakes.length = 0;
           for (let i = 0; i < targetCount; i++) {
@@ -13089,247 +13838,6 @@
         }
         window.rebuildWeatherParticles = rebuildWeatherParticles;
         rebuildWeatherParticles();
-
-        // Santa sleigh + 8 little reindeer state
-        const SANTA_TOTAL_W = 240; // Sleigh + 8 reindeer span
-        const santa = {
-          active: false,
-          x: -SANTA_TOTAL_W,
-          baseY: 110,
-          speed: 72,
-          phase: 0,
-          cooldown: 2.5 // First fly-by starts 2.5s after load, then every 42s
-        };
-
-        // Soft sparkle trail behind Santa's sleigh
-        const sparkles = [];
-        let sparkleTimer = 0;
-
-        function launchSanta() {
-          santa.active = true;
-          santa.x = -SANTA_TOTAL_W - 20;
-          santa.baseY = Math.max(88, Math.min(vh * 0.24, 190));
-          santa.speed = Math.max(58, Math.min(92, vw * 0.14));
-          santa.phase = 0;
-        }
-
-        function drawMiniReindeer(x, y, gallopPhase, isLead, isDark) {
-          ctx.save();
-          ctx.translate(x, y);
-          const legSwing = Math.sin(gallopPhase) * 3.2;
-          const bodyBob = Math.cos(gallopPhase) * 1.1;
-          ctx.translate(0, bodyBob);
-
-          const fur = isDark ? '#c08457' : '#8b5a2b';
-          const darkFur = isDark ? '#9a633c' : '#6b4220';
-
-          // Tiny legs (galloping)
-          ctx.strokeStyle = darkFur;
-          ctx.lineWidth = 1.35;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          // Back legs
-          ctx.moveTo(-4, 2);
-          ctx.lineTo(-6 - legSwing * 0.7, 7.5);
-          ctx.moveTo(-2.5, 2);
-          ctx.lineTo(-3.5 + legSwing * 0.6, 7.2);
-          // Front legs
-          ctx.moveTo(3.5, 2);
-          ctx.lineTo(6 + legSwing * 0.8, 7.2);
-          ctx.moveTo(2, 2);
-          ctx.lineTo(3.5 - legSwing * 0.7, 7.5);
-          ctx.stroke();
-
-          // Body
-          ctx.fillStyle = fur;
-          ctx.beginPath();
-          ctx.ellipse(0, 0.5, 6.2, 2.8, -0.06, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Tiny white tail
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(-6.4, -0.4, 1.1, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Neck & head
-          ctx.fillStyle = fur;
-          ctx.beginPath();
-          ctx.moveTo(3.8, -0.5);
-          ctx.lineTo(7.4, -4.6);
-          ctx.lineTo(9.4, -3.5);
-          ctx.lineTo(6.2, 1.2);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.ellipse(8.8, -4.4, 3.0, 1.9, 0.1, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Little antlers
-          ctx.strokeStyle = isDark ? '#fde68a' : '#5c3a1e';
-          ctx.lineWidth = 1.0;
-          ctx.beginPath();
-          ctx.moveTo(7.4, -6.0);
-          ctx.lineTo(6.4, -9.8);
-          ctx.moveTo(6.9, -8.2);
-          ctx.lineTo(8.6, -9.4);
-          ctx.moveTo(8.3, -5.8);
-          ctx.lineTo(9.6, -9.2);
-          ctx.stroke();
-
-          // Lead reindeer glowing red nose (Rudolph)
-          if (isLead) {
-            ctx.fillStyle = '#ef4444';
-            ctx.beginPath();
-            ctx.arc(11.8, -4.3, 1.5, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
-          // Festive red harness collar
-          ctx.strokeStyle = '#ef4444';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(3.6, -1.6);
-          ctx.lineTo(5.2, 1.8);
-          ctx.stroke();
-
-          ctx.restore();
-        }
-
-        function drawSantaAndSleigh(baseX, baseY, phase, isDark) {
-          // Gentle vertical wave in flight
-          const y = baseY + Math.sin(phase * 1.6) * 9;
-          const tilt = Math.cos(phase * 1.6) * 0.045;
-
-          ctx.save();
-          ctx.translate(baseX, y);
-          ctx.rotate(tilt);
-
-          // Scale gently for narrow phones
-          const scale = vw < 420 ? 0.78 : 0.92;
-          ctx.scale(scale, scale);
-
-          // 8 Little Reindeer arranged in 4 staggered pairs in front of the sleigh
-          const reindeerPositions = [
-            // Pair 1 (closest to sleigh)
-            { x: 64,  y: 4,  off: 0.0, lead: false },
-            { x: 74,  y: -5, off: 1.4, lead: false },
-            // Pair 2
-            { x: 96,  y: 5,  off: 0.7, lead: false },
-            { x: 106, y: -4, off: 2.1, lead: false },
-            // Pair 3
-            { x: 128, y: 4,  off: 1.3, lead: false },
-            { x: 138, y: -5, off: 2.7, lead: false },
-            // Pair 4 (front lead pair)
-            { x: 160, y: 3,  off: 0.4, lead: false },
-            { x: 171, y: -6, off: 1.9, lead: true  }
-          ];
-
-          // Golden reins connecting sleigh to the 8 reindeer
-          ctx.strokeStyle = isDark ? 'rgba(253, 224, 71, 0.72)' : 'rgba(217, 119, 6, 0.65)';
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.moveTo(30, -2);
-          ctx.quadraticCurveTo(100, 6, 173, -6);
-          ctx.moveTo(30, 1);
-          ctx.quadraticCurveTo(96, 11, 162, 3);
-          ctx.stroke();
-
-          // Draw all 8 little reindeer
-          for (let i = 0; i < reindeerPositions.length; i++) {
-            const rp = reindeerPositions[i];
-            drawMiniReindeer(rp.x, rp.y, phase * 8.5 + rp.off, rp.lead, isDark);
-          }
-
-          // --- SANTA'S SLEIGH ---
-          // Golden sleigh runners
-          ctx.strokeStyle = '#fbbf24';
-          ctx.lineWidth = 2.2;
-          ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(-26, 12);
-          ctx.lineTo(26, 12);
-          ctx.quadraticCurveTo(35, 12, 37, 4);
-          ctx.stroke();
-
-          // Runner struts
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(-14, 12);
-          ctx.lineTo(-12, 5);
-          ctx.moveTo(14, 12);
-          ctx.lineTo(16, 5);
-          ctx.stroke();
-
-          // Gift sack in back of sleigh
-          ctx.fillStyle = '#15803d';
-          ctx.beginPath();
-          ctx.ellipse(-15, -4, 9, 7.5, -0.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#fbbf24';
-          ctx.fillRect(-19, -10, 5, 5);
-          ctx.fillStyle = '#38bdf8';
-          ctx.fillRect(-13, -11, 4.5, 4.5);
-
-          // Santa Claus sitting inside sleigh
-          // Red coat torso
-          ctx.fillStyle = '#dc2626';
-          ctx.beginPath();
-          ctx.ellipse(4, -5, 7.2, 7.8, 0.1, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Santa head
-          ctx.fillStyle = '#fde2c8';
-          ctx.beginPath();
-          ctx.arc(6, -15, 4.4, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Fluffy white beard
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(8.2, -13.2, 3.4, 0, Math.PI);
-          ctx.fill();
-
-          // Red Santa hat + white brim + pom-pom
-          ctx.fillStyle = '#dc2626';
-          ctx.beginPath();
-          ctx.moveTo(1.5, -17.5);
-          ctx.quadraticCurveTo(5, -24.5, 10.5, -17.5);
-          ctx.closePath();
-          ctx.fill();
-          ctx.beginPath();
-          ctx.moveTo(3.5, -21.2);
-          ctx.quadraticCurveTo(-1.5, -21.5, -2.2, -17.8);
-          ctx.lineTo(2.2, -18.6);
-          ctx.closePath();
-          ctx.fill();
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(1.2, -18.6, 9.6, 2.2);
-          ctx.beginPath();
-          ctx.arc(-2.5, -17.6, 1.8, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Sleigh crimson body
-          ctx.fillStyle = '#e11d48';
-          ctx.beginPath();
-          ctx.moveTo(-26, -6);
-          ctx.quadraticCurveTo(-24, 7, -10, 7);
-          ctx.lineTo(22, 7);
-          ctx.quadraticCurveTo(32, 7, 32, -3);
-          ctx.quadraticCurveTo(22, -2, 16, 1);
-          ctx.lineTo(-10, 1);
-          ctx.quadraticCurveTo(-18, 1, -26, -6);
-          ctx.closePath();
-          ctx.fill();
-
-          // Golden sleigh trim
-          ctx.strokeStyle = '#fbbf24';
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-
-          ctx.restore();
-        }
 
         let lastTs = performance.now();
 
@@ -13346,10 +13854,11 @@
 
           ctx.clearRect(0, 0, vw, vh);
 
-          // 1) Draw weather particles (Snow, Rain, Autumn Leaves, Green Leaves)
           const wt = state.profile.weatherType || 'snow';
           const autumnCols = ['rgba(234, 88, 12, ', 'rgba(217, 119, 6, ', 'rgba(220, 38, 38, '];
           const springCols = ['rgba(34, 197, 94, ', 'rgba(16, 185, 129, ', 'rgba(132, 204, 22, '];
+          const sprites = isDark ? spritesDark : spritesLight;
+
           for (let i = 0; i < flakes.length; i++) {
             const f = flakes[i];
             f.phase += f.swayFreq * dt;
@@ -13357,19 +13866,19 @@
             f.y += f.vy * dt;
             f.x += (f.vx + Math.sin(f.phase) * f.swayAmp) * dt;
 
-            if (f.y > vh + 16) {
+            if (f.y > vh + 40) {
               flakes[i] = makeFlake(false);
               continue;
             }
-            if (f.x < -16) f.x = vw + 12;
-            else if (f.x > vw + 16) f.x = -12;
+            if (f.x < -40) f.x = vw + 32;
+            else if (f.x > vw + 40) f.x = -32;
 
             if (wt === 'rain') {
               ctx.beginPath();
               ctx.moveTo(f.x, f.y);
               ctx.lineTo(f.x + (f.vx * 0.03), f.y + 11 * f.r);
               ctx.strokeStyle = isDark
-                ? `rgba(147, 197, 253, ${f.alpha.toFixed(2)})`
+                ? `rgba(212, 212, 216, ${f.alpha.toFixed(2)})`
                 : `rgba(59, 130, 246, ${(f.alpha * 0.85).toFixed(2)})`;
               ctx.lineWidth = 1.25;
               ctx.stroke();
@@ -13384,65 +13893,15 @@
               ctx.fill();
               ctx.restore();
             } else {
-              ctx.beginPath();
-              ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-              ctx.fillStyle = isDark
-                ? `rgba(235, 246, 255, ${f.alpha.toFixed(2)})`
-                : `rgba(255, 255, 255, ${Math.min(0.95, f.alpha + 0.18).toFixed(2)})`;
-              ctx.fill();
+              // Draw intricate rotating 6-pointed crystalline snowflake sprite
+              ctx.save();
+              ctx.globalAlpha = f.alpha;
+              ctx.translate(f.x, f.y);
+              ctx.rotate(f.rot);
+              const half = f.r * 0.5;
+              ctx.drawImage(sprites[f.spriteIdx], -half, -half, f.r, f.r);
+              ctx.restore();
             }
-          }
-
-          // 2) Update & draw flying Santa sleigh with 8 little reindeer
-          if (!santa.active) {
-            santa.cooldown -= dt;
-            if (santa.cooldown <= 0) {
-              launchSanta();
-            }
-          } else {
-            santa.phase += dt;
-            santa.x += santa.speed * dt;
-
-            // Spawn soft magic stardust behind the sleigh
-            sparkleTimer += dt;
-            if (sparkleTimer >= 0.06) {
-              sparkleTimer = 0;
-              const sy = santa.baseY + Math.sin(santa.phase * 1.6) * 9 + 6;
-              sparkles.push({
-                x: santa.x - 20 + (Math.random() - 0.5) * 8,
-                y: sy + (Math.random() - 0.5) * 8,
-                vx: -14 - Math.random() * 14,
-                vy: (Math.random() - 0.5) * 12,
-                r: 1.0 + Math.random() * 1.4,
-                life: 0.7 + Math.random() * 0.4
-              });
-            }
-
-            drawSantaAndSleigh(santa.x, santa.baseY, santa.phase, isDark);
-
-            if (santa.x > vw + 80) {
-              santa.active = false;
-              santa.cooldown = 42; // Flies across again every ~42 seconds
-            }
-          }
-
-          // 3) Update & draw magic stardust sparkles
-          for (let i = sparkles.length - 1; i >= 0; i--) {
-            const sp = sparkles[i];
-            sp.life -= dt;
-            if (sp.life <= 0) {
-              sparkles.splice(i, 1);
-              continue;
-            }
-            sp.x += sp.vx * dt;
-            sp.y += sp.vy * dt;
-            const a = Math.max(0, Math.min(1, sp.life * 1.2));
-            ctx.beginPath();
-            ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
-            ctx.fillStyle = isDark
-              ? `rgba(253, 224, 71, ${(a * 0.85).toFixed(2)})`
-              : `rgba(245, 158, 11, ${(a * 0.78).toFixed(2)})`;
-            ctx.fill();
           }
         }
 
@@ -13487,7 +13946,7 @@
 
       // === Global Anti-Glitch Flagship 3D System (All 5 Tabs) ===
       (function initGlobalFlagship3D() {
-        const appMain = document.querySelector('.app-main') || document.body;
+        const appMain = document.querySelector('.app-container') || document.body;
         const tiltSelector = [
           '#view-home .hero-card',
           '#view-home .home-agent-card',
@@ -13534,12 +13993,12 @@
           if (!rect.width || !rect.height) return;
           const nx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
           const ny = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-          const rotY = Math.max(-7, Math.min(7, (nx - 0.5) * 13));
-          const rotX = Math.max(-7, Math.min(7, -(ny - 0.5) * 13));
+          const rotY = Math.max(-9, Math.min(9, (nx - 0.5) * 16));
+          const rotX = Math.max(-9, Math.min(9, -(ny - 0.5) * 16));
           card.classList.add('is-tilting-3d');
           card.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
           card.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
-          card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(10px)`;
+          card.style.transform = `perspective(950px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(16px)`;
         }
 
         appMain.addEventListener('pointermove', (e) => {
@@ -13628,6 +14087,240 @@
         window.addEventListener('scroll', scheduleGlobal3DUpdate, { passive: true });
         window.addEventListener('resize', scheduleGlobal3DUpdate, { passive: true });
         setTimeout(scheduleGlobal3DUpdate, 90);
+      })();
+
+
+      /* ========================================================================
+         14. OWNER-ONLY GOOGLE SHEETS ADMIN PANEL (+998991704560)
+         ======================================================================== */
+      (function initOwnerAdminPanel() {
+        const openBtn = document.getElementById('profile-open-admin-btn');
+        const modal = document.getElementById('admin-sheets-modal');
+        const closeBtn = document.getElementById('admin-close-btn');
+        const refreshBtn = document.getElementById('admin-refresh-btn');
+        const secretInput = document.getElementById('admin-secret-input');
+        const loadBtn = document.getElementById('admin-load-btn');
+        const searchInput = document.getElementById('admin-search-input');
+        const filterRow = document.getElementById('admin-filter-row');
+        const listEl = document.getElementById('admin-users-list');
+        const noticeEl = document.getElementById('admin-notice');
+        const kpiTotal = document.getElementById('admin-kpi-total');
+        const kpiPaid = document.getElementById('admin-kpi-paid');
+        const kpiUnpaid = document.getElementById('admin-kpi-unpaid');
+
+        const SESSION_KEY = 'aiuzbx_admin_secret';
+        let adminRows = [];
+        let activeFilter = 'all';
+
+        function escapeAdminHtml(str) {
+          return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+        }
+
+        function setNotice(msg) {
+          if (!noticeEl) return;
+          if (!msg) {
+            noticeEl.textContent = '';
+            noticeEl.classList.remove('show');
+            return;
+          }
+          noticeEl.textContent = msg;
+          noticeEl.classList.add('show');
+        }
+
+        function getSecret() {
+          const val = (secretInput && secretInput.value.trim()) || '';
+          if (val) {
+            try { sessionStorage.setItem(SESSION_KEY, val); } catch (_) {}
+            return val;
+          }
+          try { return sessionStorage.getItem(SESSION_KEY) || ''; } catch (_) { return ''; }
+        }
+
+        function renderAdminList() {
+          if (!listEl) return;
+          const total = adminRows.length;
+          const paidCount = adminRows.filter((r) => r.paid).length;
+          const unpaidCount = total - paidCount;
+          if (kpiTotal) kpiTotal.textContent = String(total);
+          if (kpiPaid) kpiPaid.textContent = String(paidCount);
+          if (kpiUnpaid) kpiUnpaid.textContent = String(unpaidCount);
+
+          const q = (searchInput && searchInput.value || '').trim().toLowerCase();
+          const qDigits = q.replace(/\D/g, '');
+          const filtered = adminRows.filter((r) => {
+            if (activeFilter === 'paid' && !r.paid) return false;
+            if (activeFilter === 'unpaid' && r.paid) return false;
+            if (!q) return true;
+            return r.name.toLowerCase().includes(q) ||
+              r.phone.toLowerCase().includes(q) ||
+              (qDigits && normalizePhoneDigits(r.phone).includes(qDigits));
+          });
+
+          if (!filtered.length) {
+            listEl.innerHTML = '<div class="admin-empty">Foydalanuvchi topilmadi.</div>';
+            return;
+          }
+
+          listEl.innerHTML = filtered.map((u) => {
+            const dotClass = u.paid ? 'paid' : 'unpaid';
+            const dotText = u.paid ? 'To‘langan' : 'Kutilmoqda';
+            const btnClass = u.paid ? 'revoke' : 'grant';
+            const btnText = u.paid ? 'Dostupni yopish' : 'Dostup berish';
+            const nextStatus = u.paid ? 0 : 1;
+            const dateHtml = u.date ? `<span>• ${escapeAdminHtml(u.date)}</span>` : '';
+            return `
+              <div class="admin-user-row">
+                <div class="admin-user-info">
+                  <div class="admin-user-name">${escapeAdminHtml(u.name || 'Nomsiz')}</div>
+                  <div class="admin-user-meta">
+                    <span>${escapeAdminHtml(u.phone)}</span>
+                    ${dateHtml}
+                    <span class="admin-status-dot ${dotClass}">${dotText}</span>
+                  </div>
+                </div>
+                <button type="button" class="admin-toggle-btn ${btnClass}" data-phone="${escapeAdminHtml(u.phone)}" data-next="${nextStatus}">${btnText}</button>
+              </div>
+            `;
+          }).join('');
+        }
+
+        async function fetchAdminUsers() {
+          if (!isCurrentUserAdmin()) return;
+          const secret = getSecret();
+          if (!secret) {
+            setNotice('Avval Code.gs faylidagi ADMIN_SECRET maxfiy kalitni kiriting.');
+            return;
+          }
+          setNotice('');
+          listEl.innerHTML = '<div class="admin-empty">Yuklanmoqda...</div>';
+          try {
+            const url = `${GOOGLE_SHEETS_URL}?action=list&adminPhone=${encodeURIComponent(ADMIN_PHONE_DIGITS)}&secret=${encodeURIComponent(secret)}`;
+            const res = await fetch(url, { method: 'GET' });
+            const data = await res.json();
+            if (!data || data.ok === false) {
+              const errMsg = (data && data.error) ? data.error : 'Server ruxsat bermadi yoki Code.gs hali yangilanmagan.';
+              setNotice(errMsg);
+              listEl.innerHTML = '<div class="admin-empty">Ro‘yxatni yuklab bo‘lmadi.</div>';
+              return;
+            }
+            const rawRows = Array.isArray(data.users) ? data.users : (Array.isArray(data.rows) ? data.rows : []);
+            adminRows = rawRows.map((r) => {
+              const st = r.status;
+              const isPaid = Boolean(r.coursePaid === true || st === 1 || String(st || '').trim() === '1' || String(st || '').toLowerCase() === 'paid');
+              return {
+                name: String(r.name || '').trim(),
+                phone: String(r.phone || '').replace(/^'/, '').trim(),
+                date: String(r.date || '').trim(),
+                paid: isPaid
+              };
+            });
+            renderAdminList();
+          } catch (_) {
+            setNotice('Google Sheets bilan bog‘lanib bo‘lmadi. Code.gs yangilanganini va internetni tekshiring.');
+            listEl.innerHTML = '<div class="admin-empty">Xatolik yuz berdi.</div>';
+          }
+        }
+
+        async function updateUserStatus(phone, nextStatus, btnEl) {
+          if (!isCurrentUserAdmin()) return;
+          const secret = getSecret();
+          if (!secret) {
+            setNotice('Maxfiy kalit kiritilmagan.');
+            return;
+          }
+          if (btnEl) {
+            btnEl.disabled = true;
+            btnEl.textContent = '...';
+          }
+          try {
+            const res = await fetch(GOOGLE_SHEETS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'set_status',
+                adminPhone: ADMIN_PHONE_DIGITS,
+                secret: secret,
+                phone: normalizePhoneDigits(phone),
+                status: nextStatus
+              })
+            });
+            const data = await res.json();
+            if (!data || data.ok === false) {
+              setNotice((data && data.error) || 'Holatni o‘zgartirib bo‘lmadi.');
+            } else {
+              const targetDigits = normalizePhoneDigits(phone);
+              const row = adminRows.find((r) => normalizePhoneDigits(r.phone) === targetDigits);
+              if (row) row.paid = nextStatus === 1;
+              if (typeof showToast === 'function') {
+                showToast(nextStatus === 1 ? 'Dostup ochildi ✅' : 'Dostup yopildi 🔒');
+              }
+            }
+          } catch (_) {
+            setNotice('Yangilashda xatolik: Code.gs da action="set_status" qo‘shilganini tekshiring.');
+          } finally {
+            renderAdminList();
+          }
+        }
+
+        function openModal() {
+          if (!isCurrentUserAdmin()) return;
+          try {
+            const savedKey = sessionStorage.getItem(SESSION_KEY) || '';
+            if (savedKey && secretInput && !secretInput.value) secretInput.value = savedKey;
+          } catch (_) {}
+          modal.classList.add('open');
+          if (secretInput && secretInput.value.trim()) {
+            fetchAdminUsers();
+          }
+        }
+
+        function closeModal() {
+          modal.classList.remove('open');
+        }
+
+        if (openBtn) openBtn.addEventListener('click', openModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (refreshBtn) refreshBtn.addEventListener('click', fetchAdminUsers);
+        if (loadBtn) loadBtn.addEventListener('click', fetchAdminUsers);
+        if (secretInput) {
+          secretInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              fetchAdminUsers();
+            }
+          });
+        }
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+          });
+        }
+        if (searchInput) searchInput.addEventListener('input', renderAdminList);
+        if (filterRow) {
+          filterRow.addEventListener('click', (e) => {
+            const chip = e.target.closest('.admin-chip');
+            if (!chip) return;
+            activeFilter = chip.dataset.filter || 'all';
+            filterRow.querySelectorAll('.admin-chip').forEach((c) => c.classList.toggle('active', c === chip));
+            renderAdminList();
+          });
+        }
+        if (listEl) {
+          listEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('.admin-toggle-btn');
+            if (!btn) return;
+            const phone = btn.dataset.phone;
+            const nextStatus = Number(btn.dataset.next);
+            updateUserStatus(phone, nextStatus, btn);
+          });
+        }
+
+        syncAdminPanelVisibility();
       })();
 
     })();
