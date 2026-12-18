@@ -5416,6 +5416,112 @@
       font-size: 13px;
       color: var(--text-secondary);
     }
+
+    /* Light Mode high-contrast polish for Admin Panel */
+    [data-theme="light"] .admin-entry-card {
+      background: rgba(16, 185, 129, 0.12) !important;
+      border-color: rgba(5, 150, 105, 0.36) !important;
+    }
+    [data-theme="light"] .admin-badge-pill {
+      background: rgba(16, 185, 129, 0.16);
+      color: #047857;
+      border-color: rgba(5, 150, 105, 0.35);
+    }
+    [data-theme="light"] .admin-modal-overlay {
+      background: rgba(15, 23, 42, 0.38);
+    }
+    [data-theme="light"] .admin-modal-sheet {
+      background: rgba(248, 250, 252, 0.94);
+      border-color: rgba(15, 23, 42, 0.14);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+    }
+    [data-theme="light"] .admin-modal-sub {
+      color: #475569;
+    }
+    [data-theme="light"] .admin-icon-btn {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #0f172a;
+    }
+    [data-theme="light"] .admin-input {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.16);
+      color: #0f172a;
+    }
+    [data-theme="light"] .admin-input::placeholder {
+      color: #64748b;
+    }
+    [data-theme="light"] .admin-input:focus {
+      border-color: #0a7aff;
+      box-shadow: 0 0 0 3px rgba(10, 122, 255, 0.14);
+    }
+    [data-theme="light"] .admin-load-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+    [data-theme="light"] .admin-kpi-box {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    [data-theme="light"] .admin-kpi-num {
+      color: #0f172a;
+    }
+    [data-theme="light"] .admin-kpi-lbl {
+      color: #475569;
+    }
+    [data-theme="light"] .admin-chip {
+      background: rgba(15, 23, 42, 0.06);
+      border-color: rgba(15, 23, 42, 0.12);
+      color: #334155;
+    }
+    [data-theme="light"] .admin-chip.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    [data-theme="light"] .admin-notice {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+    [data-theme="light"] .admin-user-row {
+      background: #ffffff;
+      border-color: rgba(15, 23, 42, 0.10);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    [data-theme="light"] .admin-user-name {
+      color: #0f172a;
+    }
+    [data-theme="light"] .admin-user-meta {
+      color: #475569;
+    }
+    [data-theme="light"] .admin-status-dot.paid {
+      background: #d1fae5;
+      color: #047857;
+      border-color: rgba(5, 150, 105, 0.35);
+    }
+    [data-theme="light"] .admin-status-dot.unpaid {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: rgba(225, 29, 72, 0.30);
+    }
+    [data-theme="light"] .admin-toggle-btn.grant {
+      background: #059669;
+      color: #ffffff;
+      border-color: #059669;
+    }
+    [data-theme="light"] .admin-toggle-btn.revoke {
+      background: #ffe4e6;
+      color: #be123c;
+      border-color: rgba(225, 29, 72, 0.38);
+    }
+    [data-theme="light"] .admin-empty {
+      color: #475569;
+    }
   </style>
 </head>
 <body>
@@ -14209,13 +14315,35 @@
               return;
             }
             const rawRows = Array.isArray(data.users) ? data.users : (Array.isArray(data.rows) ? data.rows : []);
+            function formatAdminDate(val) {
+              const s = String(val || '').trim();
+              const m = s.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+              if (m) return `${m[3]}.${m[2]}.${m[1]} ${m[4]}:${m[5]}`;
+              return s;
+            }
+            const isoRe = /^\d{4}-\d{2}-\d{2}T/;
+            const phoneRe = /^'?\+?\d[\d\s()-]{7,}$/;
+
             adminRows = rawRows.map((r) => {
               const st = r.status;
               const isPaid = Boolean(r.coursePaid === true || st === 1 || String(st || '').trim() === '1' || String(st || '').toLowerCase() === 'paid');
+              let name = String(r.name || '').trim();
+              let phone = String(r.phone || '').replace(/^'/, '').trim();
+              let date = String(r.date || '').trim();
+
+              // Auto-handle Sheet column order [Date, Name, Phone, Status]
+              if (isoRe.test(name) && !phoneRe.test(phone) && phoneRe.test(date)) {
+                const realDate = name;
+                const realName = phone;
+                const realPhone = date.replace(/^'/, '');
+                name = realName;
+                phone = realPhone;
+                date = realDate;
+              }
               return {
-                name: String(r.name || '').trim(),
-                phone: String(r.phone || '').replace(/^'/, '').trim(),
-                date: String(r.date || '').trim(),
+                name,
+                phone,
+                date: formatAdminDate(date),
                 paid: isPaid
               };
             });
